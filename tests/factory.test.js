@@ -1,0 +1,53 @@
+const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path');
+const F = require('../docs/factory.js');
+const read = p => fs.readFileSync(path.join(__dirname, '..', p), 'utf8');
+const garage = read('docs/example/index.html');
+const facts = { name: 'Fern & Thistle', what: 'Flower shop', town: 'Oakham', services: 'Bouquets from £25', hours: '', contact: '01632 960 142', action: 'Order by phone', proof: 'Gas Safe', style: 'Dark luxe' };
+const ok = (html, name) => F.checkPage(html).find(c => c.name === name).ok;
+
+test('there are 11 styles, each with a name and a description', () => {
+  assert.equal(F.STYLES.length, 11);
+  assert.equal(new Set(F.STYLES.map(s => s.name)).size, 11);
+  assert.ok(F.STYLES.every(s => s.brief.length > 40));
+});
+test('the message has the facts, the chosen style and every rule', () => {
+  const p = F.buildPrompt(facts, '1 January 2027');
+  for (const v of ['Fern & Thistle', 'Oakham', '£25', '01632 960 142', 'Dark luxe', '1 January 2027', 'DO NOT INVENT']) assert.ok(p.includes(v), v);
+  assert.ok(F.RULES.every(r => p.includes(r)));
+});
+test('a missing fact is marked as not given', () => assert.match(F.buildPrompt(facts, 'x'), /Opening hours: NOT GIVEN/));
+test('it finds the page inside an AI answer', () => {
+  assert.equal(F.takeHtml('Here you go:\n```html\n<!DOCTYPE html><html><p>Hi</p></html>\n```\nEnjoy!'), '<!DOCTYPE html><html><p>Hi</p></html>');
+  assert.equal(F.takeHtml('Sorry, I cannot do that.'), '');
+});
+test('the garage page passes all 18 checks', () => {
+  const c = F.checkPage(garage);
+  assert.equal(c.length, 18);
+  assert.deepEqual(c.filter(x => !x.ok), []);
+});
+test('each kind of damage is caught', () => {
+  const cases = [
+    ['The page is complete', h => h.slice(0, -400)], ['Exactly one main heading', h => h.replace('</body>', '<h1>Two</h1></body>')],
+    ['Language is set to British English', h => h.replace('en-GB', 'en')], ['No pop-up alerts', h => h.replace('</body>', '<script>alert("hi")</script></body>')],
+    ['Every picture has a description', h => h.replace('</body>', '<img src="a.jpg"></body>')], ['One tap to call or email', h => h.replace(/tel:|mailto:/g, 'x:')],
+    ['No empty sales words', h => h.replace('</body>', '<p>A seamless experience</p></body>')], ['No notes to the owner left on the page', h => h.replace('</body>', '<p>Lorem ipsum</p></body>')],
+    ['No street address in those details', h => h.replace('"telephone"', '"streetAddress":"1 High St","telephone"')], ['Has a footer', h => h.replace(/<footer/g, '<div')],
+    ['Title is 50 to 60 characters', h => h.replace(/<title>[^<]*/, '<title>Garage')], ['Business details that search engines can read', h => h.replace('application/ld+json">', 'application/ld+json">{')]
+  ];
+  for (const [name, damage] of cases) { assert.ok(ok(garage, name), name + ' before'); assert.ok(!ok(damage(garage), name), name + ' after'); }
+});
+test('it finds what the AI invented on the garage page', () => {
+  const c = F.findClaims(garage, { name: 'Hillside Motors', town: 'Markfield' });
+  assert.equal(c.filter(x => x.kind === 'Review or quote').length, 3);
+  assert.deepEqual(c.filter(x => x.kind === 'Price').map(x => x.value).sort(), ['£119', '£189', '£54.85']);
+  assert.equal(c.filter(x => x.kind === 'Phone number').length, 1);
+});
+test("it doesn't question facts the owner gave", () => {
+  const page = '<a href="tel:+441632960142">01632 960142</a> Bouquets from £25. Gas Safe.';
+  assert.deepEqual(F.findClaims(page, facts), []);
+  assert.deepEqual(F.findClaims(page.replace('£25', '£2'), facts).map(x => x.value), ['£2']);
+});
+test('no private details in the public files', () => {
+  const all = ['README.md', 'docs/index.html', 'docs/factory.js', 'docs/example/index.html'].map(read).join('\n');
+  assert.doesNotMatch(all, /01530|1530 ?249|192\.168|\/mnt\/|baserow\.\w+\.uk|sk-or-/i);
+});

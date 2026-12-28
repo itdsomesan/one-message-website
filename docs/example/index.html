@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hillside Motors | MOT &amp; Car Servicing in Markfield</title>
+<meta name="description" content="Independent garage and MOT centre in Markfield, Leicestershire. Class 4 MOTs, servicing, tyres and brakes — quoted first, no surprises. Call to book.">
+<meta property="og:title" content="Hillside Motors | MOT &amp; Car Servicing in Markfield">
+<meta property="og:description" content="Independent garage and MOT centre in Markfield, Leicestershire. Class 4 MOTs, servicing, tyres and brakes — quoted first, no surprises. Call to book.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        ink: '#0F1214',
+        paper: '#F2EEE4',
+        muted: '#9AA0A6',
+        hazard: '#FFC400'
+      },
+      fontFamily: {
+        display: ['"Archivo Black"', 'sans-serif'],
+        body: ['Archivo', 'sans-serif']
+      }
+    }
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AutoRepair",
+  "name": "Hillside Motors",
+  "telephone": "+44 1632 960133",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Markfield",
+    "addressRegion": "Leicestershire",
+    "addressCountry": "GB"
+  },
+  "areaServed": ["Markfield", "Groby", "Ratby", "Thornton", "Bagworth", "Leicestershire"],
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "08:00",
+      "closes": "17:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Saturday",
+      "opens": "08:30",
+      "closes": "12:30"
+    }
+  ],
+  "priceRange": "££"
+}
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { background: #0F1214; color: #F2EEE4; font-family: 'Archivo', sans-serif; -webkit-font-smoothing: antialiased; }
+  ::selection { background: #FFC400; color: #0F1214; }
+
+  .display { font-family: 'Archivo Black', sans-serif; text-transform: uppercase; line-height: .92; letter-spacing: -0.01em; }
+  .sc { font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; font-weight: 600; }
+
+  .ol-yellow { color: transparent; -webkit-text-stroke: 3px #FFC400; }
+  .ol-ink { color: transparent; -webkit-text-stroke: 3px #0F1214; }
+  .ol-ink-giant { color: transparent; -webkit-text-stroke: 4px #0F1214; }
+  .ol-muted { color: transparent; -webkit-text-stroke: 2px #9AA0A6; }
+
+  .hs { box-shadow: 10px 10px 0 #0F1214; }
+  .hs-sm { box-shadow: 6px 6px 0 #0F1214; }
+
+  .chevron {
+    clip-path: polygon(0 0, 38% 0, 68% 50%, 38% 100%, 0 100%, 30% 50%);
+    background: #FFC400;
+  }
+
+  #siteNav { transform: translateY(-100%); transition: transform .45s cubic-bezier(.22,1,.36,1); }
+  #siteNav.nav-on { transform: translateY(0); }
+
+  .rv { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.22,1,.36,1); }
+  .rv.in { opacity: 1; transform: none; }
+
+  .acc-body { max-height: 0; overflow: hidden; transition: max-height .5s cubic-bezier(.22,1,.36,1); }
+  .acc.open .acc-icon { transform: rotate(45deg); }
+  .acc-icon { transition: transform .3s ease; }
+
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 3px solid #FFC400; outline-offset: 3px;
+  }
+
+  .btn-lift { transition: transform .18s ease, box-shadow .18s ease; }
+  .btn-lift:hover { transform: translate(-2px,-2px); box-shadow: 8px 8px 0 rgba(0,0,0,.35); }
+  .btn-lift:active { transform: translate(0,0); box-shadow: none; }
+
+  .star-flat { color: #FFC400; text-shadow: 2px 2px 0 #0F1214; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .rv { opacity: 1 !important; transform: none !important; transition: none; }
+    #siteNav { transition: none; }
+  }
+</style>
+</head>
+<body class="font-body">
+<div style="position:relative;z-index:99999;background:#fff;color:#111;font:15px/1.45 system-ui,sans-serif;padding:10px 16px;text-align:center;border-bottom:3px solid #111">Hillside Motors is a made-up garage. The AI wrote this page, and it invented the prices and the three reviews. The form isn't connected. <a href="../" style="color:#111;text-decoration:underline">Back to the project</a></div>
+
+<!-- ============ STICKY NAV (appears on scroll) ============ -->
+<header id="siteNav" class="fixed top-0 inset-x-0 z-50 bg-ink/95 backdrop-blur-sm border-b-4 border-hazard">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between gap-6">
+    <a href="#forecourt" class="display text-lg tracking-tight text-paper">HILLSIDE <span class="text-hazard">MOTORS</span></a>
+    <nav class="hidden lg:flex items-center gap-7 sc text-paper/70">
+      <a href="#mot" class="hover:text-hazard transition-colors">MOT</a>
+      <a href="#servicing" class="hover:text-hazard transition-colors">Servicing</a>
+      <a href="#repairs" class="hover:text-hazard transition-colors">Repairs</a>
+      <a href="#hours" class="hover:text-hazard transition-colors">Hours</a>
+      <a href="#find-us" class="hover:text-hazard transition-colors">Find us</a>
+      <a href="#reviews" class="hover:text-hazard transition-colors">Reviews</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="tel:+441632960133" class="btn-lift hidden sm:inline-flex items-center gap-2 bg-hazard text-ink display text-sm rounded-full px-6 py-2.5">
+        <i class="fa-solid fa-phone text-xs"></i> Book your MOT
+      </a>
+      <button id="menuBtn" aria-label="Open menu" class="lg:hidden w-11 h-11 inline-flex items-center justify-center border-2 border-paper/30 text-paper hover:border-hazard hover:text-hazard transition-colors">
+        <i class="fa-solid fa-bars text-lg"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MOBILE MENU ============ -->
+<div id="mobileMenu" class="fixed inset-0 z-[60] bg-ink hidden flex-col">
+  <div class="flex items-center justify-between px-5 h-16 border-b-4 border-hazard">
+    <span class="display text-lg text-paper">HILLSIDE <span class="text-hazard">MOTORS</span></span>
+    <button id="menuClose" aria-label="Close menu" class="w-11 h-11 inline-flex items-center justify-center border-2 border-paper/30 text-paper hover:border-hazard hover:text-hazard transition-colors">
+      <i class="fa-solid fa-xmark text-xl"></i>
+    </button>
+  </div>
+  <nav class="flex-1 flex flex-col justify-center px-8 gap-2">
+    <a href="#mot" class="menu-link display text-4xl sm:text-5xl text-paper py-2 border-b-2 border-paper/10 hover:text-hazard transition-colors"><span class="text-hazard text-base align-top mr-3">01</span>MOT</a>
+    <a href="#servicing" class="menu-link display text-4xl sm:text-5xl text-paper py-2 border-b-2 border-paper/10 hover:text-hazard transition-colors"><span class="text-hazard text-base align-top mr-3">02</span>Servicing</a>
+    <a href="#repairs" class="menu-link display text-4xl sm:text-5xl text-paper py-2 border-b-2 border-paper/10 hover:text-hazard transition-colors"><span class="text-hazard text-base align-top mr-3">03</span>Repairs</a>
+    <a href="#hours" class="menu-link display text-4xl sm:text-5xl text-paper py-2 border-b-2 border-paper/10 hover:text-hazard transition-colors"><span class="text-hazard text-base align-top mr-3">04</span>Hours</a>
+    <a href="#find-us" class="menu-link display text-4xl sm:text-5xl text-paper py-2 border-b-2 border-paper/10 hover:text-hazard transition-colors"><span class="text-hazard text-base align-top mr-3">05</span>Find us</a>
+    <a href="#reviews" class="menu-link display text-4xl sm:text-5xl text-paper py-2 hover:text-hazard transition-colors"><span class="text-hazard text-base align-top mr-3">06</span>Reviews</a>
+  </nav>
+  <div class="px-8 pb-10">
+    <a href="tel:+441632960133" class="btn-lift w-full inline-flex items-center justify-center gap-3 bg-hazard text-ink display text-2xl rounded-full px-8 py-5">
+      <i class="fa-solid fa-phone"></i> Book your MOT
+    </a>
+    <p class="sc text-paper/50 text-center mt-5">Mon–Fri 8:00–17:30 &nbsp;•&nbsp; Sat 8:30–12:30 &nbsp;•&nbsp; Sun closed</p>
+  </div>
+</div>
+
+<main>
+
+<!-- ============ 1. FORECOURT (HERO) ============ -->
+<section id="forecourt" class="relative min-h-[100svh] flex flex-col bg-ink overflow-hidden">
+  <!-- background art + overlay -->
+  <div class="absolute inset-0 bg-cover bg-center" style="background-image:url('hero.jpg')"></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-ink/90 via-ink/75 to-ink/90"></div>
+
+  <!-- flat yellow chevron behind headline -->
+  <div class="chevron absolute top-[10%] -right-[10vw] w-[52vw] max-w-[720px] h-[78%] opacity-35 pointer-events-none select-none z-0"></div>
+
+  <!-- slim top strip -->
+  <div class="relative z-10 border-b border-paper/15">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 py-3 flex items-center justify-between sc text-paper/60">
+      <a href="tel:+441632960133" class="inline-flex items-center gap-2 text-paper hover:text-hazard transition-colors">
+        <i class="fa-solid fa-phone text-hazard"></i> 01632 960 133
+      </a>
+      <span class="hidden sm:inline">Markfield, Leicestershire</span>
+      <span class="sm:hidden">Markfield, Leics.</span>
+    </div>
+  </div>
+
+  <!-- headline block -->
+  <div class="relative z-10 flex-1 flex flex-col justify-center max-w-7xl mx-auto w-full px-5 md:px-8 py-14">
+    <h1 class="display text-paper text-[clamp(2.7rem,9.5vw,8.6rem)] rv">
+      <span class="block">Markfield&rsquo;s</span>
+      <span class="block">Independent Garage</span>
+      <span class="block">&amp; <span class="text-hazard">MOT</span> Centre</span>
+    </h1>
+    <p class="rv mt-8 max-w-2xl text-paper/80 text-base md:text-lg leading-relaxed">
+      We&rsquo;re an independent garage and MOT centre right here in Markfield, looking after cars and small vans from the village and the surrounding lanes. MOTs, servicing, tyres, brakes and general repairs — done properly, quoted honestly, and never started without your say-so.
+    </p>
+    <!-- proof element -->
+    <div class="rv mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+      <span class="flex gap-1 text-hazard text-sm" aria-hidden="true">
+        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+      </span>
+      <p class="text-sm text-paper/70 font-medium">Repeat custom and word of mouth from Markfield, Groby, Ratby, Thornton &amp; Bagworth — that&rsquo;s most of our work.</p>
+    </div>
+  </div>
+
+  <!-- bottom row -->
+  <div class="relative z-10 border-t border-paper/15">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 py-6 flex flex-col md:flex-row md:items-center gap-6 md:gap-10">
+      <a href="tel:+441632960133" class="btn-lift inline-flex items-center justify-center gap-3 bg-hazard text-ink display text-xl md:text-2xl rounded-full px-10 md:px-14 py-5 md:py-6 self-start">
+        <i class="fa-solid fa-phone"></i> Book your MOT
+      </a>
+      <p class="sc text-paper/60 md:ml-auto md:text-right leading-loose">
+        Mon–Fri 8:00–17:30<br class="md:hidden"> <span class="hidden md:inline">•</span> Sat 8:30–12:30<br class="md:hidden"> <span class="hidden md:inline">•</span> <span class="text-paper/40">Sun closed</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. THE MOT BAY ============ -->
+<section id="mot" class="relative bg-hazard text-ink overflow-hidden scroll-mt-20">
+  <!-- giant outline MOT running off the right edge -->
+  <div aria-hidden="true" class="ol-ink-giant display absolute top-1/2 -translate-y-1/2 -right-[7vw] leading-none select-none pointer-events-none z-0" style="font-size:34vw;">MOT</div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-28 grid md:grid-cols-3 gap-10 md:gap-14 items-start">
+    <div class="rv">
+      <p class="sc text-ink/60 flex items-center gap-2"><span class="inline-block w-3 h-3 bg-ink"></span> The MOT Bay</p>
+      <h2 class="display text-[clamp(2.2rem,5vw,4.2rem)] mt-4">Class 4 MOTs, six days a week</h2>
+    </div>
+
+    <div class="md:col-span-2 rv">
+      <div class="hs bg-hazard border-4 border-ink p-7 md:p-10">
+        <p class="text-base md:text-lg leading-relaxed font-medium">
+          Class 4 MOTs for cars and small vans, with slots six days a week and early drop-off from 8am. A test takes about an hour, so you can wait with a coffee or leave the car and we&rsquo;ll ring the moment it&rsquo;s done. If anything fails, we show you exactly what and why, quote the fix, and only go ahead when you say yes.
+        </p>
+        <ul class="mt-8 grid sm:grid-cols-2 gap-x-8 gap-y-4">
+          <li class="flex items-start gap-3 font-semibold"><i class="fa-solid fa-check mt-1"></i> Class 4 — cars &amp; small vans</li>
+          <li class="flex items-start gap-3 font-semibold"><i class="fa-solid fa-check mt-1"></i> Slots six days a week, drop-off from 8am</li>
+          <li class="flex items-start gap-3 font-semibold"><i class="fa-solid fa-check mt-1"></i> About an hour — wait with a coffee</li>
+          <li class="flex items-start gap-3 font-semibold"><i class="fa-solid fa-check mt-1"></i> Under the £54.85 government cap</li>
+          <li class="flex items-start gap-3 font-semibold sm:col-span-2"><i class="fa-solid fa-check mt-1"></i> Fails shown and quoted first — fixed only with your yes</li>
+        </ul>
+        <div class="mt-10 flex flex-wrap items-center gap-5">
+          <a href="tel:+441632960133" class="btn-lift inline-flex items-center gap-3 bg-ink text-hazard display text-lg md:text-xl rounded-full px-10 py-5">
+            <i class="fa-solid fa-phone text-sm"></i> Book your MOT
+          </a>
+          <p class="sc text-ink/60">Exact price confirmed when you book</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. SERVICE SCHEDULE ============ -->
+<section id="servicing" class="bg-paper text-ink scroll-mt-20">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 pt-20 md:pt-28 pb-14">
+    <p class="sc text-ink/50 flex items-center gap-2 rv"><span class="inline-block w-3 h-3 bg-hazard"></span> Service Schedule</p>
+    <h2 class="display text-[clamp(2.2rem,5vw,4.4rem)] mt-4 max-w-4xl rv">Proper servicing without the main-dealer bill</h2>
+    <p class="mt-6 max-w-3xl text-ink/75 text-base md:text-lg leading-relaxed rv">
+      Interim and full services for most makes and models, using quality parts and oils that match your manufacturer&rsquo;s specification — so your warranty stays intact and your service book stays stamped. We follow the schedule your car actually needs, not a menu of extras, and the price we quote is the price you pay. Ring with your registration and we&rsquo;ll quote in minutes.
+    </p>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-5 md:px-8 pb-20 md:pb-24">
+    <div class="grid md:grid-cols-2">
+      <!-- Interim -->
+      <div class="rv py-4 md:py-2 md:pr-12">
+        <h3 class="sc text-ink/50">Interim</h3>
+        <p class="display mt-2"><span class="sc align-top text-ink/50 mr-2">From</span><span class="text-[clamp(3.4rem,7vw,6rem)]">£119</span></p>
+        <p class="text-ink/60 text-sm mt-1 font-medium">Most makes &amp; models — every 6 months or 6,000 miles</p>
+        <ul class="mt-7 space-y-3">
+          <li class="flex items-start gap-3 font-semibold border-t-2 border-ink/15 pt-3"><i class="fa-solid fa-check mt-1 text-ink"></i> Oil &amp; filter change</li>
+          <li class="flex items-start gap-3 font-semibold border-t-2 border-ink/15 pt-3"><i class="fa-solid fa-check mt-1 text-ink"></i> Fluid levels checked &amp; topped up</li>
+          <li class="flex items-start gap-3 font-semibold border-t-2 border-ink/15 pt-3"><i class="fa-solid fa-check mt-1 text-ink"></i> Brakes, tyres, lights &amp; battery check</li>
+          <li class="flex items-start gap-3 font-semibold border-t-2 border-ink/15 pt-3"><i class="fa-solid fa-check mt-1 text-ink"></i> Service book stamped</li>
+        </ul>
+      </div>
+      <!-- Full -->
+      <div class="rv py-4 md:py-2 md:pl-12 border-t-8 md:border-t-0 md:border-l-8 border-ink mt-10 md:mt-0 pt-10 md:pt-2">
+        <h3 class="sc text-ink/50">Full</h3>
+        <p class="display mt-2"><span class="sc align-top text-ink/50 mr-2">From</span><span class="text-[clamp(3.4rem,7vw,6rem)]">£189</span></p>
+        <p class="text-ink/60 text-sm mt-1 font-medium">To your maker&rsquo;s schedule — annually or by mileage</p>
+        <ul class="mt-7 space-y-3">
+          <li class="flex items-start gap-3 font-semibold border-t-2 border-ink/15 pt-3"><i class="fa-solid fa-check mt-1 text-ink"></i> Everything in the interim service</li>
+          <li class="flex items-start gap-3 font-semibold border-t-2 border-ink/15 pt-3"><i class="fa-solid fa-check mt-1 text-ink"></i> Filters &amp; plugs per manufacturer schedule</li>
+          <li class="flex items-start gap-3 font-semibold border-t-2 border-ink/15 pt-3"><i class="fa-solid fa-check mt-1 text-ink"></i> Manufacturer-spec parts &amp; oils</li>
+          <li class="flex items-start gap-3 font-semibold border-t-2 border-ink/15 pt-3"><i class="fa-solid fa-check mt-1 text-ink"></i> Book stamped or digital record updated</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- warranty strip -->
+  <div class="bg-ink text-paper">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 py-7 flex flex-col md:flex-row md:items-center gap-3 md:gap-8 rv">
+      <p class="display text-hazard text-lg md:text-xl shrink-0">Warranty-safe servicing</p>
+      <p class="text-paper/75 text-sm md:text-base font-medium">Block exemption rules mean we follow your maker&rsquo;s schedule with matching-quality parts — your manufacturer warranty stays intact, and your service book stays stamped.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. THE PARTS BOARD ============ -->
+<section id="repairs" class="bg-ink text-paper scroll-mt-20">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-28">
+    <p class="sc text-paper/50 flex items-center gap-2 rv"><span class="inline-block w-3 h-3 bg-hazard"></span> The Parts Board</p>
+    <h2 class="display text-[clamp(2.2rem,5vw,4.4rem)] mt-4 max-w-5xl rv">Tyres, brakes and the parts that keep you safe</h2>
+    <p class="mt-6 max-w-3xl text-paper/70 text-base md:text-lg leading-relaxed rv">The jobs that keep you safe and legal, done on the same day more often than not.</p>
+
+    <div class="mt-14">
+      <!-- Row 01 -->
+      <div class="rv flex flex-col md:flex-row md:items-baseline gap-2 md:gap-10 py-9 border-t-2 border-paper/25">
+        <span class="ol-yellow display leading-none text-[clamp(3.6rem,8vw,7.5rem)] md:w-44 shrink-0 select-none" aria-hidden="true">01</span>
+        <h3 class="display text-[clamp(1.6rem,3.4vw,3rem)] md:flex-1">Tyres</h3>
+        <p class="text-paper/70 md:text-right md:max-w-xs font-medium">All the main brands, usually fitted same-day if you ring before lunch.</p>
+      </div>
+      <!-- Row 02 -->
+      <div class="rv flex flex-col md:flex-row md:items-baseline gap-2 md:gap-10 py-9 border-t-2 border-paper/25">
+        <span class="ol-yellow display leading-none text-[clamp(3.6rem,8vw,7.5rem)] md:w-44 shrink-0 select-none" aria-hidden="true">02</span>
+        <h3 class="display text-[clamp(1.6rem,3.4vw,3rem)] md:flex-1">Brakes</h3>
+        <p class="text-paper/70 md:text-right md:max-w-xs font-medium">Checked free with any service; discs and pads replaced in pairs so the car pulls up straight.</p>
+      </div>
+      <!-- Row 03 -->
+      <div class="rv flex flex-col md:flex-row md:items-baseline gap-2 md:gap-10 py-9 border-t-2 border-paper/25">
+        <span class="ol-yellow display leading-none text-[clamp(3.6rem,8vw,7.5rem)] md:w-44 shrink-0 select-none" aria-hidden="true">03</span>
+        <h3 class="display text-[clamp(1.6rem,3.4vw,3rem)] md:flex-1">Exhausts &amp; Batteries</h3>
+        <p class="text-paper/70 md:text-right md:max-w-xs font-medium">Tested, supplied and fitted — same day more often than not.</p>
+      </div>
+      <!-- Row 04 -->
+      <div class="rv flex flex-col md:flex-row md:items-baseline gap-2 md:gap-10 py-9 border-t-2 border-b-2 border-paper/25">
+        <span class="ol-yellow display leading-none text-[clamp(3.6rem,8vw,7.5rem)] md:w-44 shrink-0 select-none" aria-hidden="true">04</span>
+        <h3 class="display text-[clamp(1.6rem,3.4vw,3rem)] md:flex-1">Suspension, Wipers &amp; Bulbs</h3>
+        <p class="text-paper/70 md:text-right md:max-w-xs font-medium">The small stuff that still fails MOTs — sorted while you wait where we can.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. THE PROMISE ============ -->
+<section id="promise" class="bg-paper text-ink scroll-mt-20">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 py-24 md:py-36">
+    <p class="sc text-ink/50 text-center flex items-center justify-center gap-2 rv"><span class="inline-block w-3 h-3 bg-hazard"></span> The Promise <span class="inline-block w-3 h-3 bg-hazard"></span></p>
+    <h2 class="display text-center text-[clamp(2.6rem,7vw,6.4rem)] mt-6 rv">No work without your say-so. <span class="text-hazard" style="-webkit-text-stroke:2px #0F1214;">Ever.</span></h2>
+
+    <div class="mt-20 md:mt-28">
+      <div class="rv grid md:grid-cols-[70px_1fr_300px] items-baseline gap-3 md:gap-8 border-t-4 border-ink py-9">
+        <span class="display text-2xl text-ink/40">1</span>
+        <h3 class="display text-[clamp(1.5rem,3.2vw,2.6rem)]">Quote first, always</h3>
+        <p class="text-ink/65 md:text-right font-medium">Every job starts with a price, not a surprise — and the bill matches the quote.</p>
+      </div>
+      <div class="rv grid md:grid-cols-[70px_1fr_300px] items-baseline gap-3 md:gap-8 border-t-4 border-ink py-9">
+        <span class="display text-2xl text-ink/40">2</span>
+        <h3 class="display text-[clamp(1.5rem,3.2vw,2.6rem)]">We phone before anything extra</h3>
+        <p class="text-ink/65 md:text-right font-medium">Find something on the ramp? We stop and ring you — photos if you want them — before a single extra part is fitted.</p>
+      </div>
+      <div class="rv grid md:grid-cols-[70px_1fr_300px] items-baseline gap-3 md:gap-8 border-t-4 border-b-4 border-ink py-9">
+        <span class="display text-2xl text-ink/40">3</span>
+        <h3 class="display text-[clamp(1.5rem,3.2vw,2.6rem)]">Old parts in a box</h3>
+        <p class="text-ink/65 md:text-right font-medium">Yours to look at. Anything on the bill you don&rsquo;t understand, explained in plain English.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. HOURS BOARD ============ -->
+<section id="hours" class="bg-hazard text-ink scroll-mt-20">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 py-20 md:py-28">
+    <p class="sc text-ink/60 flex items-center gap-2 rv"><span class="inline-block w-3 h-3 bg-ink"></span> Hours Board</p>
+    <h2 class="display text-[clamp(2.2rem,5vw,4.4rem)] mt-4 rv">Open six days a week</h2>
+
+    <div class="hs rv mt-12 border-[6px] border-ink bg-hazard">
+      <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 px-6 md:px-10 py-7 md:py-9">
+        <h3 class="display text-[clamp(1.9rem,5.5vw,4.4rem)]">Mon–Fri</h3>
+        <p class="display text-[clamp(1.9rem,5.5vw,4.4rem)]">8:00–17:30</p>
+      </div>
+      <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 px-6 md:px-10 py-7 md:py-9 border-t-4 border-ink">
+        <h3 class="display text-[clamp(1.9rem,5.5vw,4.4rem)]">Saturday</h3>
+        <p class="display text-[clamp(1.9rem,5.5vw,4.4rem)]">8:30–12:30</p>
+      </div>
+      <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 px-6 md:px-10 py-7 md:py-9 border-t-4 border-ink">
+        <h3 class="display text-[clamp(1.9rem,5.5vw,4.4rem)] text-ink/45">Sunday</h3>
+        <p class="ol-muted display text-[clamp(1.9rem,5.5vw,4.4rem)]">Closed</p>
+      </div>
+    </div>
+
+    <p class="sc text-ink/65 mt-8 leading-loose rv">
+      Saturday MOT slots go quickly — it&rsquo;s worth booking a week ahead.<br class="hidden md:block">
+      Mornings tricky? Drop the car from 8:00 and collect after work — we&rsquo;ll keep it locked in the yard.
+    </p>
+  </div>
+</section>
+
+<!-- ============ 7. GETTING HERE ============ -->
+<section id="find-us" class="bg-ink text-paper scroll-mt-20">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-28">
+    <p class="sc text-paper/50 flex items-center gap-2 rv"><span class="inline-block w-3 h-3 bg-hazard"></span> Getting Here</p>
+    <h2 class="display text-[clamp(2.2rem,5vw,4.4rem)] mt-4 rv">Find us in the middle of Markfield</h2>
+
+    <div class="mt-14 grid lg:grid-cols-5 gap-10 lg:gap-14 items-start">
+      <!-- map panel -->
+      <div class="lg:col-span-3 rv">
+        <div class="relative border-4 border-paper/20 bg-[#181E22] h-[380px] md:h-[480px] overflow-hidden">
+          <svg class="absolute inset-0 w-full h-full" viewBox="0 0 480 320" preserveAspectRatio="none" aria-hidden="true">
+            <rect width="480" height="320" fill="#181E22"/>
+            <g stroke="#2C343B" stroke-width="14" fill="none">
+              <path d="M80 0 V320"/>
+              <path d="M250 0 V320"/>
+              <path d="M400 0 V320"/>
+              <path d="M0 95 H480"/>
+              <path d="M0 215 H480"/>
+              <path d="M0 320 L480 30"/>
+            </g>
+            <g stroke="#232A30" stroke-width="5" fill="none">
+              <path d="M165 0 V320"/>
+              <path d="M325 0 V320"/>
+              <path d="M0 155 H480"/>
+              <path d="M0 265 H480"/>
+            </g>
+            <path d="M30 305 C140 270 190 190 300 160 S420 95 446 74" stroke="#FFC400" stroke-width="6" fill="none" stroke-dasharray="16 11"/>
+          </svg>
+          <!-- pin -->
+          <div class="absolute" style="left:88%; top:22%; transform:translate(-50%,-92%);">
+            <svg width="64" height="84" viewBox="0 0 64 84" aria-hidden="true">
+              <path d="M32 2C16 2 4 14 4 29c0 19 28 53 28 53s28-34 28-53C60 14 48 2 32 2z" fill="#FFC400"/>
+              <circle cx="32" cy="29" r="11" fill="#0F1214"/>
+            </svg>
+          </div>
+          <div class="absolute bg-hazard text-ink display text-xs md:text-sm px-4 py-2" style="left:88%; top:22%; transform:translate(-50%,18%);">You are here</div>
+          <p class="sc text-paper/40 absolute bottom-4 left-5">A50 &nbsp;•&nbsp; Markfield village</p>
+          <span class="absolute top-4 right-5 w-8 h-8 border-2 border-paper/25 flex items-center justify-center text-paper/40 text-xs font-bold" aria-hidden="true">N</span>
+        </div>
+      </div>
+
+      <!-- copy column -->
+      <div class="lg:col-span-2 rv">
+        <div class="space-y-5">
+          <p class="display text-[clamp(1.35rem,2.3vw,2rem)]">Markfield village — two minutes off the <span class="text-hazard">A50</span> between Groby &amp; Coalville.</p>
+          <p class="display text-[clamp(1.35rem,2.3vw,2rem)] text-paper/85">Easy run from Ratby, Thornton, Bagworth &amp; the lanes between.</p>
+          <p class="display text-[clamp(1.35rem,2.3vw,2rem)] text-paper/85">Parking on site — pull in, hand over the keys, gone in two minutes.</p>
+        </div>
+        <p class="text-paper/65 mt-7 font-medium leading-relaxed">Need collecting locally? Ask when you book and we&rsquo;ll see what we can do.</p>
+        <a href="tel:+441632960133" class="display block mt-8 text-hazard text-[clamp(1.9rem,3.6vw,3.1rem)] leading-none hover:text-paper transition-colors">01632 960 133</a>
+
+        <div class="grid grid-cols-2 gap-4 mt-10">
+          <figure>
+            <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22600%22%20viewBox%3D%220%200%20800%20600%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23F2EEE4%22%2F%3E%3Cg%20opacity%3D%220.18%22%20fill%3D%22none%22%20stroke%3D%22%23F2EEE4%22%20stroke-width%3D%222%22%3E%3Ccircle%20cx%3D%22400%22%20cy%3D%22274%22%20r%3D%2230%22%2F%3E%3Cpath%20d%3D%22M322%20362%20l52%20-46%20l38%2032%20l30%20-24%20l56%2038%20z%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%2250%25%22%20y%3D%22396%22%20text-anchor%3D%22middle%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2217%22%20letter-spacing%3D%221.5%22%20fill%3D%22%23F2EEE4%22%20opacity%3D%220.55%22%3ETHE%20TEAM%20OUT%20FRONT%3C%2Ftext%3E%3C%2Fsvg%3E" alt="The Hillside Motors team standing outside the workshop in Markfield" class="w-full h-auto border-4 border-paper/25" loading="lazy">
+            <figcaption class="sc text-paper/45 mt-2">The team out front</figcaption>
+          </figure>
+          <figure>
+            <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22600%22%20viewBox%3D%220%200%20800%20600%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23F2EEE4%22%2F%3E%3Cg%20opacity%3D%220.18%22%20fill%3D%22none%22%20stroke%3D%22%23F2EEE4%22%20stroke-width%3D%222%22%3E%3Ccircle%20cx%3D%22400%22%20cy%3D%22274%22%20r%3D%2230%22%2F%3E%3Cpath%20d%3D%22M322%20362%20l52%20-46%20l38%2032%20l30%20-24%20l56%2038%20z%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%2250%25%22%20y%3D%22396%22%20text-anchor%3D%22middle%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2217%22%20letter-spacing%3D%221.5%22%20fill%3D%22%23F2EEE4%22%20opacity%3D%220.55%22%3EGARAGE%20FRONTAGE%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Hillside Motors garage frontage in the middle of Markfield village" class="w-full h-auto border-4 border-paper/25" loading="lazy">
+            <figcaption class="sc text-paper/45 mt-2">The garage frontage</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. WORD OF MOUTH ============ -->
+<section id="reviews" class="bg-paper text-ink scroll-mt-20">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-28">
+    <p class="sc text-ink/50 flex items-center gap-2 rv"><span class="inline-block w-3 h-3 bg-hazard"></span> Word of Mouth</p>
+    <h2 class="display text-[clamp(2.2rem,5vw,4.4rem)] mt-4 rv">The garage the village recommends</h2>
+    <p class="mt-6 max-w-4xl text-ink/75 text-lg md:text-xl leading-relaxed font-medium rv">Most of our work comes from people who&rsquo;ve been coming for years — and the neighbours and family they send our way.</p>
+
+    <div class="mt-16 flex flex-col md:flex-row md:items-stretch gap-8 md:gap-7">
+      <!-- Sarah -->
+      <figure class="rv hs bg-[#FBF8F0] border-4 border-ink p-8 md:flex-[1] flex flex-col">
+        <div class="flex gap-1.5 text-lg star-flat" aria-label="Five star review">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <blockquote class="mt-6 text-lg md:text-xl font-semibold leading-snug flex-1">&ldquo;Rang me before doing anything extra. Bill matched the quote exactly.&rdquo;</blockquote>
+        <figcaption class="mt-8 pt-5 border-t-2 border-ink/15">
+          <span class="display text-lg block">Sarah</span>
+          <span class="sc text-ink/50">Markfield</span>
+        </figcaption>
+      </figure>
+      <!-- Dave (raised + tilted) -->
+      <figure class="rv hs bg-[#FBF8F0] border-4 border-ink p-9 md:flex-[1.35] flex flex-col md:-translate-y-6 md:rotate-[-1.5deg]">
+        <div class="flex gap-1.5 text-xl star-flat" aria-label="Five star review">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <blockquote class="mt-6 text-xl md:text-2xl font-semibold leading-snug flex-1">&ldquo;Fifteen years with Hillside, three cars, never once let down.&rdquo;</blockquote>
+        <figcaption class="mt-8 pt-5 border-t-2 border-ink/15">
+          <span class="display text-lg block">Dave</span>
+          <span class="sc text-ink/50">Ratby</span>
+        </figcaption>
+      </figure>
+      <!-- Priya -->
+      <figure class="rv hs bg-[#FBF8F0] border-4 border-ink p-8 md:flex-[0.92] flex flex-col md:mt-10">
+        <div class="flex gap-1.5 text-lg star-flat" aria-label="Five star review">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <blockquote class="mt-6 text-lg md:text-xl font-semibold leading-snug flex-1">&ldquo;Explained the MOT fail properly and had me back on the road next day.&rdquo;</blockquote>
+        <figcaption class="mt-8 pt-5 border-t-2 border-ink/15">
+          <span class="display text-lg block">Priya</span>
+          <span class="sc text-ink/50">Groby</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. THE BOOKING BLOCK ============ -->
+<section id="book" class="bg-hazard text-ink scroll-mt-20">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 py-24 md:py-36 text-center">
+    <h2 class="display text-[clamp(3.4rem,13vw,11.5rem)] rv">
+      <span class="block">Book your</span>
+      <span class="block">MOT</span>
+    </h2>
+    <a href="tel:+441632960133" class="display inline-block mt-8 md:mt-10 text-[clamp(1.8rem,4.5vw,3.4rem)] leading-none hover:opacity-70 transition-opacity rv">01632 960 133</a>
+    <div class="mt-10 md:mt-12 rv">
+      <a href="tel:+441632960133" class="btn-lift inline-flex items-center gap-4 bg-ink text-hazard display text-2xl md:text-3xl rounded-full px-14 md:px-20 py-6 md:py-8">
+        <i class="fa-solid fa-phone text-xl md:text-2xl"></i> Call to book
+      </a>
+    </div>
+    <p class="sc text-ink/65 mt-10 leading-loose max-w-2xl mx-auto rv">
+      Have your registration handy — slots usually within the week. Test up to a month early and keep your renewal date.
+    </p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="bg-ink text-paper scroll-mt-20">
+  <div class="max-w-5xl mx-auto px-5 md:px-8 py-20 md:py-28">
+    <p class="sc text-paper/50 flex items-center gap-2 rv"><span class="inline-block w-3 h-3 bg-hazard"></span> Good to Know</p>
+    <h2 class="display text-[clamp(2.2rem,5vw,4.2rem)] mt-4 rv">Straight answers</h2>
+
+    <div class="mt-14">
+      <div class="acc rv border-t-2 border-paper/20">
+        <button class="acc-btn w-full flex items-center justify-between gap-6 py-7 text-left" aria-expanded="false">
+          <h3 class="display text-lg md:text-2xl">How much is an MOT at Hillside?</h3>
+          <span class="acc-icon shrink-0 w-10 h-10 border-2 border-hazard text-hazard flex items-center justify-center"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="acc-body">
+          <p class="pb-8 pr-4 md:pr-24 text-paper/70 leading-relaxed">The government caps a car MOT at £54.85, and like most independents we charge less than the cap — ring us and we&rsquo;ll confirm the exact price before you book. If the car fails, we quote any repairs first, and retest fees are reduced or free depending on the work and timing.</p>
+        </div>
+      </div>
+
+      <div class="acc rv border-t-2 border-paper/20">
+        <button class="acc-btn w-full flex items-center justify-between gap-6 py-7 text-left" aria-expanded="false">
+          <h3 class="display text-lg md:text-2xl">Will servicing with an independent garage affect my warranty?</h3>
+          <span class="acc-icon shrink-0 w-10 h-10 border-2 border-hazard text-hazard flex items-center justify-center"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="acc-body">
+          <p class="pb-8 pr-4 md:pr-24 text-paper/70 leading-relaxed">No. Block exemption rules mean you can have your car serviced with us without affecting the manufacturer&rsquo;s warranty, as long as the maker&rsquo;s schedule is followed and parts of matching quality are used — which is exactly what we do. We stamp the service book or update the digital record either way.</p>
+        </div>
+      </div>
+
+      <div class="acc rv border-t-2 border-paper/20">
+        <button class="acc-btn w-full flex items-center justify-between gap-6 py-7 text-left" aria-expanded="false">
+          <h3 class="display text-lg md:text-2xl">Can I wait while my MOT is done?</h3>
+          <span class="acc-icon shrink-0 w-10 h-10 border-2 border-hazard text-hazard flex items-center justify-center"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="acc-body">
+          <p class="pb-8 pr-4 md:pr-24 text-paper/70 leading-relaxed">Yes. A test usually takes 45 minutes to an hour, and you&rsquo;re welcome to wait with a coffee in reception. If you&rsquo;d rather leave the car, drop it with us from 8am and we&rsquo;ll phone as soon as the result is in — most cars are ready to collect the same day.</p>
+        </div>
+      </div>
+
+      <div class="acc rv border-t-2 border-paper/20">
+        <button class="acc-btn w-full flex items-center justify-between gap-6 py-7 text-left" aria-expanded="false">
+          <h3 class="display text-lg md:text-2xl">My MOT isn&rsquo;t due yet — when should I book?</h3>
+          <span class="acc-icon shrink-0 w-10 h-10 border-2 border-hazard text-hazard flex items-center justify-center"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="acc-body">
+          <p class="pb-8 pr-4 md:pr-24 text-paper/70 leading-relaxed">You can have your car tested up to a month minus a day before the current certificate runs out and still keep the same renewal date next year. Booking early is the smart move: if the car fails on something, you&rsquo;re not left without transport while it&rsquo;s sorted.</p>
+        </div>
+      </div>
+
+      <div class="acc rv border-t-2 border-paper/20">
+        <button class="acc-btn w-full flex items-center justify-between gap-6 py-7 text-left" aria-expanded="false">
+          <h3 class="display text-lg md:text-2xl">Do I need to book, or can I just turn up?</h3>
+          <span class="acc-icon shrink-0 w-10 h-10 border-2 border-hazard text-hazard flex items-center justify-center"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="acc-body">
+          <p class="pb-8 pr-4 md:pr-24 text-paper/70 leading-relaxed">Booking is always safest — Saturday mornings especially can fill up a week ahead. For tyres, ring before lunch and we can usually have them fitted the same day. If the car&rsquo;s off the road with something urgent, phone us and we&rsquo;ll do our best to squeeze you in.</p>
+        </div>
+      </div>
+
+      <div class="acc rv border-t-2 border-b-2 border-paper/20">
+        <button class="acc-btn w-full flex items-center justify-between gap-6 py-7 text-left" aria-expanded="false">
+          <h3 class="display text-lg md:text-2xl">Do you collect cars locally?</h3>
+          <span class="acc-icon shrink-0 w-10 h-10 border-2 border-hazard text-hazard flex items-center justify-center"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="acc-body">
+          <p class="pb-8 pr-4 md:pr-24 text-paper/70 leading-relaxed">We can often collect and return cars within Markfield and the nearby villages by arrangement — just ask when you book. There&rsquo;s parking on site if you&rsquo;re dropping off yourself, and you&rsquo;re welcome to leave the car with us all day and collect it after work.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CALLBACK FORM ============ -->
+<section id="callback" class="bg-paper text-ink scroll-mt-20">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 py-20 md:py-28 grid md:grid-cols-2 gap-12 md:gap-16 items-start">
+    <div class="rv">
+      <p class="sc text-ink/50 flex items-center gap-2"><span class="inline-block w-3 h-3 bg-hazard"></span> Request a Callback</p>
+      <h2 class="display text-[clamp(2.2rem,5vw,4rem)] mt-4">Can&rsquo;t talk right now?</h2>
+      <p class="mt-6 text-ink/75 text-base md:text-lg leading-relaxed font-medium">Leave your name, email and a line about the car — registration if you have it — and we&rsquo;ll ring you back within working hours. For anything urgent, calling is always fastest.</p>
+      <a href="tel:+441632960133" class="display inline-block mt-8 text-[clamp(1.6rem,3vw,2.4rem)] leading-none border-b-4 border-hazard hover:text-ink/60 transition-colors">01632 960 133</a>
+    </div>
+
+    <div class="rv">
+      <form id="leadForm" class="hs border-4 border-ink bg-white p-7 md:p-9" novalidate>
+        <div class="mb-6">
+          <label for="name" class="sc text-ink/60 block mb-2">Your name</label>
+          <input type="text" id="name" name="name" required autocomplete="name" class="w-full border-4 border-ink bg-white px-4 py-3 font-medium focus:border-hazard" placeholder="e.g. Alex Freeman">
+        </div>
+        <div class="mb-6">
+          <label for="email" class="sc text-ink/60 block mb-2">Email</label>
+          <input type="email" id="email" name="email" required autocomplete="email" class="w-full border-4 border-ink bg-white px-4 py-3 font-medium focus:border-hazard" placeholder="you@example.co.uk">
+        </div>
+        <div class="mb-8">
+          <label for="message" class="sc text-ink/60 block mb-2">What&rsquo;s the car doing?</label>
+          <textarea id="message" name="message" rows="4" required class="w-full border-4 border-ink bg-white px-4 py-3 font-medium focus:border-hazard resize-y" placeholder="Registration if you have it, and what&rsquo;s wrong in your own words"></textarea>
+        </div>
+        <button type="submit" id="leadSubmit" class="btn-lift w-full inline-flex items-center justify-center gap-3 bg-hazard text-ink display text-xl rounded-full px-8 py-5 border-4 border-ink">
+          <i class="fa-solid fa-phone text-base"></i> Request a callback
+        </button>
+        <p class="sc text-ink/45 text-center mt-5">We&rsquo;ll ring you back within working hours</p>
+      </form>
+
+      <div id="leadSuccess" class="hidden hs border-4 border-ink bg-hazard p-8 md:p-10 text-center">
+        <span class="inline-flex w-16 h-16 items-center justify-center border-4 border-ink rounded-full bg-ink text-hazard text-2xl mb-6"><i class="fa-solid fa-check"></i></span>
+        <p class="display text-2xl md:text-3xl">Request logged</p>
+        <p class="mt-4 font-semibold text-ink/80">Thanks — we&rsquo;ve got your details and we&rsquo;ll ring you back within working hours.</p>
+        <p class="mt-2 text-ink/70 font-medium">Need us sooner? Call <a href="tel:+441632960133" class="font-bold underline decoration-4 underline-offset-4">01632 960 133</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-ink text-paper border-t-8 border-hazard">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-14">
+    <div class="flex flex-col md:flex-row md:items-start justify-between gap-10">
+      <div>
+        <p class="display text-3xl">HILLSIDE <span class="text-hazard">MOTORS</span></p>
+        <p class="mt-4 text-paper/65 font-medium max-w-md leading-relaxed">Independent garage &amp; MOT centre in Markfield, Leicestershire — serving Markfield, Groby, Ratby, Thornton, Bagworth and the surrounding villages.</p>
+      </div>
+      <div class="sc text-paper/55 leading-loose">
+        <p class="text-paper/80 display text-sm tracking-normal mb-3">Opening hours</p>
+        <p>Mon–Fri &nbsp;8:00–17:30</p>
+        <p>Saturday &nbsp;8:30–12:30</p>
+        <p>Sunday &nbsp;Closed</p>
+      </div>
+      <div>
+        <p class="display text-sm text-paper/80 mb-3">Book your MOT</p>
+        <a href="tel:+441632960133" class="display text-2xl text-hazard hover:text-paper transition-colors">01632 960 133</a>
+        <nav class="mt-6 flex flex-wrap gap-x-5 gap-y-2 sc text-paper/55">
+          <a href="#mot" class="hover:text-hazard transition-colors">MOT</a>
+          <a href="#servicing" class="hover:text-hazard transition-colors">Servicing</a>
+          <a href="#repairs" class="hover:text-hazard transition-colors">Repairs</a>
+          <a href="#hours" class="hover:text-hazard transition-colors">Hours</a>
+          <a href="#faq" class="hover:text-hazard transition-colors">FAQs</a>
+        </nav>
+      </div>
+    </div>
+    <div class="mt-12 pt-7 border-t border-paper/15 flex flex-col sm:flex-row justify-between gap-3 sc text-paper/40">
+      <p>&copy; <span id="yr">2026</span> Hillside Motors, Markfield, Leicestershire</p>
+      <p>Quote first. Phone before extras. Old parts in a box.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- sticky nav reveal ---- */
+  var nav = document.getElementById('siteNav');
+  var hero = document.getElementById('forecourt');
+  function onScroll() {
+    var trigger = hero.offsetHeight * 0.72;
+    if (window.scrollY > trigger) { nav.classList.add('nav-on'); }
+    else { nav.classList.remove('nav-on'); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---- mobile menu ---- */
+  var menu = document.getElementById('mobileMenu');
+  var openBtn = document.getElementById('menuBtn');
+  var closeBtn = document.getElementById('menuClose');
+  function openMenu() { menu.classList.remove('hidden'); menu.classList.add('flex'); document.body.classList.add('overflow-hidden'); }
+  function closeMenu() { menu.classList.add('hidden'); menu.classList.remove('flex'); document.body.classList.remove('overflow-hidden'); }
+  openBtn.addEventListener('click', openMenu);
+  closeBtn.addEventListener('click', closeMenu);
+  menu.querySelectorAll('.menu-link').forEach(function (a) { a.addEventListener('click', closeMenu); });
+
+  /* ---- FAQ accordion ---- */
+  document.querySelectorAll('.acc-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var acc = btn.closest('.acc');
+      var body = acc.querySelector('.acc-body');
+      var isOpen = acc.classList.contains('open');
+      if (isOpen) {
+        body.style.maxHeight = '0px';
+        acc.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      } else {
+        body.style.maxHeight = body.scrollHeight + 'px';
+        acc.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  /* ---- lead form ---- */
+  var form = document.getElementById('leadForm');
+  var success = document.getElementById('leadSuccess');
+  var submitBtn = document.getElementById('leadSubmit');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fa-solid fa-check"></i> Sent';
+    form.classList.add('hidden');
+    success.classList.remove('hidden');
+    success.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+  });
+
+  /* ---- scroll reveal ---- */
+  var items = document.querySelectorAll('.rv');
+  if (reduced || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---- footer year ---- */
+  document.getElementById('yr').textContent = new Date().getFullYear();
+})();
+</script>
+
+</body>
+</html>
