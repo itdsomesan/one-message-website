@@ -16,6 +16,11 @@ Nothing to install. It works on a phone too.
 
 > **Where it stands:** Ready to try. I tested the message with Claude and the page passed every check on the first try. I haven't tested it with ChatGPT or Gemini yet.
 
+## What it's for, and what it's not
+
+- **Good for:** a first version of a one-page website for a small business.
+- **Not for:** online shops, bookings or sites with many pages. The contact form isn't connected, and the AI can make things up, so read every word before it goes online.
+
 ## The problem
 
 A one-page website for a garage or a florist isn't hard, but somebody has to write it, design it, make it work on a phone and put it online. For the owner that's a job for "one day". So people look them up and find nothing.
