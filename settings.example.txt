@@ -1,0 +1,16 @@
+# Copy this file, name the copy settings.txt and fill it in. settings.txt is never uploaded to GitHub.
+
+# The table. Leave the first line if you use baserow.io. On your own server, put its address.
+BASEROW_URL=https://api.baserow.io
+BASEROW_TOKEN=
+BASEROW_TABLE=
+
+# The AI. Set a spending limit on the key before you use it.
+OPENROUTER_KEY=
+MODEL=moonshotai/kimi-k3
+BUILDS_A_DAY=5
+
+# "no" keeps the pages on this computer. "cloudflare" puts each one online at a test address.
+PUBLISH=no
+CLOUDFLARE_TOKEN=
+CLOUDFLARE_ACCOUNT=

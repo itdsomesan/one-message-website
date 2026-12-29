@@ -1,102 +1,90 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>One message website: a finished page from a short description</title>
-<meta name="description" content="Watch one message become a live website, then make a page for your own business with any AI chat. It checks the result and shows what the AI may have made up.">
+<title>One message website: how my website factory is built</title>
+<meta name="description" content="Watch one short request become a live website in about nine minutes, then see how the factory behind it is built, step by step.">
 <style>
 :root{--bg:#f4f5f1;--card:#fff;--line:#cfd3c8;--text:#1c211b;--soft:#535b50;--accent:#1f5f43;--good:#1f6b45;--bad:#a3311f;--warn:#7a5200;--warnbg:#fff3d6}
 @media(prefers-color-scheme:dark){:root{--bg:#151815;--card:#1e231e;--line:#3a4239;--text:#eef1ea;--soft:#b3bbae;--accent:#8fd3ae;--good:#8fd3ae;--bad:#ff9d8c;--warn:#ffd27d;--warnbg:#33290f}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:860px;margin:0 auto;padding:44px 20px 72px}h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:0 0 14px;text-wrap:balance}h2{font-size:27px;line-height:1.2;margin:56px 0 8px}h3{font-size:19px;margin:28px 0 8px}
-p{margin:0 0 14px;max-width:68ch}.lead{font-size:20px}.soft,small{color:var(--soft)}a{color:var(--accent)}
+main{max-width:860px;margin:0 auto;padding:44px 20px 72px}h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:0 0 14px;text-wrap:balance}h2{font-size:27px;line-height:1.2;margin:56px 0 8px}h3{font-size:21px;line-height:1.25;margin:0 0 6px}
+p{margin:0 0 14px;max-width:68ch}.lead{font-size:20px}.soft{color:var(--soft)}a{color:var(--accent)}a:focus-visible,video:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 video{width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;background:#000;display:block;margin:22px 0 10px}
-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}form>.wide{grid-column:1/-1}label{display:block;font-weight:600}label small{font-weight:400;display:block}
-input,select,textarea{width:100%;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:5px}textarea{min-height:110px;resize:vertical}
-button{font:inherit;font-weight:600;border-radius:8px;padding:11px 18px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--bg)}button.plain{background:transparent;color:var(--accent)}
-:is(a,button,input,select,textarea,summary,iframe):focus-visible{outline:3px solid var(--accent);outline-offset:2px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
-#prompt{min-height:210px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}ul.checks{list-style:none;padding:0;margin:8px 0;columns:2;column-gap:28px}.checks li{break-inside:avoid;padding:5px 0 5px 28px;position:relative}.checks li:before{position:absolute;left:0;font-weight:700}.ok:before{content:"✓";color:var(--good)}.no:before{content:"✕";color:var(--bad)}.no b{color:var(--bad)}.no small{display:block}
-#claims{background:var(--warnbg);border-radius:10px;padding:16px 20px;margin:20px 0}#claims h3{margin:0 0 6px;color:var(--warn)}#claims ul{margin:8px 0 0;padding-left:20px}#claims li{overflow-wrap:anywhere}
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:18px}.gallery figure{margin:0}.gallery img{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--line)}figcaption{color:var(--soft);margin-top:5px}iframe{width:100%;height:640px;border:1px solid var(--line);border-radius:10px;background:#fff}[hidden]{display:none!important}.score{font-size:22px;font-weight:700}
-@media(max-width:640px){.gallery{grid-template-columns:1fr}form{grid-template-columns:1fr}ul.checks{columns:1}iframe{height:540px}}
+.steps{list-style:none;padding:0;margin:26px 0 0;counter-reset:s}.steps>li{counter-increment:s;position:relative;padding:0 0 38px 62px}.steps>li:before{content:counter(s);position:absolute;left:0;top:-4px;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--bg);font-weight:700;display:grid;place-items:center}
+.steps>li:not(:last-child):after{content:"";position:absolute;left:18px;top:42px;bottom:10px;width:2px;background:var(--line)}
+.real{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-top:12px}.real>:last-child{margin-bottom:0}.real>b:first-child{display:block;margin-bottom:6px}
+.scroll{overflow-x:auto}table.when th{white-space:nowrap;padding-right:20px}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}
+.tag{background:var(--warnbg);color:var(--warn);border-radius:6px;padding:2px 9px;font-weight:600}.tag.ok{background:transparent;border:1px solid var(--good);color:var(--good)}
+.sw{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 12px}.sw span{display:flex;align-items:center;gap:8px}.sw i{width:30px;height:30px;border-radius:6px;border:1px solid var(--line)}.real ol{margin:0;padding-left:22px}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace}ul{padding-left:22px}li{margin-bottom:5px}
+.warn{background:var(--warnbg);border-radius:10px;padding:16px 20px}.warn>:last-child{margin-bottom:0}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:18px}.gallery figure{margin:0}.gallery img{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--line)}figcaption{color:var(--soft);margin-top:5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.two .real{margin:0}.btn{display:inline-block;background:var(--accent);color:var(--bg);font-weight:700;text-decoration:none;border-radius:8px;padding:12px 20px}@media(max-width:640px){.two{grid-template-columns:1fr}.real tr:first-child:has(th+th+th){display:none}.real:has(th+th+th) td{display:block;border:0;padding:4px 0}.when tr,.when th,.when td{display:block;padding:0;border:0}.when tr{border-bottom:1px solid var(--line);padding:12px 0}.gallery{grid-template-columns:1fr}.steps>li{padding-left:50px}.steps>li:before{width:34px;height:34px}.steps>li:not(:last-child):after{left:16px}}
 </style></head><body><main>
 <h1>One message in. A finished website out.</h1>
-<p class="lead">I send one message on my phone. About nine minutes later there's a new website online. Watch it happen, then make a page for your own business below.</p>
+<p class="lead">I type one short request. About nine minutes later there's a new website online. Watch it happen, then see how the factory behind it is built.</p>
 <video controls preload="metadata" poster="poster.jpg"><source src="demo.mp4" type="video/mp4">Your browser can't play the video. <a href="demo.mp4">Download it</a>.</video>
 <p class="soft">2 minutes 24 seconds, with music and words on screen, no speech. The waiting is sped up and the clock shows the real time. The garage is made up. I blurred private details. The music is mine, made with Suno.</p>
 <p><a href="example/">Open the garage website from the video</a></p>
 
+<h2>How the factory works</h2>
+<p>It's a small program on my server at home that takes requests from a table and turns each one into a website. I built it. The AI only does steps 4 and 5. The boxes show what really came out for the garage.</p>
+<ol class="steps">
+<li><h3>A request goes in a table</h3>
+<p>Every website starts as one row in Baserow, an online table a bit like a spreadsheet. The row says what to build, and its status is Pending. I can type it in myself. In the video my assistant on Telegram adds it for me, but the factory works the same without it.</p>
+<div class="real scroll"><b>The garage's row</b><table><tr><th>Name</th><th>Request</th><th>Status</th></tr><tr><td>Hillside Motors</td><td>Build a one-page website for a local garage in Markfield called Hillside Motors. Show their services (MOT, servicing, tyres, brakes), opening hours and a "Book your MOT" button.</td><td><span class="tag">Pending</span></td></tr></table></div></li>
+<li><h3>My server picks it up</h3>
+<p>The program looks at the table every 5 seconds. When it finds a Pending row, it changes it to Processing and starts. It builds one website at a time. If the request has a link to an old website, it reads that page first.</p></li>
+<li><h3>It chooses a style</h3>
+<p>Ask an AI for "a nice design" and every page looks the same. So I wrote 11 clear styles, and the program picks one and skips the last four it used.</p>
+<div class="real"><b>The garage got: Colour-block</b><p>Big blocks of colour from edge to edge, very large letters, bold flat shapes and hardly any pictures.</p></div></li>
+<li><h3>The AI plans the page</h3>
+<p>The request and the style go to an AI model called Kimi K3. It doesn't write the page yet. It sends back a plan: who the page is for, the colours, the letters, and every section with its heading and words.</p>
+<div class="real"><b>The garage's plan</b><div class="sw"><span><i style="background:#0F1214"></i>Ink black</span><span><i style="background:#F2EEE4"></i>Off-white</span><span><i style="background:#FFC400"></i>Hazard yellow</span></div><p>Nine sections, in this order:</p><ol><li>Markfield&#x27;s independent garage &amp; MOT centre</li><li>Class 4 MOTs, six days a week</li><li>Proper servicing without the main-dealer bill</li><li>Tyres, brakes and the parts that keep you safe</li><li>No work without your say-so. Ever.</li><li>Open six days a week</li><li>Find us in the middle of Markfield</li><li>The garage the village recommends</li><li>Book your MOT</li></ol></div></li>
+<li><h3>The AI writes the page</h3>
+<p>The plan goes back to the same AI with my writing rules, and it writes the whole website as one file. Another free tool, Pollinations, makes the background picture at the top. Where the owner's own photos should go, there's a plain box.</p>
+<div class="real"><b>The garage's page</b><p>One file with 48,460 characters. This step takes most of the nine minutes.</p></div></li>
+<li><h3>The program checks it</h3>
+<p>An AI can stop halfway or skip things, so nothing goes online unchecked. The program looks for a complete page, a contact form and no pop-ups. Then it goes through 14 rules, such as a good title for Google, one main heading and a button to call.</p>
+<ul><li><b>Something important is wrong:</b> the page goes back to the AI once, with a list of what to fix.</li><li><b>It's still broken:</b> nothing goes online. The row says Failed, and why.</li></ul></li>
+<li><h3>It's saved as one simple file</h3>
+<p>The finished website is one HTML file, a normal web page. Double-click it and it opens in your browser, without anything being online. That's a working draft: open the same file in a text editor, change a word, save, and look again.</p>
+<div class="real"><b>Your draft, if you build your own</b><pre>sites/1/public/index.html</pre><p style="margin-top:12px"><a href="example/index.html" download="garage-draft.html">Download the garage's file</a> and try it yourself.</p></div></li>
+<li><h3>It goes online</h3>
+<p>The program sends the page to Cloudflare and gets a web address back. It's a test address, hidden from search engines. The row changes to Done, with the link in it.</p>
+<div class="real"><b>The last lines from the garage's run</b><pre>Free-form page passed validation (48460 chars)
+Deploying Cloudflare Worker [app-row-133]...
+Live Worker deployed</pre></div></li>
+</ol>
+
+<h2>Then a person looks at it</h2>
+<div class="warn"><p><b>The garage page passed the checks, and still wasn't true.</b> The AI made up three happy customers, three prices, a phone number and "fifteen years". The checks can see if a page is finished. They can't know if it's honest.</p><p>So a page only goes on a customer's own address after I've read it and said yes. The contact form isn't connected until then either.</p></div>
+
+<h2>How I built it</h2>
+<p>It didn't start like this. The first version worked on day one, and every website it made looked the same.</p>
+<div class="scroll"><table class="when">
+<tr><th>July 2026</th><td><b>First tests.</b> A few single pages, to learn how to put a website on Cloudflare.</td></tr>
+<tr><th>1 August</th><td><b>The first factory.</b> A row in the table, a plan from the AI, and one fixed template to put the words in. It worked, but every site had the same shape: top banner, services, prices, questions.</td></tr>
+<tr><th>2 August</th><td><b>No more template.</b> Now the AI writes the whole page. That brought new problems: pages cut off halfway, and stock photos that didn't fit. So I added the checks, the second try, the background picture and the plain boxes for real photos. Each site also gets its own sections.</td></tr>
+<tr><th>29 November</th><td><b>Styles and rules.</b> The pages still leaned towards the same look, so I wrote the 11 styles. I also added the 14 rules for search engines and visitors.</td></tr>
+<tr><th>16 December</th><td><b>The run in the video.</b> One message on Telegram, live in about nine minutes.</td></tr>
+<tr><th>22 December</th><td><b>Hidden from search.</b> Test addresses now tell search engines to stay away.</td></tr>
+<tr><th>Next</th><td><b>No made-up facts.</b> The AI should only use what the request says, and I should get a warning when it doesn't. I'm testing that now.</td></tr>
+</table></div>
+
+<h2>What it's built with</h2>
+<div class="scroll"><table><tr><th>Part</th><th>What I use</th></tr>
+<tr><td>The table of requests</td><td>Baserow</td></tr><tr><td>The program that runs it all</td><td>Node.js, about 700 lines, on my Unraid server at home</td></tr><tr><td>The AI that plans and writes</td><td>Kimi K3, through OpenRouter</td></tr><tr><td>The picture at the top</td><td>Pollinations</td></tr><tr><td>Putting it online</td><td>Cloudflare Workers</td></tr><tr><td>Sending a request from my phone (optional)</td><td>Hermes, an open-source assistant, on Telegram</td></tr></table></div>
+
+<h2>Build your own</h2>
+<p>My own factory is tied to my accounts, so I wrote a small clean version anyone can use. There are two ways. Start with the first one: the second only adds to it.</p>
+<div class="two"><div class="real"><b>1. The simple way: a table and a script</b><p>You type the request in Baserow. The script on your computer builds the website and saves the draft.</p><p><b>You need:</b> a Baserow account, an OpenRouter key with a little credit, and Node.js.</p></div>
+<div class="real"><b>2. Add an assistant on Telegram</b><p>You send a rough message from your phone. The assistant asks for what's missing, writes a better request, and sends it when you say yes.</p><p><b>You need:</b> the simple way working, and an assistant that can run a command. I use Hermes, which is open source.</p></div></div>
+<p style="margin-top:18px"><a class="btn" href="https://github.com/itdsomesan/one-message-website#build-your-own">Open the steps</a></p>
+
+<h2>Thank you, Nick Saraev</h2>
+<p>The idea came from Nick. In <a href="https://www.youtube.com/watch?v=h6G9R4UxR6g">his video</a> he gives Claude one prompt and it designs 25 websites on its own. I went a different way, with Baserow, my own server and Kimi K3, because that's what I already use. If you use Claude, his way might be easier for you.</p>
+
 <h2>More from the same factory</h2>
 <p>Six more test websites it made, each with its own look. The businesses are made up, and so are their ratings, years and badges.</p>
 <div class="gallery"><figure><img src="gallery/travel-guide.jpg" width="960" height="600" loading="lazy" alt="A travel guide for Asia, white with big red numbers"><figcaption>Travel guide</figcaption></figure><figure><img src="gallery/roofer.jpg" width="960" height="600" loading="lazy" alt="A roofer, cream with clay red and rounded letters"><figcaption>Roofer</figcaption></figure><figure><img src="gallery/day-spa.jpg" width="960" height="600" loading="lazy" alt="A day spa, misty green hills and thin letters"><figcaption>Day spa</figcaption></figure><figure><img src="gallery/garage.jpg" width="960" height="600" loading="lazy" alt="A second garage page, cream and green with a stamp"><figcaption>The same garage, another try</figcaption></figure><figure><img src="gallery/web-studio.jpg" width="960" height="600" loading="lazy" alt="A web studio, cream with very large serif letters"><figcaption>Web studio</figcaption></figure><figure><img src="gallery/spa-retreat.jpg" width="960" height="600" loading="lazy" alt="A spa retreat, a foggy lake and small thin letters"><figcaption>Spa retreat</figcaption></figure></div>
-
-<h2>Make one for your business</h2>
-<p>This is the hand-made version of the same idea. You bring any AI chat, such as ChatGPT, Claude or Gemini. Nothing you type here is sent or saved by this page.</p>
-
-<h3>1. Say what you do</h3>
-<div class="row"><button type="button" class="plain" id="fill">Fill in an example</button></div>
-<form id="facts">
-<label>Business name<input name="name" required maxlength="80"></label>
-<label>Town or area<input name="town" required maxlength="80"></label>
-<label class="wide">What do you do?<input name="what" required maxlength="200"></label>
-<label class="wide">Services<small>With prices, if you want them on the page</small><input name="services" maxlength="500"></label>
-<label>Opening hours<input name="hours" maxlength="160"></label>
-<label>Phone or email<small>It will be on the page</small><input name="contact" required maxlength="120"></label>
-<label>What should visitors do?<input name="action" maxlength="80" placeholder="Book, call, ask for a quote"></label>
-<label>Style<select name="style"></select></label>
-<label class="wide">Proof<small>Real reviews, qualifications or years in business. Leave it empty if you have none</small><textarea name="proof" maxlength="1500"></textarea></label>
-<div class="wide"><button>Write my message</button></div>
-</form>
-
-<div id="step2" hidden>
-<h3>2. Send this message to your AI chat</h3>
-<textarea id="prompt" readonly aria-label="Message for your AI chat"></textarea>
-<div class="row"><button type="button" id="copy">Copy the message</button><span id="copied" role="status"></span></div>
-</div>
-
-<h3 id="s3">3. Paste the answer here</h3>
-<p>Copy everything the AI wrote back. This page checks it and shows you the website.</p>
-<textarea id="answer" aria-label="The AI's answer" placeholder="<!DOCTYPE html> ..."></textarea>
-<div class="row"><button type="button" id="check">Check it</button><button type="button" class="plain" id="garage">Try it with the garage website</button></div>
-<div id="result" role="status" aria-live="polite"></div>
-<div id="shown" hidden>
-<div id="claims"></div>
-<ul class="checks" id="checks"></ul>
-<div class="row"><button type="button" class="plain" id="fix">Copy a message to fix it</button><button type="button" id="save">Download the website</button></div>
-<iframe id="view" title="Your website" sandbox="allow-scripts"></iframe>
-</div>
-
-<h2>Before you put it online</h2>
-<ul><li>Read every word. The checks look for patterns, they can't know what's true.</li><li>The contact form isn't connected. A person who fills it in reaches nobody until you or someone else connects it.</li><li>The file is called <code>index.html</code>. Hosts such as Cloudflare, Netlify and GitHub Pages can put a single file online, and they have free plans.</li></ul>
-<p>How the automatic one works, and what I learned from it: <a href="https://github.com/itdsomesan/one-message-website">the project page</a>.</p>
-</main>
-<script src="factory.js"></script>
-<script>
-const $=id=>document.getElementById(id),form=$('facts');let page='',facts={},isGarage=false;
-form.elements.style.innerHTML=STYLES.map(s=>`<option>${s.name}</option>`).join('');
-const EXAMPLE={name:'Fern & Thistle',what:'Flower shop with same-day local delivery',town:'Oakham, Rutland',services:'Bouquets, wedding flowers, funeral flowers, weekly office flowers',hours:'Tuesday to Saturday, 9am to 5pm',contact:'01632 960 142',action:'Order flowers by phone',proof:'',style:'Editorial serif'};
-$('fill').onclick=()=>{for(const k in EXAMPLE)form.elements[k].value=EXAMPLE[k]};
-form.onsubmit=e=>{e.preventDefault();facts=Object.fromEntries(new FormData(form));
- $('prompt').value=buildPrompt(facts,new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}));
- $('step2').hidden=false;$('copied').textContent='';$('step2').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
-async function copy(text,box){try{await navigator.clipboard.writeText(text);$('copied').textContent='Copied'}catch{if(box){box.focus();box.select()}$('copied').textContent='Select the text and copy it'}}
-$('copy').onclick=()=>copy($('prompt').value,$('prompt'));
-const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
-let checks=[],claims=[];
-function run(){
- page=takeHtml($('answer').value);$('shown').hidden=!page;
- if(!page){$('result').textContent=$('answer').value.trim()?"I can't find a website in that. Copy the AI's whole answer, from <!DOCTYPE html> to </html>.":'Paste the answer first.';return}
- checks=checkPage(page);claims=findClaims(page,facts);const ok=checks.filter(c=>c.ok).length;
- $('result').replaceChildren(el('p','score',`${ok} of ${checks.length} checks passed`));
- $('checks').replaceChildren(...checks.map(c=>{const li=el('li',c.ok?'ok':'no');li.append(el(c.ok?'span':'b','',c.name));if(!c.ok)li.append(el('small','',c.fix));return li}));
- const box=$('claims');box.replaceChildren(el('h3','',claims.length?`Is this true? ${claims.length} thing${claims.length>1?'s':''} you didn't tell it`:'Nothing stood out as made up'));
- box.append(el('p','',claims.length?"The AI may have made these up. Take out anything that isn't true before the page goes online. Fake reviews can get you into real trouble.":"I looked for phone numbers, prices, reviews, years and qualifications you didn't give. Still read every word yourself."));
- if(claims.length){const u=el('ul');claims.forEach(c=>u.append(el('li','',`${c.kind}: ${c.value}`)));box.append(u)}
- $('fix').hidden=ok===checks.length&&!claims.length;$('fix').textContent='Copy a message to fix it';
- $('view').srcdoc=isGarage?page.replaceAll('hero.jpg','example/hero.jpg'):page}
-$('check').onclick=()=>{isGarage=false;run()};
-$('garage').onclick=async()=>{try{const r=await fetch('example/index.html');if(!r.ok)throw 0;$('answer').value=await r.text();const keep=facts;facts={name:'Hillside Motors',town:'Markfield',what:'MOT, servicing, tyres, brakes'};isGarage=true;run();facts=keep}catch{$('result').textContent="I couldn't open the example. It only works on the online page."}};
-$('fix').onclick=async()=>{const bad=checks.filter(c=>!c.ok).map(c=>`- ${c.name}. ${c.fix}`),inv=claims.map(c=>`- ${c.kind}: ${c.value}`);
- const m=['Please correct the page and give me the whole HTML file again, in one code block.',bad.length?'\nThese checks failed:\n'+bad.join('\n'):'',inv.length?'\nI did not give you these facts. Remove them, and don\'t replace them with other invented ones:\n'+inv.join('\n'):''].filter(Boolean).join('\n');
- try{await navigator.clipboard.writeText(m);$('fix').textContent='Copied. Paste it in the AI chat'}catch{$('answer').value=m;$('fix').textContent='The message is in the box above'}};
-$('save').onclick=()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([page],{type:'text/html'}));a.download='index.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
-</script>
-</body></html>
+</main></body></html>

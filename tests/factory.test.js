@@ -1,5 +1,5 @@
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path');
-const F = require('../docs/factory.js');
+const F = require('../rules.js');
 const read = p => fs.readFileSync(path.join(__dirname, '..', p), 'utf8');
 const garage = read('docs/example/index.html');
 const facts = { name: 'Fern & Thistle', what: 'Flower shop', town: 'Oakham', services: 'Bouquets from £25', hours: '', contact: '01632 960 142', action: 'Order by phone', proof: 'Gas Safe', style: 'Dark luxe' };
@@ -48,6 +48,18 @@ test("it doesn't question facts the owner gave", () => {
   assert.deepEqual(F.findClaims(page.replace('£25', '£2'), facts).map(x => x.value), ['£2']);
 });
 test('no private details in the public files', () => {
-  const all = ['README.md', 'docs/index.html', 'docs/factory.js', 'docs/example/index.html'].map(read).join('\n');
+  const all = ['README.md', 'docs/index.html', 'rules.js', 'factory.js', 'settings.example.txt', 'agent/SKILL.md', 'docs/example/index.html'].map(read).join('\n');
   assert.doesNotMatch(all, /01530|1530 ?249|192\.168|\/mnt\/|baserow\.\w+\.uk|sk-or-/i);
+});
+test('every link and picture on the pages exists', () => {
+  const root = path.join(__dirname, '..');
+  const has = (from, l) => /^(https?:|#|mailto:)/.test(l) || fs.existsSync(path.join(root, from, l.split('#')[0]));
+  for (const [, l] of read('docs/index.html').matchAll(/(?:src|href|poster)="([^"]+)"/g)) assert.ok(has('docs', l), l);
+  for (const [, l] of read('README.md').matchAll(/\]\(([^)\s]+)\)/g)) assert.ok(has('.', l), l);
+});
+test('the page says the same numbers as the rules', () => {
+  const page = read('docs/index.html');
+  assert.ok(page.includes(`${F.STYLES.length} clear styles`));
+  assert.equal(F.checkPage(garage).filter(c => c.group === 'rules').length, 14);
+  assert.ok(page.includes('14 rules'));
 });
