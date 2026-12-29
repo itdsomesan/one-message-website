@@ -74,17 +74,19 @@ Two ways. Do the simple one first. The second only adds to it.
 
 ### The simple way: a table and a script
 
-**1. Make the table.** Open a free account on [baserow.io](https://baserow.io) and make a table with these five columns, spelled the same:
+**1. Make the table.** Open a free account on [baserow.io](https://baserow.io). Click **New table**, then **Paste table data**, and paste this in:
 
-| Column | Type |
-|---|---|
-| Name | Single line text |
-| Request | Long text |
-| Status | Single select, with the options Pending, Processing, Done and Failed |
-| Link | Single line text |
-| Notes | Long text |
+```text
+Name	Request	Status	Link	Notes
+Example	Too short	Pending		
+Example	Too short	Processing		
+Example	Too short	Done		
+Example	Too short	Failed		
+```
 
-**2. Get the table's key.** In Baserow, click your workspace name, then Settings, Database tokens, Create token. Give it only this table, with create, read and update. Copy it straight away, because it's shown once. The table's number is in brackets next to its name, under the three dots.
+Leave "First row is header" ticked and press **Add table**. Now click the small arrow on the **Status** column, choose **Edit field**, change its type to **Single select** and save. Baserow fills in the four choices by itself. You can delete the example rows after that.
+
+**2. Get the table's key.** Click your workspace name at the top left, then **My settings**, **Database tokens**, **Create token**. **A new key can open everything you have, so narrow it down:** switch off all four permissions, click **show databases**, and tick only create, read and update for this one table. The table's number is next to its name there, for example "id: 1071". The three dots next to the key's name let you copy it.
 
 **3. Get a key for the AI.** On [OpenRouter](https://openrouter.ai/settings/keys), add a little credit and create a key. **Set a credit limit on it**, such as $5, so a mistake can't cost more.
 
