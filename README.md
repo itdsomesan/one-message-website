@@ -110,7 +110,7 @@ It looks for new rows every 5 seconds and builds one website at a time. Stop it 
 
 **8. Open your draft.** The Notes column says where it is, for example `sites/1/public/index.html`. Double-click it. The notes also list any detail that wasn't in your request. Read every word, and change what's wrong in a text editor.
 
-**9. Put it online, if you want to.** Make a Cloudflare API token from the "Edit Cloudflare Workers" template and put it in `settings.txt`. Then, with your row number:
+**9. Put it online, if you want to.** Make a Cloudflare API token from the "Edit Cloudflare Workers" template and put it in `settings.txt` as `CLOUDFLARE_TOKEN`. If you have more than one Cloudflare account, fill in `CLOUDFLARE_ACCOUNT` too. Then, with your row number:
 
 ```bash
 node factory.js publish 1
