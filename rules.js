@@ -117,7 +117,7 @@ function findClaims(html, f = {}) {
   for (const p of phones) { const t = tail(p); if (t && !digits.includes(t) && !usedPhones.has(t)) { usedPhones.add(t); add('Phone number', p); } }
   for (const e of all(/[\w.+-]+@[\w-]+\.[\w.-]*\w/g, text + ' ' + [...html.matchAll(/href=["']mailto:([^"'?]+)/gi)].map(m => m[1]).join(' '))) if (!mine.includes(e.toLowerCase()) && !/example\./i.test(e)) add('Email', e);
   for (const p of all(/£\s?\d[\d,]*(?:\.\d\d)?/g)) if (!mine.replace(/£\s/g, '£').split(/[^£\d.,]+/).map(x => x.replace(/[.,]$/, '')).includes(p.replace(/\s/g, ''))) add('Price', p);
-  for (const y of all(/\b(?:since|established|est\.?|founded)(?: in)?\s+(?:19|20)\d\d\b|\b(?:\d+|ten|fifteen|twenty|thirty|forty|fifty)\+?\s+years\b/gi)) if (!mine.includes(y.toLowerCase())) add('Years', y);
+  for (const y of all(/\b(?:since|established|est\.?|founded)(?: in)?\s+(?:19|20)\d\d\b|\b(?:\d+|ten|fifteen|twenty|thirty|forty|fifty)\+?\s+years\b(?: old\b)?/gi)) if (!/^[1-5] years old$/i.test(y) && !mine.includes(y.toLowerCase())) add('Years', y);
   for (const n of all(/\b\d(?:\.\d)?\s?(?:\/|out of)\s?5\b|\b[1-9][\d,]*\+?\s+(?:happy |satisfied )?(?:reviews|customers|clients|projects|jobs)\b|\b\d{1,3}\s?%/gi)) if (!mine.includes(n.toLowerCase())) add('Number', n);
   for (const q of all(/\b(?:accredited|certified|award[- ]winning|gas safe|niceic|checkatrade|which\? trusted|fully insured|iso ?\d{4,5})\b/gi)) if (!mine.includes(q.toLowerCase())) add('Qualification or award', q);
   const quotes = [...html.matchAll(/<blockquote\b[^>]*>([\s\S]*?)<\/blockquote>/gi)].map(m => visibleText(m[1]));

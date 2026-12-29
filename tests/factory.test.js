@@ -47,6 +47,10 @@ test("it doesn't question facts the owner gave", () => {
   assert.deepEqual(F.findClaims(page, facts), []);
   assert.deepEqual(F.findClaims(page.replace('£25', '£2'), facts).map(x => x.value), ['£2']);
 });
+test('a car being 3 years old is not a made-up fact, a business of 15 years is', () => {
+  assert.deepEqual(F.findClaims('<p>A car needs its first MOT when it is 3 years old.</p>', facts), []);
+  assert.equal(F.findClaims('<p>15 years in Markfield. Our garage is 20 years old.</p>', facts).length, 2);
+});
 test('no private details in the public files', () => {
   const all = ['README.md', 'docs/index.html', 'rules.js', 'factory.js', 'settings.example.txt', 'agent/SKILL.md', 'docs/example/index.html'].map(read).join('\n');
   assert.doesNotMatch(all, /01530|1530 ?249|192\.168|\/mnt\/|baserow\.\w+\.uk|sk-or-/i);
