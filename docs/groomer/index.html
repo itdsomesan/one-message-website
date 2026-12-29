@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paws &amp; Suds | Dog Grooming in Coalville, Leicestershire</title>
+<meta name="description" content="One-to-one dog grooming in Coalville, with full grooms, baths, nail trims and gentle first visits for puppies. Use the form to ask for an appointment.">
+<meta property="og:title" content="Paws &amp; Suds | Dog Grooming in Coalville, Leicestershire">
+<meta property="og:description" content="One-to-one dog grooming in Coalville, with full grooms, baths, nail trims and gentle first visits for puppies. Use the form to ask for an appointment.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Paws & Suds",
+  "description": "Dog grooming salon in Coalville, Leicestershire. Full grooms, baths, nail trims and gentle first visits for puppies, with one dog at a time.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Coalville",
+    "addressRegion": "Leicestershire",
+    "addressCountry": "GB"
+  },
+  "areaServed": { "@type": "City", "name": "Coalville" },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Dog grooming services",
+    "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Full groom" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Bath" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Nail trim" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Puppy's first visit" } }
+    ]
+  }
+}
+</script>
+<style>
+  :root{
+    --cream:#FFF6E9;
+    --ink:#33202E;
+    --ink-deep:#2A1A24;
+    --ink-soft:#5a4453;
+    --teal:#17768A;
+    --aqua:#9ADBE8;
+    --aqua-soft:#DFF3F7;
+    --coral:#FF7A59;
+    --sun:#FFC53D;
+    --pink:#FFD7E6;
+    --white:#FFFFFF;
+    --radius-xl:30px;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none !important}
+  html{scroll-behavior:smooth;scroll-padding-top:96px}
+  body{
+    font-family:'Nunito',system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.7;
+    overflow-x:clip;
+  }
+  h1,h2,h3{font-family:'Fredoka',sans-serif;line-height:1.12;font-weight:600}
+  svg{display:block}
+  a{color:inherit}
+  ::selection{background:var(--aqua);color:var(--ink)}
+  :focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+
+  .container{width:min(1120px,100% - 3rem);margin-inline:auto}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:60;
+    background:rgba(255,246,233,.9);
+    backdrop-filter:blur(10px);
+    border-bottom:2px solid rgba(51,32,46,.1);
+  }
+  .header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+  .logo{display:flex;align-items:center;gap:.65rem;text-decoration:none}
+  .logo-mark{
+    width:42px;height:42px;border-radius:14px;background:var(--teal);
+    border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);
+    display:grid;place-items:center;flex:none;
+  }
+  .logo-mark svg{width:22px;height:22px;fill:var(--cream)}
+  .logo-text{font-family:'Fredoka';font-weight:700;font-size:1.35rem;letter-spacing:.01em}
+  .logo-text em{font-style:normal;color:var(--coral)}
+  nav{display:flex;align-items:center;gap:1.6rem}
+  nav a.nav-link{
+    text-decoration:none;font-weight:800;font-size:.98rem;color:var(--ink);
+    border-bottom:3px solid transparent;padding-bottom:2px;
+  }
+  nav a.nav-link:hover{border-color:var(--coral)}
+  @media (max-width:720px){ nav a.nav-link{display:none} }
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+    font-family:'Fredoka';font-weight:600;font-size:1.05rem;
+    text-decoration:none;cursor:pointer;
+    background:var(--teal);color:var(--cream);
+    border:2.5px solid var(--ink);border-radius:999px;
+    padding:.85rem 1.7rem;
+    box-shadow:0 4px 0 var(--ink);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}
+  .btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+  .btn svg{width:18px;height:18px;fill:currentColor}
+  .btn--coral{background:var(--coral)}
+  .btn--ghost{background:var(--white);color:var(--ink)}
+  .btn--small{padding:.55rem 1.15rem;font-size:.95rem}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    padding:clamp(3rem,7vw,5rem) 0 clamp(3rem,5.5vw,4.5rem);
+    background:
+      radial-gradient(circle at 85% 12%, rgba(154,219,232,.5), transparent 42%),
+      radial-gradient(circle at 8% 88%, rgba(255,215,230,.55), transparent 40%),
+      var(--cream);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(23,118,138,.09) 2px, transparent 2.5px);
+    background-size:36px 36px;pointer-events:none;
+  }
+  #bubbles{position:absolute;inset:0;z-index:1;pointer-events:none}
+  .hero-grid{
+    position:relative;z-index:2;
+    display:grid;grid-template-columns:1.05fr .95fr;
+    column-gap:clamp(2rem,5vw,4rem);row-gap:1.9rem;align-items:center;
+  }
+  .hero-copy{grid-column:1;grid-row:1}
+  .hero-art{grid-column:2;grid-row:1 / span 2}
+  .hero-actions{grid-column:1;grid-row:2;display:flex;flex-direction:column;gap:1.4rem}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.5rem;
+    font-family:'Fredoka';font-weight:600;font-size:.9rem;letter-spacing:.12em;text-transform:uppercase;
+    background:var(--white);border:2px solid var(--ink);border-radius:999px;
+    padding:.35rem 1rem;box-shadow:3px 3px 0 var(--ink);margin-bottom:1.4rem;
+  }
+  .eyebrow svg{width:15px;height:15px;fill:var(--coral)}
+  h1{
+    font-size:clamp(2.5rem,5.4vw + .6rem,4.3rem);
+    letter-spacing:-.01em;margin-bottom:1.3rem;
+  }
+  h1 .hl{
+    background:linear-gradient(180deg, transparent 63%, var(--aqua) 63%, var(--aqua) 92%, transparent 92%);
+    white-space:nowrap;
+  }
+  h1 .accent{color:var(--coral)}
+  .hero-sub{font-size:1.12rem;max-width:34rem;color:var(--ink-soft)}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:.9rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.55rem}
+  .chip{
+    display:inline-flex;align-items:center;gap:.45rem;
+    font-weight:800;font-size:.88rem;
+    background:var(--white);border:2px solid var(--ink);border-radius:999px;
+    padding:.3rem .9rem;box-shadow:3px 3px 0 rgba(51,32,46,.16);
+  }
+  .chip svg{width:14px;height:14px;fill:var(--teal)}
+  .bubble-hint{
+    font-size:.85rem;font-weight:700;color:var(--ink-soft);
+    display:flex;align-items:center;gap:.45rem;
+  }
+  .bubble-hint svg{width:14px;height:14px;fill:none;stroke:var(--teal);stroke-width:2}
+  .pop-counter{
+    position:absolute;right:1.4rem;bottom:1rem;z-index:2;
+    font-family:'Fredoka';font-size:.85rem;color:rgba(51,32,46,.55);
+  }
+  @media (max-width:719px){.pop-counter{display:none}}
+  html.reduced .motion-only{display:none}
+
+  .hero-art svg{width:100%;max-width:430px;margin-inline:auto;height:auto}
+  @media (max-width:940px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero-copy,.hero-art,.hero-actions{grid-column:1;grid-row:auto}
+    .hero-art svg{max-width:320px}
+  }
+  @media (max-width:480px){
+    .eyebrow{font-size:.74rem;letter-spacing:.06em;padding:.3rem .8rem}
+    .hero-cta .btn{width:100%}
+    .chip{font-size:.8rem;padding:.28rem .72rem;gap:.4rem}
+    .chip svg{width:12px;height:12px}
+  }
+  .float{animation:floatY 6s ease-in-out infinite alternate}
+  .f2{animation-duration:7.5s;animation-delay:-2s}
+  .f3{animation-duration:5s;animation-delay:-1s}
+  @keyframes floatY{to{transform:translateY(-14px)}}
+
+  /* ---------- marquee ---------- */
+  .marquee{
+    overflow:hidden;background:var(--teal);
+    border-block:3px solid var(--ink);
+    padding:.85rem 0;position:relative;z-index:3;
+  }
+  .marquee-track{display:flex;width:max-content;animation:marq 30s linear infinite}
+  .marquee-set{
+    display:flex;align-items:center;gap:3rem;margin-right:3rem;
+    font-family:'Fredoka';font-weight:600;font-size:1.02rem;letter-spacing:.16em;
+    color:var(--cream);white-space:nowrap;
+  }
+  .marquee-set svg{width:19px;height:19px;fill:var(--sun);flex:none}
+  @keyframes marq{to{transform:translateX(-50%)}}
+
+  /* ---------- services ---------- */
+  .services{padding:clamp(3.5rem,7vw,5rem) 0 clamp(4rem,8vw,6rem);position:relative;overflow:hidden}
+  .services::before{
+    content:"";position:absolute;width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,199,93,.28),transparent 65%);
+    top:-180px;left:-160px;pointer-events:none;
+  }
+  .pawpath{display:flex;gap:1.1rem;align-items:flex-start;margin-bottom:1.2rem}
+  .pawpath svg{width:24px;height:24px;fill:rgba(51,32,46,.22)}
+  .pawpath svg:nth-child(even){transform:translateY(12px) rotate(14deg)}
+  .pawpath svg:nth-child(odd){transform:rotate(-12deg)}
+  .services h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:.7rem}
+  .section-intro{max-width:36rem;color:var(--ink-soft);font-size:1.08rem;margin-bottom:2.4rem}
+
+  .soap-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:stretch;
+    position:relative;
+  }
+  .soap{
+    position:relative;display:flex;gap:1.25rem;align-items:flex-start;
+    background:var(--white);border:3px solid var(--ink);border-radius:var(--radius-xl);
+    padding:1.5rem 1.7rem 1.7rem;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .soap:nth-child(1){transform:rotate(-1.2deg);box-shadow:8px 8px 0 var(--aqua)}
+  .soap:nth-child(2){transform:rotate(1.4deg) translateY(1.8rem);box-shadow:8px 8px 0 var(--pink)}
+  .soap:nth-child(3){transform:rotate(1.1deg);box-shadow:8px 8px 0 var(--sun)}
+  .soap:nth-child(4){transform:rotate(-1.4deg) translateY(1.8rem);box-shadow:8px 8px 0 var(--coral)}
+  .soap:hover{transform:rotate(0) translateY(-5px);box-shadow:10px 12px 0 rgba(51,32,46,.18)}
+  .soap-icon{
+    width:74px;height:74px;border-radius:24px;border:3px solid var(--ink);
+    display:grid;place-items:center;flex:none;transform:rotate(-4deg);
+  }
+  .soap:nth-child(1) .soap-icon{background:var(--aqua-soft)}
+  .soap:nth-child(2) .soap-icon{background:var(--pink)}
+  .soap:nth-child(3) .soap-icon{background:#FFEEC5}
+  .soap:nth-child(4) .soap-icon{background:#FFE2D8}
+  .soap-icon svg{width:44px;height:44px;stroke:var(--ink);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .soap-icon svg .fill-accent{fill:var(--coral);stroke:none}
+  .soap-icon svg .fill-teal{fill:var(--aqua);stroke:none}
+  .soap-body{padding-right:1.4rem}
+  .soap h3{font-size:1.4rem;margin-bottom:.4rem}
+  .soap p{color:var(--ink-soft);font-size:.99rem}
+  .soap .emboss{position:absolute;right:1rem;bottom:.9rem;width:34px;height:34px;fill:rgba(51,32,46,.12)}
+  @media (max-width:860px){
+    .soap-grid{grid-template-columns:1fr}
+    .soap:nth-child(2),.soap:nth-child(4){transform:rotate(1.1deg)}
+    .soap:nth-child(1),.soap:nth-child(3){transform:rotate(-1.1deg)}
+    .soap:hover{transform:rotate(0) translateY(-5px)}
+  }
+  @media (max-width:420px){
+    .soap{gap:1rem;padding:1.3rem 1.3rem 1.5rem}
+    .soap-icon{width:62px;height:62px;border-radius:20px}
+    .soap-icon svg{width:38px;height:38px}
+    .soap-body{padding-right:0}
+  }
+  .services-cta{
+    margin-top:5.5rem;
+    display:flex;align-items:center;justify-content:space-between;gap:1.2rem 2.2rem;flex-wrap:wrap;
+    background:var(--white);border:3px solid var(--ink);border-radius:26px;
+    padding:1.5rem 2.1rem;box-shadow:8px 8px 0 var(--sun);
+    transform:rotate(-.6deg);
+  }
+  .services-cta p{font-family:'Fredoka';font-weight:600;font-size:1.4rem;line-height:1.25}
+  .services-cta span{display:block;color:var(--ink-soft);margin-top:.2rem}
+  @media (max-width:860px){
+    .services-cta{margin-top:4.2rem}
+  }
+  @media (max-width:640px){
+    .services-cta{flex-direction:column;align-items:center;text-align:center;padding:1.6rem 1.4rem;gap:.9rem}
+  }
+
+  /* ---------- foam dividers ---------- */
+  .foam{line-height:0;position:relative;z-index:1;margin-top:-2px;margin-bottom:-2px}
+  .foam svg{width:100%;height:clamp(56px,7vw,110px);display:block}
+
+  /* ---------- calm ---------- */
+  .calm{
+    background:var(--ink);color:var(--cream);
+    padding:clamp(3rem,6vw,5rem) 0 clamp(4rem,7vw,6rem);
+    position:relative;overflow:hidden;text-align:center;
+  }
+  .calm::before{
+    content:"";position:absolute;width:640px;height:640px;border-radius:50%;
+    background:radial-gradient(circle,rgba(154,219,232,.14),transparent 65%);
+    top:-260px;left:-180px;
+  }
+  .calm::after{
+    content:"";position:absolute;width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,122,89,.14),transparent 65%);
+    bottom:-240px;right:-160px;
+  }
+  .calm-bubble{
+    position:absolute;border-radius:50%;
+    border:2px solid rgba(154,219,232,.32);
+    background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.14), transparent 62%);
+    animation:drift 9s ease-in-out infinite alternate;
+    pointer-events:none;
+  }
+  .cb1{width:64px;height:64px;left:9%;top:18%}
+  .cb2{width:34px;height:34px;left:16%;bottom:16%;animation-duration:7s;animation-delay:-3s}
+  .cb3{width:48px;height:48px;right:11%;top:24%;animation-duration:11s;animation-delay:-5s}
+  .cb4{width:24px;height:24px;right:20%;bottom:20%;animation-duration:6s;animation-delay:-1.5s}
+  @keyframes drift{to{transform:translateY(-34px)}}
+  .calm-paw{position:absolute;fill:rgba(255,246,233,.06);pointer-events:none}
+  .cp1{width:120px;left:-24px;bottom:8%;transform:rotate(-18deg)}
+  .cp2{width:90px;right:-14px;top:10%;transform:rotate(16deg)}
+  .calm-inner{position:relative;z-index:2;max-width:680px;margin-inline:auto}
+  .breath{
+    width:150px;height:150px;border-radius:50%;margin:0 auto 2rem;
+    background:radial-gradient(circle at 35% 28%, rgba(255,255,255,.25), rgba(255,255,255,.05));
+    border:2px solid rgba(255,255,255,.35);
+    display:grid;place-items:center;
+    animation:breathe 5.5s ease-in-out infinite, ringPulse 5.5s ease-out infinite;
+  }
+  .breath svg{width:58px;height:58px;fill:var(--aqua)}
+  @keyframes breathe{50%{transform:scale(1.07)}}
+  @keyframes ringPulse{
+    0%{box-shadow:0 0 0 0 rgba(154,219,232,.3)}
+    70%{box-shadow:0 0 0 28px rgba(154,219,232,0)}
+    100%{box-shadow:0 0 0 0 rgba(154,219,232,0)}
+  }
+  .calm h2{font-size:clamp(2.1rem,4.5vw,3.2rem);margin-bottom:.4rem}
+  .calm .kicker{
+    font-family:'Fredoka';font-weight:500;font-size:1.15rem;color:var(--aqua);
+    letter-spacing:.06em;margin-bottom:1.4rem;
+  }
+  .calm p.lead{color:rgba(255,246,233,.82);font-size:1.08rem;margin-bottom:2rem}
+  .calm-pills{
+    list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem;margin-bottom:2.6rem;
+  }
+  .calm-pills li{
+    display:inline-flex;align-items:center;gap:.5rem;
+    font-weight:800;font-size:.92rem;
+    background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.28);
+    border-radius:999px;padding:.45rem 1.1rem;
+  }
+  .calm-pills svg{width:15px;height:15px;fill:var(--sun)}
+
+  /* ---------- booking ---------- */
+  .book{padding:clamp(3.5rem,7vw,5.5rem) 0 clamp(4rem,7vw,6rem);position:relative;overflow:hidden}
+  .book::before{
+    content:"";position:absolute;width:460px;height:460px;border-radius:50%;
+    background:radial-gradient(circle,rgba(154,219,232,.4),transparent 65%);
+    bottom:-180px;left:-140px;pointer-events:none;
+  }
+  .book-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(2.5rem,5vw,4.5rem);align-items:start;position:relative}
+  @media (max-width:880px){.book-grid{grid-template-columns:1fr}}
+  .book h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:.8rem}
+  .book .intro{color:var(--ink-soft);font-size:1.08rem;margin-bottom:1.6rem}
+  .paw-list{list-style:none;display:grid;gap:.8rem;margin-bottom:1.8rem}
+  .paw-list li{display:flex;gap:.75rem;align-items:flex-start;font-weight:700}
+  .paw-list svg{width:18px;height:18px;fill:var(--teal);flex:none;margin-top:.3rem}
+  .aside-note{
+    display:inline-block;background:var(--sun);border:2.5px solid var(--ink);border-radius:18px;
+    padding:.8rem 1.2rem;font-family:'Fredoka';font-weight:600;font-size:1rem;
+    box-shadow:4px 4px 0 var(--ink);transform:rotate(-1.2deg);
+  }
+  .book-art{max-width:380px;margin-top:2.2rem}
+  .book-art svg{width:100%;height:auto}
+  @media (max-width:880px){.book-art{margin-inline:auto}}
+
+  .form-card{
+    background:var(--white);border:3px solid var(--ink);border-radius:30px;
+    padding:clamp(1.6rem,3vw,2.4rem);box-shadow:10px 10px 0 var(--aqua);
+  }
+  .form-card h3{font-size:1.4rem;margin-bottom:1.4rem}
+  .field{margin-bottom:1.25rem}
+  .field label{display:block;font-family:'Fredoka';font-weight:600;margin-bottom:.45rem;font-size:1.02rem}
+  .field .hint{display:block;font-weight:400;font-family:'Nunito';font-size:.88rem;color:var(--ink-soft);margin-top:.2rem}
+  .field input,.field textarea{
+    width:100%;font:inherit;font-size:1rem;color:var(--ink);
+    background:#FFFBF4;border:2.5px solid var(--ink);border-radius:14px;
+    padding:.85rem 1rem;transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .field textarea{resize:vertical;min-height:130px}
+  .field input:focus,.field textarea:focus{
+    outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(154,219,232,.5);
+  }
+  .form-note{
+    display:flex;align-items:flex-start;gap:.7rem;
+    margin-top:1.3rem;background:var(--aqua-soft);border:2.5px solid var(--ink);
+    border-radius:16px;padding:.9rem 1.1rem;font-weight:800;
+  }
+  .form-note svg{width:20px;height:20px;fill:var(--teal);flex:none;margin-top:.15rem}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--ink-deep);color:rgba(255,246,233,.85);padding:3.5rem 0 2.2rem}
+  .footer-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.4rem;margin-bottom:2rem}
+  .footer-brand{display:flex;align-items:center;gap:.65rem;font-family:'Fredoka';font-weight:700;font-size:1.3rem;color:var(--cream)}
+  .footer-brand .logo-mark{box-shadow:3px 3px 0 rgba(255,246,233,.35);border-color:var(--cream)}
+  .footer-nav{display:flex;flex-wrap:wrap;gap:1.5rem}
+  .footer-nav a{text-decoration:none;font-weight:800;font-size:.95rem}
+  .footer-nav a:hover{color:var(--sun)}
+  .footer-bottom{
+    border-top:1px solid rgba(255,246,233,.18);padding-top:1.5rem;
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem;
+    font-size:.9rem;color:rgba(255,246,233,.6);
+  }
+  .footer-paws{display:flex;gap:.6rem}
+  .footer-paws svg{width:16px;height:16px;fill:rgba(255,246,233,.3)}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .marquee-track,.float,.breath,.calm-bubble{animation:none}
+    .btn,.soap,.field input,.field textarea{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="paw" viewBox="0 0 24 24">
+    <ellipse cx="12" cy="15.7" rx="5" ry="4.2"/>
+    <ellipse cx="4.8" cy="10.4" rx="2.1" ry="2.8" transform="rotate(-18 4.8 10.4)"/>
+    <ellipse cx="9.2" cy="6.9" rx="2.2" ry="2.9"/>
+    <ellipse cx="14.8" cy="6.9" rx="2.2" ry="2.9"/>
+    <ellipse cx="19.2" cy="10.4" rx="2.1" ry="2.8" transform="rotate(18 19.2 10.4)"/>
+  </symbol>
+  <symbol id="sparkle" viewBox="0 0 24 24">
+    <path d="M12 2c.7 4.9 2.6 6.8 7.5 7.5-4.9.7-6.8 2.6-7.5 7.5-.7-4.9-2.6-6.8-7.5-7.5C9.4 8.8 11.3 6.9 12 2z"/>
+  </symbol>
+  <symbol id="bubble-ring" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9"/>
+  </symbol>
+</svg>
+
+<header>
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="Paws and Suds — back to top">
+      <span class="logo-mark"><svg aria-hidden="true"><use href="#paw"/></svg></span>
+      <span class="logo-text">Paws <em>&amp;</em> Suds</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a class="nav-link" href="#services">Services</a>
+      <a class="nav-link" href="#calm">One at a time</a>
+      <a class="btn btn--small" href="#book"><svg aria-hidden="true"><use href="#paw"/></svg>Book a visit</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Introduction">
+    <canvas id="bubbles" aria-hidden="true"></canvas>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><svg aria-hidden="true"><use href="#sparkle"/></svg>Paws &amp; Suds · Coalville, Leicestershire</p>
+        <h1 id="heroTitle">Calm, <span class="accent">one-to-one</span> dog grooming in <span class="hl">Coalville</span>.</h1>
+        <p class="hero-sub">Full grooms, baths, nail trims and gentle first visits for puppies — all in a quiet little salon where your dog is the only guest.</p>
+      </div>
+      <div class="hero-art">
+        <svg class="tub-dog" viewBox="0 0 420 400" role="img" aria-label="A happy dog sitting in a bubble bath with suds on its head">
+          <circle cx="210" cy="196" r="178" fill="#DFF3F7"/>
+          <circle cx="330" cy="88" r="44" fill="#FFE3EE" opacity=".85"/>
+          <circle cx="74" cy="302" r="30" fill="#FFF1C9" opacity=".9"/>
+
+          <g class="float f1">
+            <circle cx="94" cy="98" r="16" fill="rgba(255,255,255,.55)" stroke="#7EC8E0" stroke-width="2"/>
+            <circle cx="120" cy="74" r="7" fill="rgba(255,255,255,.55)" stroke="#7EC8E0" stroke-width="2"/>
+          </g>
+          <g class="float f2">
+            <circle cx="332" cy="150" r="12" fill="rgba(255,255,255,.55)" stroke="#7EC8E0" stroke-width="2"/>
+            <circle cx="354" cy="128" r="6" fill="rgba(255,255,255,.55)" stroke="#7EC8E0" stroke-width="2"/>
+          </g>
+          <circle class="float f3" cx="286" cy="58" r="9" fill="rgba(255,255,255,.55)" stroke="#7EC8E0" stroke-width="2"/>
+
+          <use href="#sparkle" x="56" y="142" width="26" height="26" fill="#FFC53D"/>
+          <use href="#sparkle" x="342" y="222" width="18" height="18" fill="#FF7A59"/>
+
+          <path d="M158 128 C118 116 98 162 112 206 C120 232 150 236 160 214 C170 192 176 150 158 128 Z" fill="#A06B42"/>
+          <path d="M262 128 C302 116 322 162 308 206 C300 232 270 236 260 214 C250 192 244 150 262 128 Z" fill="#A06B42"/>
+
+          <circle cx="210" cy="168" r="60" fill="#E8AC72"/>
+          <ellipse cx="168" cy="188" rx="8" ry="5" fill="#F79C7B" opacity=".55"/>
+          <ellipse cx="252" cy="188" rx="8" ry="5" fill="#F79C7B" opacity=".55"/>
+          <ellipse cx="210" cy="189" rx="27" ry="19" fill="#F8D6AC"/>
+          <path d="M200 181 Q210 175 220 181 Q221 191 210 194 Q199 191 200 181 Z" fill="#33202E"/>
+          <path d="M210 194 Q210 202 201 204 M210 194 Q210 202 219 204" stroke="#33202E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M205 206 Q210 216 215 206 Z" fill="#F78CA0"/>
+
+          <g class="eye">
+            <circle class="eye-white" cx="187" cy="160" r="12" fill="#fff"/>
+            <g class="pupil">
+              <circle cx="187" cy="160" r="6" fill="#33202E"/>
+              <circle cx="189" cy="158" r="2" fill="#fff"/>
+            </g>
+          </g>
+          <g class="eye">
+            <circle class="eye-white" cx="233" cy="160" r="12" fill="#fff"/>
+            <g class="pupil">
+              <circle cx="233" cy="160" r="6" fill="#33202E"/>
+              <circle cx="235" cy="158" r="2" fill="#fff"/>
+            </g>
+          </g>
+
+          <g fill="#fff" stroke="#C9E9F2" stroke-width="2">
+            <circle cx="172" cy="122" r="14"/>
+            <circle cx="192" cy="109" r="17"/>
+            <circle cx="214" cy="105" r="19"/>
+            <circle cx="238" cy="109" r="16"/>
+            <circle cx="256" cy="123" r="13"/>
+            <circle cx="184" cy="129" r="12"/>
+            <circle cx="230" cy="127" r="13"/>
+          </g>
+
+          <rect x="58" y="242" width="304" height="104" rx="26" fill="#17768A"/>
+          <rect x="58" y="242" width="304" height="26" rx="13" fill="#1E8AA0"/>
+          <path d="M82 296 Q82 270 106 262" stroke="rgba(255,255,255,.35)" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <rect x="96" y="340" width="28" height="18" rx="9" fill="#0F5A6B"/>
+          <rect x="296" y="340" width="28" height="18" rx="9" fill="#0F5A6B"/>
+
+          <g transform="rotate(4 120 290)">
+            <rect x="96" y="252" width="48" height="74" rx="10" fill="#FFC9D9"/>
+            <rect x="96" y="274" width="48" height="9" fill="#F7A8C0"/>
+            <rect x="96" y="298" width="48" height="9" fill="#F7A8C0"/>
+          </g>
+
+          <g transform="rotate(-9 336 232)">
+            <rect x="318" y="222" width="38" height="22" rx="11" fill="#FF7A59"/>
+            <ellipse cx="337" cy="233" rx="11" ry="6" fill="none" stroke="#E2573A" stroke-width="2"/>
+          </g>
+
+          <g fill="#fff" stroke="#C9E9F2" stroke-width="2">
+            <circle cx="72" cy="248" r="16"/>
+            <circle cx="98" cy="240" r="20"/>
+            <circle cx="128" cy="248" r="22"/>
+            <circle cx="158" cy="242" r="18"/>
+            <circle cx="188" cy="250" r="23"/>
+            <circle cx="218" cy="244" r="19"/>
+            <circle cx="248" cy="250" r="22"/>
+            <circle cx="278" cy="242" r="18"/>
+            <circle cx="308" cy="249" r="21"/>
+            <circle cx="336" cy="243" r="17"/>
+            <circle cx="354" cy="252" r="13"/>
+          </g>
+        </svg>
+      </div>
+      <div class="hero-actions">
+        <div class="hero-cta">
+          <a class="btn" href="#book"><svg aria-hidden="true"><use href="#paw"/></svg>Ask for an appointment</a>
+          <a class="btn btn--ghost" href="#services">See the wash menu</a>
+        </div>
+        <div class="chips">
+          <span class="chip"><svg aria-hidden="true"><use href="#paw"/></svg>One dog at a time</span>
+          <span class="chip"><svg aria-hidden="true"><use href="#paw"/></svg>Run by one person</span>
+          <span class="chip"><svg aria-hidden="true"><use href="#paw"/></svg>Puppies welcome</span>
+        </div>
+        <p class="bubble-hint motion-only"><svg aria-hidden="true"><use href="#bubble-ring"/></svg>Psst — the bubbles pop if you catch them.</p>
+      </div>
+    </div>
+    <p class="pop-counter motion-only" aria-hidden="true">Bubbles popped: <span id="popCount">0</span></p>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-set">
+        <span>FULL GROOMS</span><svg><use href="#paw"/></svg>
+        <span>BATHS</span><svg><use href="#paw"/></svg>
+        <span>NAIL TRIMS</span><svg><use href="#paw"/></svg>
+        <span>PUPPY FIRST VISITS</span><svg><use href="#paw"/></svg>
+        <span>ONE DOG AT A TIME</span><svg><use href="#paw"/></svg>
+        <span>FULL GROOMS</span><svg><use href="#paw"/></svg>
+        <span>BATHS</span><svg><use href="#paw"/></svg>
+        <span>NAIL TRIMS</span><svg><use href="#paw"/></svg>
+        <span>PUPPY FIRST VISITS</span><svg><use href="#paw"/></svg>
+        <span>ONE DOG AT A TIME</span><svg><use href="#paw"/></svg>
+      </div>
+      <div class="marquee-set">
+        <span>FULL GROOMS</span><svg><use href="#paw"/></svg>
+        <span>BATHS</span><svg><use href="#paw"/></svg>
+        <span>NAIL TRIMS</span><svg><use href="#paw"/></svg>
+        <span>PUPPY FIRST VISITS</span><svg><use href="#paw"/></svg>
+        <span>ONE DOG AT A TIME</span><svg><use href="#paw"/></svg>
+        <span>FULL GROOMS</span><svg><use href="#paw"/></svg>
+        <span>BATHS</span><svg><use href="#paw"/></svg>
+        <span>NAIL TRIMS</span><svg><use href="#paw"/></svg>
+        <span>PUPPY FIRST VISITS</span><svg><use href="#paw"/></svg>
+        <span>ONE DOG AT A TIME</span><svg><use href="#paw"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="pawpath" aria-hidden="true">
+        <svg class="pawstep"><use href="#paw"/></svg>
+        <svg class="pawstep"><use href="#paw"/></svg>
+        <svg class="pawstep"><use href="#paw"/></svg>
+        <svg class="pawstep"><use href="#paw"/></svg>
+        <svg class="pawstep"><use href="#paw"/></svg>
+        <svg class="pawstep"><use href="#paw"/></svg>
+      </div>
+      <h2>The wash menu</h2>
+      <p class="section-intro">Four simple services, all done one-to-one. Pick what your dog needs — or tell us about them and we can work it out together.</p>
+
+      <div class="soap-grid">
+        <article class="soap">
+          <div class="soap-icon">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="13" cy="13.5" r="4.8"/>
+              <circle cx="13" cy="34.5" r="4.8"/>
+              <path d="M16.5 17 L38 37"/>
+              <path d="M16.5 31 L38 11"/>
+            </svg>
+          </div>
+          <div class="soap-body">
+            <h3>Full groom</h3>
+            <p>A bath, blow-dry and brush-through, then a clip or tidy-up from nose to tail. Coats leave light, soft and smelling lovely.</p>
+          </div>
+          <svg class="emboss" aria-hidden="true"><use href="#paw"/></svg>
+        </article>
+
+        <article class="soap">
+          <div class="soap-icon">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M7 24 h34 v4 a12 12 0 0 1 -12 12 H19 A12 12 0 0 1 7 28 Z"/>
+              <path d="M13 40 l-2.5 4 M35 40 l2.5 4"/>
+              <circle class="fill-accent" cx="18" cy="12" r="3.2"/>
+              <circle cx="27" cy="9" r="2.6"/>
+              <circle cx="34" cy="14" r="2.2"/>
+            </svg>
+          </div>
+          <div class="soap-body">
+            <h3>Bath</h3>
+            <p>A proper soak with a gentle dog shampoo, a warm dry and a good brush. Ideal between full grooms — or after a particularly muddy walk.</p>
+          </div>
+          <svg class="emboss" aria-hidden="true"><use href="#paw"/></svg>
+        </article>
+
+        <article class="soap">
+          <div class="soap-icon">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <ellipse cx="24" cy="31" rx="8.5" ry="6.5"/>
+              <ellipse cx="11.5" cy="22" rx="3.2" ry="4.2" transform="rotate(-16 11.5 22)"/>
+              <ellipse cx="18.7" cy="15.5" rx="3.3" ry="4.4"/>
+              <ellipse cx="29.3" cy="15.5" rx="3.3" ry="4.4"/>
+              <ellipse cx="36.5" cy="22" rx="3.2" ry="4.2" transform="rotate(16 36.5 22)"/>
+              <path class="fill-accent" d="M40 6 l1.1 3.4 3.4 1.1 -3.4 1.1 -1.1 3.4 -1.1 -3.4 -3.4 -1.1 3.4 -1.1 Z"/>
+            </svg>
+          </div>
+          <div class="soap-body">
+            <h3>Nail trim</h3>
+            <p>Careful clipping to keep claws at a comfortable length — kind to paws, and kinder to your floors.</p>
+          </div>
+          <svg class="emboss" aria-hidden="true"><use href="#paw"/></svg>
+        </article>
+
+        <article class="soap">
+          <div class="soap-icon">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <ellipse cx="13" cy="20" rx="4.5" ry="8" transform="rotate(18 13 20)"/>
+              <ellipse cx="35" cy="20" rx="4.5" ry="8" transform="rotate(-18 35 20)"/>
+              <circle cx="24" cy="26" r="11"/>
+              <circle class="fill-teal" cx="20" cy="24" r="1.7"/>
+              <circle class="fill-teal" cx="28" cy="24" r="1.7"/>
+              <path d="M21.5 28.5 Q24 27 26.5 28.5 Q26.2 31.5 24 32 Q21.8 31.5 21.5 28.5 Z"/>
+            </svg>
+          </div>
+          <div class="soap-body">
+            <h3>Puppy's first visit</h3>
+            <p>A slow, gentle introduction to the salon: new sights, new smells and plenty of fuss, so the first proper groom feels like no big deal.</p>
+          </div>
+          <svg class="emboss" aria-hidden="true"><use href="#paw"/></svg>
+        </article>
+      </div>
+
+      <div class="services-cta">
+        <div>
+          <p>Not sure what your dog needs?</p>
+          <span>Tell us about them in the form and we'll work it out together.</span>
+        </div>
+        <a class="btn" href="#book"><svg aria-hidden="true"><use href="#paw"/></svg>Ask for an appointment</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- foam: cream into dark -->
+  <div class="foam" style="background:var(--cream)" aria-hidden="true">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path fill="#33202E" d="M0,64 C120,40 240,30 360,44 C480,58 600,84 720,72 C840,60 960,32 1080,42 C1200,52 1320,72 1440,56 L1440,120 L0,120 Z"/>
+      <circle cx="80" cy="56" r="8" fill="#33202E"/>
+      <circle cx="300" cy="38" r="14" fill="#33202E"/>
+      <circle cx="600" cy="74" r="10" fill="#33202E"/>
+      <circle cx="1000" cy="40" r="16" fill="#33202E"/>
+      <circle cx="1240" cy="54" r="11" fill="#33202E"/>
+      <circle cx="1420" cy="56" r="8" fill="#33202E"/>
+    </svg>
+  </div>
+
+  <!-- CALM -->
+  <section class="calm" id="calm">
+    <span class="calm-bubble cb1" aria-hidden="true"></span>
+    <span class="calm-bubble cb2" aria-hidden="true"></span>
+    <span class="calm-bubble cb3" aria-hidden="true"></span>
+    <span class="calm-bubble cb4" aria-hidden="true"></span>
+    <svg class="calm-paw cp1" aria-hidden="true"><use href="#paw"/></svg>
+    <svg class="calm-paw cp2" aria-hidden="true"><use href="#paw"/></svg>
+    <div class="container calm-inner">
+      <div class="breath" aria-hidden="true"><svg><use href="#paw"/></svg></div>
+      <h2>One dog at a time.</h2>
+      <p class="kicker">That's the whole idea.</p>
+      <p class="lead">Paws &amp; Suds is run by one person, and there's only ever one dog in the salon. No other dogs waiting their turn, no barking chorus, no rush — just a calm, tidy room and the same friendly face from start to finish.</p>
+      <ul class="calm-pills">
+        <li><svg aria-hidden="true"><use href="#paw"/></svg>Only your dog in the salon</li>
+        <li><svg aria-hidden="true"><use href="#paw"/></svg>Same groomer every visit</li>
+        <li><svg aria-hidden="true"><use href="#paw"/></svg>Quiet by design</li>
+      </ul>
+      <a class="btn btn--coral" href="#book"><svg aria-hidden="true"><use href="#paw"/></svg>Book a calm visit</a>
+    </div>
+  </section>
+
+  <!-- foam: dark into cream -->
+  <div class="foam" style="background:var(--ink)" aria-hidden="true">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path fill="#FFF6E9" d="M0,56 C160,20 320,88 520,66 C720,44 880,24 1080,58 C1240,84 1360,44 1440,60 L1440,120 L0,120 Z"/>
+      <circle cx="60" cy="52" r="7" fill="#FFF6E9"/>
+      <circle cx="150" cy="38" r="13" fill="#FFF6E9"/>
+      <circle cx="340" cy="76" r="10" fill="#FFF6E9"/>
+      <circle cx="880" cy="34" r="16" fill="#FFF6E9"/>
+      <circle cx="1050" cy="56" r="7" fill="#FFF6E9"/>
+      <circle cx="1230" cy="70" r="9" fill="#FFF6E9"/>
+      <circle cx="1370" cy="52" r="8" fill="#FFF6E9"/>
+    </svg>
+  </div>
+
+  <!-- BOOKING -->
+  <section class="book" id="book">
+    <div class="container book-grid">
+      <div>
+        <h2>Ask for an appointment</h2>
+        <p class="intro">Tell us about your dog and what they need, and we'll find a time that suits you both. It helps to mention:</p>
+        <ul class="paw-list">
+          <li><svg aria-hidden="true"><use href="#paw"/></svg>Their name, breed and rough size</li>
+          <li><svg aria-hidden="true"><use href="#paw"/></svg>Groom, bath, nails — or a first visit for a puppy</li>
+          <li><svg aria-hidden="true"><use href="#paw"/></svg>Anything that worries them, so we can keep things extra gentle</li>
+        </ul>
+        <p class="aside-note">Mucky pups, wrigglers and old-timers all welcome.</p>
+        <div class="book-art" aria-hidden="true">
+          <svg viewBox="0 0 320 260">
+            <defs>
+              <clipPath id="towelClip"><rect x="92" y="128" width="116" height="86" rx="24"/></clipPath>
+            </defs>
+            <ellipse cx="158" cy="142" rx="138" ry="106" fill="#DFF3F7"/>
+
+            <!-- paw trail -->
+            <use href="#paw" x="18" y="196" width="20" height="20" fill="rgba(51,32,46,.18)" transform="rotate(-18 28 206)"/>
+            <use href="#paw" x="40" y="222" width="22" height="22" fill="rgba(51,32,46,.24)" transform="rotate(10 51 233)"/>
+            <use href="#paw" x="72" y="238" width="20" height="20" fill="rgba(51,32,46,.18)" transform="rotate(-8 82 248)"/>
+
+            <!-- speech bubble -->
+            <g class="float f2">
+              <path d="M246 66 L240 84 L258 70 Z" fill="#fff" stroke="#33202E" stroke-width="2.5" stroke-linejoin="round"/>
+              <rect x="226" y="18" width="72" height="52" rx="18" fill="#fff" stroke="#33202E" stroke-width="2.5"/>
+              <use href="#paw" x="248" y="30" width="28" height="28" fill="#FF7A59"/>
+            </g>
+
+            <!-- ears -->
+            <path d="M116 70 C92 62 80 92 90 120 C96 136 116 134 120 118 C124 102 126 82 116 70 Z" fill="#A06B42"/>
+            <path d="M184 70 C208 62 220 92 210 120 C204 136 184 134 180 118 C176 102 174 82 184 70 Z" fill="#A06B42"/>
+
+            <!-- head -->
+            <circle cx="150" cy="88" r="40" fill="#E8AC72"/>
+            <ellipse cx="128" cy="100" rx="6" ry="4" fill="#F79C7B" opacity=".55"/>
+            <ellipse cx="172" cy="100" rx="6" ry="4" fill="#F79C7B" opacity=".55"/>
+            <ellipse cx="150" cy="102" rx="18" ry="13" fill="#F8D6AC"/>
+            <path d="M132 84 q7 8 14 0 M154 84 q7 8 14 0" stroke="#33202E" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M144 95 q6 -4 12 0 q1 7 -6 8 q-7 -1 -6 -8 Z" fill="#33202E"/>
+            <path d="M150 103 q0 6 -7 7 M150 103 q0 6 7 7" stroke="#33202E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+            <!-- towel body -->
+            <rect x="92" y="128" width="116" height="86" rx="24" fill="#FFD7E6"/>
+            <g clip-path="url(#towelClip)">
+              <rect x="92" y="152" width="116" height="10" fill="#F7A8C0"/>
+              <rect x="92" y="178" width="116" height="10" fill="#F7A8C0"/>
+            </g>
+            <rect x="86" y="120" width="128" height="24" rx="12" fill="#F7A8C0"/>
+            <path d="M96 126 h108" stroke="rgba(255,255,255,.5)" stroke-width="3" stroke-linecap="round"/>
+
+            <!-- paws over the towel -->
+            <ellipse cx="126" cy="132" rx="10" ry="8" fill="#E8AC72"/>
+            <ellipse cx="174" cy="132" rx="10" ry="8" fill="#E8AC72"/>
+            <path d="M123 129 v5 M129 129 v5 M171 129 v5 M177 129 v5" stroke="#C98A52" stroke-width="1.6" stroke-linecap="round"/>
+
+            <!-- bubbles + sparkles -->
+            <circle class="float f1" cx="66" cy="150" r="10" fill="rgba(255,255,255,.55)" stroke="#7EC8E0" stroke-width="2"/>
+            <circle class="float f3" cx="246" cy="130" r="8" fill="rgba(255,255,255,.55)" stroke="#7EC8E0" stroke-width="2"/>
+            <circle cx="256" cy="110" r="4.5" fill="rgba(255,255,255,.55)" stroke="#7EC8E0" stroke-width="2"/>
+            <use href="#sparkle" x="52" y="56" width="20" height="20" fill="#FFC53D"/>
+            <use href="#sparkle" x="238" y="168" width="15" height="15" fill="#FF7A59"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h3>Send a message</h3>
+        <form id="bookingForm" action="#" method="post" novalidate>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Your email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="message">Your message
+              <span class="hint">Your dog's name, breed and what they need is plenty.</span>
+            </label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          <button class="btn" type="submit"><svg aria-hidden="true"><use href="#paw"/></svg>Ask for an appointment</button>
+          <div class="form-note" id="formNote" role="status" aria-live="polite" hidden>
+            <svg aria-hidden="true"><use href="#paw"/></svg>
+            <p>This is a preview, so your message has not been sent.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- foam: cream into footer dark -->
+  <div class="foam" style="background:var(--cream)" aria-hidden="true">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path fill="#2A1A24" d="M0,60 C140,34 300,80 480,64 C660,48 820,30 1000,58 C1180,84 1330,48 1440,58 L1440,120 L0,120 Z"/>
+      <circle cx="200" cy="42" r="12" fill="#2A1A24"/>
+      <circle cx="500" cy="62" r="9" fill="#2A1A24"/>
+      <circle cx="850" cy="40" r="15" fill="#2A1A24"/>
+      <circle cx="1150" cy="66" r="10" fill="#2A1A24"/>
+      <circle cx="1380" cy="54" r="8" fill="#2A1A24"/>
+    </svg>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="logo-mark"><svg aria-hidden="true" style="width:22px;height:22px;fill:var(--cream)"><use href="#paw"/></svg></span>
+        Paws &amp; Suds
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#services">Services</a>
+        <a href="#calm">One at a time</a>
+        <a href="#book">Ask for an appointment</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>Paws &amp; Suds · Dog grooming in Coalville, Leicestershire · One dog at a time.</p>
+      <div class="footer-paws" aria-hidden="true">
+        <svg><use href="#paw"/></svg><svg><use href="#paw"/></svg><svg><use href="#paw"/></svg>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script>
+(function(){
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) document.documentElement.classList.add('reduced');
+
+  /* ---------- poppable bubbles ---------- */
+  var hero = document.querySelector('.hero');
+  var canvas = document.getElementById('bubbles');
+  var popCountEl = document.getElementById('popCount');
+  var pops = 0;
+
+  if (!prefersReduced && canvas && canvas.getContext) {
+    var ctx = canvas.getContext('2d');
+    var W = 0, H = 0, DPR = 1;
+    var hues = ['#5FB6CC', '#F2A0B8', '#F2B45C'];
+    var bubbles = [], droplets = [];
+    var MAX = 42;
+    var running = true, lastSpawn = 0;
+
+    function resize(){
+      var r = hero.getBoundingClientRect();
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      W = r.width; H = r.height;
+      canvas.width = Math.round(W * DPR);
+      canvas.height = Math.round(H * DPR);
+      canvas.style.width = W + 'px';
+      canvas.style.height = H + 'px';
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    function makeBubble(seed, x, y){
+      return {
+        x: (x !== undefined) ? x : Math.random() * W,
+        y: (y !== undefined) ? y : (seed ? Math.random() * H : H + 40),
+        r: 6 + Math.random() * 26,
+        vy: .35 + Math.random() * .75,
+        wob: Math.random() * Math.PI * 2,
+        wobSpd: .008 + Math.random() * .02,
+        wobAmp: 8 + Math.random() * 20,
+        hue: hues[(Math.random() * hues.length) | 0],
+        a: .45 + Math.random() * .35
+      };
+    }
+    for (var i = 0; i < 20; i++) bubbles.push(makeBubble(true));
+
+    function spawnDroplets(x, y, hue){
+      for (var i = 0; i < 7; i++){
+        var ang = Math.random() * Math.PI * 2;
+        var sp = 1 + Math.random() * 2.4;
+        droplets.push({ x: x, y: y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 1, life: 1, hue: hue });
+      }
+    }
+
+    function hexToRgba(hex, a){
+      var n = parseInt(hex.slice(1), 16);
+      return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+    }
+
+    function drawBubble(b){
+      var x = b.x + Math.sin(b.wob) * b.wobAmp;
+      ctx.beginPath();
+      ctx.arc(x, b.y, b.r, 0, Math.PI * 2);
+      ctx.fillStyle = hexToRgba(b.hue, b.a * .16);
+      ctx.fill();
+      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = hexToRgba(b.hue, b.a * .8);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(x - b.r * .32, b.y - b.r * .36, b.r * .3, Math.PI * .9, Math.PI * 1.5);
+      ctx.strokeStyle = 'rgba(255,255,255,' + (b.a * .9) + ')';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    function loop(t){
+      requestAnimationFrame(loop);
+      if (!running || document.hidden) return;
+      ctx.clearRect(0, 0, W, H);
+      if (t - lastSpawn > 550 && bubbles.length < MAX){
+        bubbles.push(makeBubble(false));
+        lastSpawn = t;
+      }
+      for (var i = bubbles.length - 1; i >= 0; i--){
+        var b = bubbles[i];
+        b.y -= b.vy;
+        b.wob += b.wobSpd;
+        if (b.y < -b.r - 20){ bubbles.splice(i, 1); continue; }
+        drawBubble(b);
+      }
+      for (var j = droplets.length - 1; j >= 0; j--){
+        var d = droplets[j];
+        d.x += d.vx; d.y += d.vy; d.vy += .12; d.life -= .035;
+        if (d.life <= 0){ droplets.splice(j, 1); continue; }
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, 2.6 * d.life, 0, Math.PI * 2);
+        ctx.fillStyle = hexToRgba(d.hue, d.life * .8);
+        ctx.fill();
+      }
+    }
+    requestAnimationFrame(loop);
+
+    function popAt(px, py){
+      for (var i = bubbles.length - 1; i >= 0; i--){
+        var b = bubbles[i];
+        var bx = b.x + Math.sin(b.wob) * b.wobAmp;
+        var dx = px - bx, dy = py - b.y;
+        if (dx * dx + dy * dy < (b.r + 5) * (b.r + 5)){
+          spawnDroplets(bx, b.y, b.hue);
+          bubbles.splice(i, 1);
+          pops++;
+          if (popCountEl) popCountEl.textContent = pops;
+          return;
+        }
+      }
+    }
+
+    hero.addEventListener('pointermove', function(e){
+      var r = canvas.getBoundingClientRect();
+      popAt(e.clientX - r.left, e.clientY - r.top);
+    }, { passive: true });
+
+    hero.addEventListener('pointerdown', function(e){
+      if (e.target.closest('a,button,input,textarea,select,label')) return;
+      var r = canvas.getBoundingClientRect();
+      var x = e.clientX - r.left, y = e.clientY - r.top;
+      for (var i = 0; i < 3 && bubbles.length < MAX + 6; i++){
+        bubbles.push(makeBubble(false, x + (Math.random() * 50 - 25), y + (Math.random() * 30 - 15)));
+      }
+    });
+
+    if ('IntersectionObserver' in window){
+      new IntersectionObserver(function(entries){
+        running = entries[0].isIntersecting;
+      }).observe(hero);
+    }
+  }
+
+  /* ---------- dog eyes follow the pointer ---------- */
+  var eyeWhites = Array.prototype.slice.call(document.querySelectorAll('.eye-white'));
+  var pupils = Array.prototype.slice.call(document.querySelectorAll('.pupil'));
+  if (eyeWhites.length && pupils.length){
+    var ticking = false, px = 0, py = 0;
+    window.addEventListener('pointermove', function(e){
+      px = e.clientX; py = e.clientY;
+      if (!ticking){
+        ticking = true;
+        requestAnimationFrame(function(){
+          ticking = false;
+          for (var i = 0; i < eyeWhites.length; i++){
+            var r = eyeWhites[i].getBoundingClientRect();
+            var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+            var ang = Math.atan2(py - cy, px - cx);
+            var dist = Math.min(4.5, Math.hypot(px - cx, py - cy) / 40);
+            if (pupils[i]) pupils[i].style.transform = 'translate(' + (Math.cos(ang) * dist) + 'px,' + (Math.sin(ang) * dist) + 'px)';
+          }
+        });
+      }
+    }, { passive: true });
+  }
+
+  /* ---------- entrance & scroll animation ---------- */
+  if (!prefersReduced && window.gsap){
+    try{
+      if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+
+      if (window.SplitText){
+        gsap.registerPlugin(SplitText);
+        var split = new SplitText('#heroTitle', { type: 'words,chars' });
+        var tl = gsap.timeline({ defaults: { ease: 'back.out(1.6)' } });
+        tl.from(split.chars, { y: 56, opacity: 0, rotation: 9, duration: .7, stagger: .022 })
+          .from('.hero-sub', { y: 24, opacity: 0, duration: .5, ease: 'power2.out' }, '-=.3')
+          .from('.hero-art', { scale: .85, opacity: 0, duration: .7 }, '-=.45')
+          .from('.hero-cta > *', { y: 18, opacity: 0, stagger: .08, duration: .45, ease: 'power2.out' }, '-=.4')
+          .from('.chip', { scale: .6, opacity: 0, stagger: .07, duration: .4 }, '-=.2')
+          .from('.bubble-hint', { opacity: 0, duration: .5 }, '-=.2');
+      }
+
+      if (window.ScrollTrigger){
+        gsap.from('.pawstep', {
+          scrollTrigger: { trigger: '.pawpath', start: 'top 88%' },
+          opacity: 0, y: 16, stagger: .09, duration: .4, ease: 'power2.out'
+        });
+        gsap.from('.soap', {
+          scrollTrigger: { trigger: '.soap-grid', start: 'top 82%' },
+          y: 64, opacity: 0, scale: .95,
+          rotation: function(i){ return i % 2 ? 2.5 : -2.5; },
+          stagger: .12, duration: .75, ease: 'back.out(1.5)'
+        });
+        gsap.from('.services-cta', {
+          scrollTrigger: { trigger: '.services-cta', start: 'top 88%' },
+          y: 34, opacity: 0, rotation: -2, duration: .6, ease: 'back.out(1.5)'
+        });
+        gsap.from('.calm-inner > *', {
+          scrollTrigger: { trigger: '#calm', start: 'top 72%' },
+          y: 30, opacity: 0, stagger: .12, duration: .6, ease: 'power2.out'
+        });
+        gsap.from('.book-grid > *', {
+          scrollTrigger: { trigger: '#book', start: 'top 74%' },
+          y: 34, opacity: 0, stagger: .15, duration: .6, ease: 'power2.out'
+        });
+      }
+    } catch (err) { /* content stays visible without animation */ }
+  }
+
+  /* ---------- booking form ---------- */
+  var form = document.getElementById('bookingForm');
+  var note = document.getElementById('formNote');
+  if (form && note){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if (!form.checkValidity()){
+        form.reportValidity();
+        return;
+      }
+      note.hidden = false;
+      note.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'nearest' });
+    });
+  }
+})();
+</script>
+</body>
+</html>

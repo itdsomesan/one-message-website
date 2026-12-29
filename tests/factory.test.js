@@ -41,7 +41,7 @@ test('a car being 3 years old is not a made-up fact, a business of 15 years is',
   assert.equal(F.findClaims('<p>15 years in Markfield. Our garage is 20 years old.</p>', facts).length, 2);
 });
 test('no private details in the public files', () => {
-  const all = ['README.md', 'docs/index.html', 'rules.js', 'factory.js', 'look.js', 'settings.example.txt', 'agent/SKILL.md', 'docs/example/index.html', 'docs/florist/index.html'].map(read).join('\n');
+  const all = ['README.md', 'docs/index.html', 'rules.js', 'factory.js', 'look.js', 'settings.example.txt', 'agent/SKILL.md', 'docs/example/index.html', 'docs/florist/index.html', 'docs/groomer/index.html'].map(read).join('\n');
   assert.doesNotMatch(all, /01530|1530 ?249|192\.168|\/mnt\/|baserow\.\w+\.uk|sk-or-/i);
 });
 test('every link and picture on the pages exists', () => {

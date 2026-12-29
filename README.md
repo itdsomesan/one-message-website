@@ -14,7 +14,7 @@ Nothing to install. It works on a phone too.
 
 > **Where it stands:** It works, and I use it for test websites. A person has to read every page before a customer uses it, because the AI can make things up.
 >
-> The video shows the version from 16 December. The newest way, where the AI sees its own page, runs in my test copy, and the florist came from there. I rewrote the small version on 29 December to work the same way. It passes its tests with a pretend table and a pretend AI. I haven't run it yet with a real table, Kimi K3 or a real Cloudflare upload. The assistant's instructions were tried in a chat, not on Telegram.
+> The video shows the version from 16 December. The newest way, where the AI sees its own page, runs in my test copy, and the florist came from there. I rewrote the small version on 29 December to work the same way, and ran it for real once, on my server: a real Baserow table, Kimi K3 and a real Cloudflare upload. It took 10 minutes and made [this dog groomer's page](https://itdsomesan.github.io/one-message-website/groomer/). I haven't run a real build on Windows, or with a table on baserow.io. The assistant's instructions were tried in a chat, not on Telegram.
 
 ## What it's for, and what it's not
 
@@ -65,13 +65,13 @@ flowchart TD
 | 16 December | The run in the video | |
 | 22 December | Test addresses hidden from search engines | So nobody finds a made-up business by accident |
 | 29 December | A separate test copy at home. There the AI chooses the whole look, sees pictures of its own page and improves it. It's told to use only facts from the request | The pages looked alike, and the AI had never seen one of them |
-| Next | Websites with separate pages, and real photos. Then the new way moves into the factory I use | A friend pointed out that most AI websites are one long page with a menu that only scrolls |
+| Next | Websites with separate pages, and real photos. The first one with six real pages worked in my test copy. After more tests, the new way moves into the factory I use | A friend pointed out that most AI websites are one long page with a menu that only scrolls |
 
 ## Build your own
 
 Two ways. Do the simple one first. The second only adds to it.
 
-**Before you start:** it works on Windows, Mac and Linux, and you'll type a few commands. Kimi K3 costs $3 per million tokens in and $15 out from its maker (checked 29 December 2026; a token is a bit less than a word). With the settings as they come, one website can't cost more than about $4. In my test copy, five websites cost about $1.20 each, with one more round than you get here.
+**Before you start:** it works on Windows, Mac and Linux, and you'll type a few commands. Kimi K3 costs $3 per million tokens in and $15 out from its maker (checked 29 December 2026; a token is a bit less than a word). With the settings as they come, one website can't cost more than about $4. In my test copy, five websites cost about $1.20 each, with one more round than you get here. The one real run of the small version and a six-page test website, built at the same time, cost $3.52 together.
 
 ### The simple way: a table and a script
 
@@ -211,7 +211,7 @@ The idea came from **Nick Saraev**. In [his video](https://www.youtube.com/watch
 
 ### What's in the files
 
-- `docs/` the web page, the video, the florist and the garage website
+- `docs/` the web page, the video, and the florist, dog groomer and garage websites
 - `factory.js` the small version, nothing to install
 - `look.js` opens a page in your browser, takes the pictures and measures what looks wrong. It works alone too: `node look.js page.html`
 - `rules.js` the rules, the 18 page checks and a finder for facts the request didn't give
