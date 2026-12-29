@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thistle &amp; Twine | Independent Florist Ashby-de-la-Zouch</title>
+<meta name="description" content="Thistle & Twine is an independent florist in Ashby-de-la-Zouch making seasonal, garden-style bouquets, wedding and farewell flowers. Ask for yours.">
+<meta property="og:title" content="Thistle & Twine | Independent Florist in Ashby-de-la-Zouch">
+<meta property="og:description" content="Seasonal, garden-style flowers, hand-tied in Ashby-de-la-Zouch. Bouquets, weddings, farewells and weekly flowers for shops and offices.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Karla:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F1E6;
+  --paper2:#EFE6D2;
+  --kraft:#EAE0C8;
+  --ink:#2E3527;
+  --ink2:#4C5341;
+  --purple:#6E4E92;
+  --purple2:#8B68BC;
+  --moss:#5B7250;
+  --twine:#B08D57;
+  --clay:#A5502A;
+  --line:#D9CBAE;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Karla",system-ui,sans-serif;
+  font-size:1.06rem;
+  line-height:1.65;
+  overflow-x:hidden;
+}
+::selection{background:var(--purple2);color:#fff}
+h1,h2,h3,.brand span,.big-quote{font-family:"Fraunces",Georgia,serif}
+a{color:var(--purple)}
+:focus-visible{outline:2.5px solid var(--purple);outline-offset:3px;border-radius:4px}
+img,svg,canvas{max-width:100%;display:block}
+main{display:block}
+section{scroll-margin-top:96px}
+#leadForm{scroll-margin-top:130px}
+
+/* ---------- header ---------- */
+.site-head{
+  position:sticky;top:0;z-index:60;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:.8rem;padding:.7rem clamp(1rem,4vw,2.5rem);
+  background:rgba(246,241,230,.88);
+  backdrop-filter:blur(8px);
+  border-bottom:1.5px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink);flex:none;min-width:0}
+.brand .mark{width:34px;height:34px;flex:none}
+.brand span{font-size:1.35rem;font-weight:600;letter-spacing:.01em;font-variation-settings:"SOFT" 40,"WONK" 1;white-space:nowrap}
+.brand .amp{color:var(--purple);font-style:italic}
+.site-head nav{display:flex;align-items:center;gap:1.4rem}
+.site-head nav a:not(.btn){
+  color:var(--ink2);text-decoration:none;font-weight:700;font-size:.92rem;
+  border-bottom:2px solid transparent;padding-bottom:2px;transition:border-color .2s,color .2s;white-space:nowrap;
+}
+.site-head nav a:not(.btn):hover{color:var(--purple);border-color:var(--purple2)}
+@media (max-width:760px){.site-head nav a:not(.btn){display:none}}
+@media (max-width:640px){
+  .brand span{font-size:1.08rem}
+  .brand .mark{width:28px;height:28px}
+  .site-head .btn-sm{padding:.5rem .95rem;font-size:.85rem}
+}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-block;background:var(--ink);color:var(--paper);
+  font-weight:700;font-size:1rem;letter-spacing:.02em;white-space:nowrap;
+  padding:.85rem 1.7rem;border-radius:999px;border:none;cursor:pointer;
+  text-decoration:none;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+  box-shadow:0 2px 0 rgba(46,53,39,.25);
+}
+.btn:hover{background:var(--purple);transform:translateY(-2px);box-shadow:0 6px 14px rgba(110,78,146,.28)}
+.btn:active{transform:translateY(0)}
+.btn-sm{padding:.55rem 1.15rem;font-size:.9rem}
+.btn-light{background:var(--paper);color:var(--ink)}
+.btn-light:hover{background:var(--purple2);color:#fff}
+
+/* ---------- hero ---------- */
+.hero{min-height:calc(100svh - 60px);display:flex;flex-direction:column}
+.hero-inner{
+  flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:clamp(1.6rem,4.5vh,3rem) clamp(1rem,5vw,2rem) 1rem;
+  max-width:960px;margin:0 auto;width:100%;
+}
+.eyebrow{
+  font-size:.85rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--moss);margin-bottom:1.2rem;
+}
+.eyebrow .dot{color:var(--twine);margin:0 .5em}
+.hero h1{
+  font-size:clamp(2.4rem,6.4vw,4.6rem);
+  font-weight:560;line-height:1.08;letter-spacing:-0.015em;
+  font-variation-settings:"SOFT" 45,"WONK" 1;
+}
+.hero h1 .hl{display:block}
+.hero h1 .town{white-space:nowrap}
+.hero h1 em{font-style:italic;color:var(--purple);font-weight:480}
+.hero-sub{margin-top:1.25rem;max-width:52ch;color:var(--ink2);font-size:1.12rem}
+.hero-cta{margin-top:1.7rem;display:flex;gap:.9rem 1.1rem;align-items:center;flex-wrap:wrap;justify-content:center}
+.hero-note{font-size:.9rem;color:var(--ink2);font-style:italic}
+@media (max-width:640px){
+  .eyebrow{font-size:.76rem;letter-spacing:.13em;line-height:1.7}
+  .hero h1{font-size:clamp(1.8rem,9vw,2.6rem)}
+  .hero-sub{font-size:1.04rem}
+}
+
+.meadow-wrap{padding:0 clamp(.6rem,3vw,2rem)}
+.meadow-hint{
+  margin:0 auto .5rem;width:max-content;max-width:calc(100vw - 2rem);
+  font-size:.85rem;font-weight:700;color:var(--ink2);background:var(--paper2);
+  border:1.5px dashed var(--twine);border-radius:999px;padding:.35rem 1.1rem;
+  display:flex;align-items:center;gap:.45rem;text-align:center;
+}
+.meadow-hint svg{width:14px;height:14px;flex:none;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+#meadow{width:100%;height:clamp(260px,36vh,400px);cursor:pointer;touch-action:manipulation;display:block}
+
+/* ---------- dividers ---------- */
+.twine-div{padding:0;margin:0;line-height:0}
+.twine-div svg{width:100%;height:52px}
+.twine-div path{fill:none;stroke:var(--twine);stroke-width:2.4;stroke-linecap:round}
+
+/* ---------- sections ---------- */
+.wrap{max-width:1060px;margin:0 auto;padding:clamp(3rem,7vh,5.5rem) clamp(1.1rem,5vw,2.5rem)}
+.kicker{font-size:.82rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--clay);margin-bottom:.9rem}
+h2{
+  font-size:clamp(1.9rem,4.4vw,3rem);font-weight:560;line-height:1.12;
+  letter-spacing:-.01em;font-variation-settings:"SOFT" 60,"WONK" 1;max-width:20ch;
+}
+h2 em{font-style:italic;color:var(--purple);font-weight:460}
+.lede{margin-top:1rem;max-width:56ch;color:var(--ink2)}
+
+/* ---------- services ---------- */
+.services .wrap{padding-bottom:2rem}
+.svc{
+  display:grid;grid-template-columns:172px 1fr;
+  grid-template-areas:"art head" "art body";
+  grid-template-rows:auto 1fr;
+  column-gap:clamp(1.4rem,4vw,3rem);row-gap:.5rem;align-content:center;
+  padding:clamp(2.1rem,5vh,3.4rem) 0;
+  border-top:1.5px dashed var(--line);
+}
+.svc:first-of-type{border-top:none}
+.svc:nth-of-type(odd){padding-right:clamp(0rem,6vw,7%)}
+.svc:nth-of-type(even){
+  grid-template-columns:1fr 172px;
+  grid-template-areas:"head art" "body art";
+  padding-left:clamp(0rem,6vw,7%);
+}
+.svc-art{grid-area:art;align-self:center;justify-self:center;width:100%}
+.frame{
+  background:var(--kraft);border:1.5px solid #D8C9A6;border-radius:16px;
+  padding:14px;position:relative;transform:rotate(-2.5deg);
+  box-shadow:0 10px 22px rgba(46,53,39,.10);
+  transition:transform .35s ease;
+}
+.frame::before{
+  content:"";position:absolute;inset:6px;border:1.5px dashed #C4AF82;
+  border-radius:11px;pointer-events:none;
+}
+.svc:nth-of-type(even) .frame{transform:rotate(2.5deg)}
+.svc-art:hover .frame,.season-sketch:hover .frame{transform:rotate(0deg)}
+.svc-art svg{width:100%;height:auto;position:relative}
+.svc h3{grid-area:head;align-self:end;font-size:1.6rem;font-weight:600;font-variation-settings:"SOFT" 50,"WONK" 1}
+.svc p{grid-area:body;align-self:start;color:var(--ink2);max-width:56ch}
+.svc-art path,.svc-art circle{fill:none;stroke:var(--ink2);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.svc-art .bloom{stroke:var(--purple)}
+.svc-art .tw{stroke:var(--twine)}
+.svc-art .disc{fill:#F4EDDB;stroke:none}
+.svc-cta{padding:1.4rem 0 0}
+.svc-cta.center{text-align:center}
+@media (max-width:600px){
+  .svc,.svc:nth-of-type(even){
+    grid-template-columns:92px 1fr;
+    grid-template-areas:"art head" "body body";
+    column-gap:1rem;row-gap:.7rem;
+    padding:1.9rem 0;
+  }
+  .frame{padding:9px;border-radius:13px}
+  .frame::before{inset:4px;border-radius:9px}
+  .svc h3{font-size:1.4rem;align-self:center}
+}
+
+/* ---------- how ---------- */
+.how{background:var(--paper2)}
+.steps{margin-top:2.8rem;display:grid;grid-template-columns:repeat(3,1fr);gap:2.2rem;align-items:start}
+.step{border-left:2.5px dashed var(--twine);padding-left:1.3rem;position:relative}
+.step::before{
+  content:"";position:absolute;left:-8px;top:8px;width:13px;height:13px;border-radius:50%;
+  background:var(--paper2);border:2.5px solid var(--twine);
+}
+.step-art svg{width:54px;height:54px;margin-bottom:.8rem}
+.step-art path,.step-art circle{fill:none;stroke:var(--ink2);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.step-art .bloom{stroke:var(--purple)}
+.step-art .tw{stroke:var(--twine)}
+.step h3{font-size:1.3rem;font-weight:600;margin-bottom:.45rem;font-style:italic;color:var(--purple)}
+.step p{color:var(--ink2);font-size:1rem}
+@media (min-width:761px){
+  .step:nth-child(2){margin-top:2.4rem}
+  .step:nth-child(3){margin-top:4.8rem}
+}
+.how .svc-cta{margin-top:3rem}
+@media (max-width:760px){.steps{grid-template-columns:1fr;gap:1.9rem;margin-top:2.2rem}}
+
+/* ---------- season ---------- */
+.season-grid{display:grid;grid-template-columns:1fr 250px;gap:clamp(2rem,5vw,4rem);align-items:center}
+@media (max-width:760px){.season-grid{grid-template-columns:1fr}}
+.season-sketch{justify-self:center;width:100%;max-width:250px}
+.season-sketch .frame{transform:rotate(2deg)}
+.season-sketch svg{width:100%;height:auto;position:relative}
+.season-sketch path,.season-sketch circle{fill:none;stroke:var(--ink2);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.season-sketch .bloom{stroke:var(--purple)}
+.season-sketch .wheat{stroke:var(--twine)}
+.season-sketch .clay{stroke:var(--clay)}
+.season-sketch .disc{fill:#F4EDDB;stroke:none}
+.sketch-cap{text-align:center;font-style:italic;color:var(--ink2);font-size:.9rem;margin-top:.8rem}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.7rem;max-width:720px}
+.chips li{
+  display:flex;align-items:center;gap:.55rem;background:var(--paper2);
+  border:1.5px solid var(--line);border-radius:999px;padding:.45rem 1.05rem;font-weight:700;font-size:.95rem;
+}
+.chips li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--moss);flex:none}
+.chips li:nth-child(3n+2)::before{background:var(--purple2)}
+.chips li:nth-child(3n)::before{background:var(--clay)}
+.season-note{margin-top:1.3rem;color:var(--ink2);font-size:.95rem;font-style:italic;max-width:56ch}
+#season .svc-cta{margin-top:2rem}
+
+/* ---------- quote strip ---------- */
+.quote-strip{background:var(--paper2);border-top:1.5px dashed var(--line);border-bottom:1.5px dashed var(--line)}
+.quote-wrap{max-width:840px;text-align:center}
+.qmark{width:46px;height:46px;margin:0 auto 1.1rem}
+.qmark path,.qmark circle{fill:none;stroke:var(--twine);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.qmark .bloom{stroke:var(--purple)}
+.big-quote{
+  font-size:clamp(1.55rem,3.4vw,2.45rem);font-style:italic;font-weight:480;
+  line-height:1.32;max-width:30ch;margin:0 auto;
+  font-variation-settings:"SOFT" 60,"WONK" 1;
+}
+.big-quote em{color:var(--purple)}
+.quote-attr{
+  margin:1.2rem 0 1.7rem;color:var(--ink2);font-weight:700;
+  letter-spacing:.14em;font-size:.8rem;text-transform:uppercase;
+}
+
+/* ---------- form ---------- */
+.ask{background:linear-gradient(var(--paper), var(--paper2))}
+.ask .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,6vw,4.5rem);align-items:center}
+@media (max-width:820px){.ask .wrap{grid-template-columns:1fr}}
+.ask-tips{list-style:none;margin-top:1.6rem;display:grid;gap:.55rem;max-width:44ch}
+.ask-tips li{position:relative;padding-left:1.6rem;color:var(--ink2);font-size:1rem}
+.ask-tips li::before{
+  content:"";position:absolute;left:0;top:.42em;width:12px;height:12px;border-radius:50% 50% 50% 0;
+  background:var(--purple2);transform:rotate(-45deg);opacity:.85;
+}
+.ask-tips li:nth-child(2)::before{background:var(--moss)}
+.ask-tips li:nth-child(3)::before{background:var(--clay)}
+.ask-aside{margin-top:1.5rem;font-style:italic;color:var(--ink2);font-size:.95rem;max-width:44ch}
+.tag-card{
+  background:var(--kraft);
+  border:1.5px solid #D3C19B;border-radius:16px;
+  box-shadow:0 14px 34px rgba(46,53,39,.14), inset 0 0 40px rgba(176,141,87,.08);
+  padding:2.6rem clamp(1.3rem,4vw,2.4rem) 2.2rem;
+  transform:rotate(-1.1deg);position:relative;
+}
+.tag-card::before{
+  content:"";position:absolute;top:14px;left:50%;transform:translateX(-50%);
+  width:20px;height:20px;border-radius:50%;background:var(--paper);
+  border:2.5px solid #C4AF82;box-shadow:inset 0 1px 2px rgba(0,0,0,.15);
+}
+.tag-string{position:absolute;top:-26px;left:50%;transform:translateX(-50%);width:70px;height:40px;overflow:visible}
+.tag-card h3{font-size:1.35rem;font-weight:600;margin:0 0 1.2rem;text-align:center;font-style:italic;color:var(--ink2)}
+.field{margin-bottom:1.15rem}
+.field label{display:block;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin-bottom:.3rem}
+.field input,.field textarea{
+  width:100%;background:rgba(246,241,230,.6);border:none;border-bottom:2px dashed #B9A77E;
+  padding:.6rem .3rem;font-family:"Karla",sans-serif;font-size:1.02rem;color:var(--ink);
+  border-radius:6px 6px 0 0;
+}
+.field input:focus,.field textarea:focus{outline:none;border-bottom:2px solid var(--purple);background:rgba(246,241,230,.95)}
+.field textarea{resize:vertical;min-height:110px}
+#leadSubmit{width:100%;margin-top:.4rem}
+#leadSuccess{
+  background:rgba(91,114,80,.12);border:1.5px dashed var(--moss);border-radius:12px;
+  padding:1.4rem;text-align:center;
+}
+#leadSuccess p{margin-bottom:.5rem}
+#leadSuccess .small{font-size:.92rem;color:var(--ink2)}
+
+/* ---------- footer ---------- */
+footer{background:var(--ink);color:var(--paper);padding:3rem clamp(1.1rem,5vw,2.5rem) 2.2rem}
+.foot{max-width:1060px;margin:0 auto;display:flex;flex-wrap:wrap;gap:1.6rem 2.5rem;justify-content:space-between;align-items:flex-start}
+.foot-brand{max-width:340px}
+.foot .brand span{color:var(--paper)}
+.foot-tag{margin-top:.8rem;font-size:.95rem;color:#C9C0AA;font-style:italic}
+.foot-right{display:flex;flex-direction:column;align-items:flex-end;gap:1.1rem}
+.foot nav{display:flex;flex-wrap:wrap;gap:1.4rem}
+.foot nav a{color:#CFC7B4;text-decoration:none;font-weight:700;font-size:.92rem}
+.foot nav a:hover{color:#fff;text-decoration:underline}
+.foot-base{
+  max-width:1060px;margin:2.4rem auto 0;padding-top:1.4rem;border-top:1px solid rgba(246,241,230,.18);
+  display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-between;
+  font-size:.88rem;color:#C9C0AA;
+}
+@media (max-width:640px){.foot-right{align-items:flex-start}}
+
+/* ---------- bunch badge ---------- */
+#bunchBadge{
+  position:fixed;right:1rem;bottom:1rem;z-index:70;
+  display:flex;align-items:center;gap:.7rem;
+  background:var(--ink);color:var(--paper);border-radius:999px;
+  padding:.6rem .6rem .6rem 1rem;box-shadow:0 10px 26px rgba(46,53,39,.3);
+  max-width:calc(100vw - 2rem);font-size:.92rem;
+  opacity:0;visibility:hidden;transform:translateY(24px);pointer-events:none;
+  transition:opacity .35s ease,transform .35s ease,visibility .35s;
+}
+#bunchBadge.on{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+#bunchBadge.away{opacity:0;transform:translateY(24px);pointer-events:none}
+#bunchBadge.pop{animation:pop .4s ease}
+@keyframes pop{40%{transform:translateY(0) scale(1.07)}}
+#bunchBadge .pm{width:26px;height:26px;flex:none}
+#bunchCTA{
+  background:var(--purple);color:#fff;border-radius:999px;padding:.45rem .95rem;
+  text-decoration:none;font-weight:700;white-space:nowrap;transition:background .2s;
+}
+#bunchCTA:hover{background:var(--purple2)}
+@media (max-width:480px){#bunchBadge{font-size:.85rem;right:.6rem;bottom:.6rem}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Florist",
+  "name": "Thistle & Twine",
+  "description": "A small, independent florist in Ashby-de-la-Zouch, Leicestershire, making seasonal, garden-style hand-tied bouquets, wedding flowers, funeral flowers and weekly flowers for shops and offices.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Ashby-de-la-Zouch",
+    "addressRegion": "Leicestershire",
+    "addressCountry": "GB"
+  },
+  "areaServed": ["Ashby-de-la-Zouch", "Leicestershire"]
+}
+</script>
+</head>
+<body id="top">
+
+<header class="site-head">
+  <a class="brand" href="#top" aria-label="Thistle and Twine — back to top">
+    <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+      <g stroke="#6E4E92" stroke-width="1.7" stroke-linecap="round">
+        <path d="M20 3v6M20 31v6M3 20h6M31 20h6M8 8l4.5 4.5M27.5 27.5L32 32M32 8l-4.5 4.5M12.5 27.5L8 32"/>
+      </g>
+      <circle cx="20" cy="20" r="6.4" fill="#8B68BC"/>
+      <circle cx="18.4" cy="18.6" r="1.6" fill="#6A4A93"/>
+      <path d="M15 24.5L20 31l5-6.5" fill="none" stroke="#5B7250" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    <span>Thistle <span class="amp">&amp;</span> Twine</span>
+  </a>
+  <nav aria-label="Main navigation">
+    <a href="#make">What we make</a>
+    <a href="#how">How it works</a>
+    <a href="#season">In season</a>
+    <a class="btn btn-sm" href="#leadForm">Ask for flowers</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Introduction">
+    <div class="hero-inner">
+      <p class="eyebrow">A small, independent florist <span class="dot">·</span> Ashby-de-la-Zouch, Leicestershire</p>
+      <h1><span class="hl">Garden-style flowers,</span> <span class="hl"><em>hand-tied</em> in</span> <span class="hl town">Ashby-de-la-Zouch</span></h1>
+      <p class="hero-sub">Thistle &amp; Twine is a florist's shop for people who like their flowers the way the garden grows them — seasonal, a little wild around the edges, and never, ever fussy.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#leadForm">Ask for flowers</a>
+        <span class="hero-note">bouquets · weddings · farewells · weekly flowers</span>
+      </div>
+    </div>
+    <div class="meadow-wrap">
+      <p class="meadow-hint">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v11M3.5 8.5L8 13l4.5-4.5" fill="none" stroke="#B08D57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="hintText">The meadow is pickable — click a bloom to gather your bunch</span>
+      </p>
+      <canvas id="meadow" aria-hidden="true"></canvas>
+    </div>
+  </section>
+
+  <div class="twine-div" aria-hidden="true">
+    <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
+      <path class="tp" d="M0 32 C 140 14, 290 50, 440 32 S 730 12, 880 32 S 1120 50, 1200 30"/>
+      <path class="tp" d="M600 31 C 590 21, 578 25, 583 33 C 587 40, 597 37, 600 31 C 603 37, 613 40, 617 33 C 622 25, 610 21, 600 31"/>
+    </svg>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services" id="make">
+    <div class="wrap">
+      <p class="kicker">What we make</p>
+      <h2>Four things, done <em>properly</em></h2>
+      <p class="lede">Everything starts with whatever the season is showing off. We cut it long, tie it loose, and wrap it in brown paper and twine.</p>
+
+      <article class="svc">
+        <div class="svc-art" aria-hidden="true">
+          <div class="frame">
+            <svg viewBox="0 0 120 150">
+              <circle class="disc" cx="60" cy="56" r="44"/>
+              <path d="M44 66 C 40 92, 36 112, 33 132"/>
+              <path d="M76 66 C 80 92, 84 112, 87 132"/>
+              <path d="M33 132 C 48 138, 72 138, 87 132"/>
+              <path d="M44 66 C 54 71, 66 71, 76 66"/>
+              <path d="M60 68 C 58 52, 50 40, 38 32"/>
+              <path d="M60 66 C 60 48, 60 34, 60 27"/>
+              <path d="M60 68 C 64 54, 72 42, 84 36"/>
+              <path d="M60 67 C 68 60, 78 56, 90 54"/>
+              <path d="M60 67 C 52 60, 42 56, 32 54"/>
+              <circle class="bloom" cx="35" cy="27" r="7.5"/>
+              <circle class="bloom" cx="60" cy="19" r="8.5"/>
+              <circle class="bloom" cx="87" cy="31" r="7"/>
+              <circle class="bloom" cx="94" cy="52" r="4"/>
+              <circle class="bloom" cx="28" cy="52" r="4"/>
+              <path d="M50 82 C 44 78, 38 78, 34 82 M70 86 C 76 82, 82 82, 86 86"/>
+              <path class="tw" d="M60 96 C 52 88, 44 92, 48 98 C 51 103, 58 100, 60 96 C 62 100, 69 103, 72 98 C 76 92, 68 88, 60 96"/>
+              <path class="tw" d="M58 98 C 56 106, 54 112, 52 118 M62 98 C 64 106, 66 112, 68 118"/>
+            </svg>
+          </div>
+        </div>
+        <h3>Hand-tied bouquets</h3>
+        <p>Our daily bread and buttercups. Bunches of the week's best, gathered the way you'd pick from a good garden border. Tell us who they're for and the mood — joyful, apologetic, just-because — and we'll take it from there.</p>
+      </article>
+
+      <article class="svc">
+        <div class="svc-art" aria-hidden="true">
+          <div class="frame">
+            <svg viewBox="0 0 150 140">
+              <circle class="disc" cx="75" cy="76" r="52"/>
+              <path d="M22 122 C 16 44, 134 44, 128 122"/>
+              <circle class="bloom" cx="26" cy="94" r="5.5"/>
+              <circle class="bloom" cx="34" cy="66" r="6"/>
+              <circle class="bloom" cx="52" cy="47" r="6.5"/>
+              <circle class="bloom" cx="76" cy="40" r="7"/>
+              <circle class="bloom" cx="100" cy="45" r="6.5"/>
+              <circle class="bloom" cx="118" cy="63" r="6"/>
+              <circle class="bloom" cx="126" cy="92" r="5.5"/>
+              <circle class="bloom" cx="40" cy="82" r="3"/>
+              <circle class="bloom" cx="111" cy="80" r="3"/>
+              <path d="M22 122 C 20 130, 18 134, 15 137 M128 122 C 130 130, 132 134, 135 137"/>
+              <path class="tw" d="M60 55 C 66 50, 74 52, 75 58 C 76 52, 84 50, 90 55"/>
+              <path d="M48 122 C 56 126, 66 127, 74 126 M84 126 C 94 127, 104 126, 112 122"/>
+            </svg>
+          </div>
+        </div>
+        <h3>Wedding flowers</h3>
+        <p>For weddings with a bit of the hedgerow about them. Bouquets that look gathered rather than arranged, buttonholes, tablefuls of garden flowers and big, unruly urns. We start with a chat and a look at what your month is growing.</p>
+      </article>
+
+      <article class="svc">
+        <div class="svc-art" aria-hidden="true">
+          <div class="frame">
+            <svg viewBox="0 0 150 130">
+              <circle class="disc" cx="92" cy="52" r="44"/>
+              <path d="M16 92 C 48 74, 86 50, 118 26"/>
+              <path d="M22 99 C 54 82, 92 58, 128 40"/>
+              <path d="M12 85 C 44 68, 80 46, 112 20"/>
+              <circle class="bloom" cx="118" cy="22" r="6"/>
+              <circle class="bloom" cx="129" cy="37" r="5.5"/>
+              <circle class="bloom" cx="111" cy="16" r="4.5"/>
+              <path d="M104 30 l 6 -8 M104 30 l 9 -3 M135 44 l 7 -4"/>
+              <path class="tw" d="M62 66 C 54 58, 46 62, 50 68 C 53 73, 60 70, 62 66 C 64 70, 71 73, 74 68 C 78 62, 70 58, 62 66"/>
+              <path class="tw" d="M60 68 C 56 76, 52 80, 48 84 M64 68 C 68 76, 72 80, 76 84"/>
+              <path class="tw" d="M36 88 C 40 80, 40 72, 36 66 M36 76 l 5 -3 M36 80 l -5 -3 M36 72 l 4 -2"/>
+            </svg>
+          </div>
+        </div>
+        <h3>Funeral flowers</h3>
+        <p>Gentle flowers for goodbyes. Natural sheaves and loose, garden-style tributes, made quietly and with care — with room for something personal, like a favourite colour or a stem that meant something.</p>
+      </article>
+
+      <article class="svc">
+        <div class="svc-art" aria-hidden="true">
+          <div class="frame">
+            <svg viewBox="0 0 130 150">
+              <circle class="disc" cx="66" cy="96" r="46"/>
+              <path d="M42 62 C 38 86, 36 110, 44 128 C 56 134, 74 134, 86 128 C 94 110, 92 86, 88 62"/>
+              <path d="M42 62 C 54 68, 76 68, 88 62"/>
+              <path d="M88 74 C 104 78, 104 104, 88 108"/>
+              <path d="M44 96 C 56 100, 74 100, 86 96"/>
+              <path d="M64 62 C 62 46, 54 34, 44 28"/>
+              <path d="M64 62 C 64 44, 66 32, 66 25"/>
+              <path d="M64 62 C 68 48, 76 38, 86 32"/>
+              <path d="M64 62 C 58 52, 48 46, 38 44"/>
+              <circle class="bloom" cx="42" cy="24" r="6"/>
+              <circle class="bloom" cx="66" cy="17" r="7"/>
+              <circle class="bloom" cx="89" cy="28" r="6"/>
+              <circle class="bloom" cx="34" cy="43" r="4"/>
+              <path class="tw" d="M64 62 C 74 54, 82 50, 92 48 M92 48 l 5 -2 M92 48 l 4 3"/>
+              <path d="M50 112 C 58 115, 72 115, 80 112" stroke-dasharray="0.1 5"/>
+            </svg>
+          </div>
+        </div>
+        <h3>Weekly flowers for shops &amp; offices</h3>
+        <p>A changing jug of the season for counters, desks and front-of-house corners. We keep shops and workplaces in fresh, unfussy flowers week by week, so there's always something alive by the till.</p>
+      </article>
+
+      <div class="svc-cta center">
+        <a class="btn" href="#leadForm">Ask for flowers</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section class="how" id="how">
+    <div class="wrap">
+      <p class="kicker">How it works</p>
+      <h2>From your ask to <em>our apron</em></h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-art" aria-hidden="true">
+            <svg viewBox="0 0 56 56">
+              <path d="M16 8 h20 a3 3 0 0 1 3 3 v30 a3 3 0 0 1 -3 3 H16 a3 3 0 0 1 -3 -3 V11 a3 3 0 0 1 3 -3"/>
+              <circle cx="26" cy="14" r="2.6"/>
+              <path class="tw" d="M26 11.5 C 22 6, 18 4, 15 2 M26 11.5 C 30 6, 34 4, 37 2"/>
+              <path class="tw" d="M18 26 h16 M18 32 h16 M18 38 h9" stroke-dasharray="0.1 5"/>
+            </svg>
+          </div>
+          <h3>You ask</h3>
+          <p>Use the form below. Tell us the occasion, the person, the colours they love (and the ones they really don't). Vague is fine — "something cheerful" is a perfectly good brief.</p>
+        </div>
+        <div class="step">
+          <div class="step-art" aria-hidden="true">
+            <svg viewBox="0 0 56 56">
+              <path d="M6 44 C 18 38, 38 38, 50 44"/>
+              <path d="M6 34 C 18 28, 38 28, 50 34"/>
+              <path d="M6 24 C 18 18, 38 18, 50 24"/>
+              <path class="bloom" d="M16 30 C 14 26, 14 22, 16 19 C 18 22, 18 26, 16 30"/>
+              <path class="bloom" d="M30 30 C 28 26, 28 22, 30 19 C 32 22, 32 26, 30 30"/>
+              <path class="bloom" d="M42 40 C 40 36, 40 32, 42 29 C 44 32, 44 36, 42 40"/>
+              <path class="bloom" d="M22 40 C 20 36, 20 32, 22 29 C 24 32, 24 36, 22 40"/>
+              <path class="bloom" d="M36 20 C 34 16, 34 12, 36 9 C 38 12, 38 16, 36 20"/>
+            </svg>
+          </div>
+          <h3>We walk the rows</h3>
+          <p>We look at what the season is showing off and come back to you with ideas — what's looking good, what lasts, what suits the moment. Garden-style means working with the seasons, never against them.</p>
+        </div>
+        <div class="step">
+          <div class="step-art" aria-hidden="true">
+            <svg viewBox="0 0 56 56">
+              <path d="M28 12 C 24 24, 20 34, 16 44 M28 12 C 32 24, 36 34, 40 44 M16 44 C 24 47, 32 47, 40 44"/>
+              <path class="bloom" d="M28 14 C 26 9, 24 6, 20 4 M28 14 C 30 9, 32 6, 36 4"/>
+              <circle class="bloom" cx="19" cy="4" r="2.4"/>
+              <circle class="bloom" cx="37" cy="4" r="2.4"/>
+              <path class="tw" d="M28 32 C 22 26, 16 29, 19 34 C 21 37, 26 35, 28 32 C 30 35, 35 37, 37 34 C 40 29, 34 26, 28 32"/>
+              <path class="tw" d="M26 34 C 24 38, 22 41, 20 44 M30 34 C 32 38, 34 41, 36 44"/>
+            </svg>
+          </div>
+          <h3>We tie &amp; twine</h3>
+          <p>Everything is cut, conditioned and hand-tied in the shop, then wrapped in paper and string. We'll agree the when and the where with you as we go.</p>
+        </div>
+      </div>
+      <div class="svc-cta center">
+        <a class="btn" href="#leadForm">Ask for flowers</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="twine-div" aria-hidden="true">
+    <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
+      <path class="tp" d="M0 30 C 160 48, 320 12, 480 30 S 800 48, 960 30 S 1140 14, 1200 32"/>
+      <path class="tp" d="M298 33 C 290 42, 292 52, 302 50 C 310 48, 308 38, 298 33 M302 33 C 312 40, 320 38, 318 30"/>
+    </svg>
+  </div>
+
+  <!-- SEASON -->
+  <section id="season">
+    <div class="wrap">
+      <div class="season-grid">
+        <div>
+          <p class="kicker">In the cutting garden</p>
+          <h2>What's good in <em id="seasonMonth">the garden</em></h2>
+          <p class="lede">Because we work with the seasons, no two months — and no two bunches — are ever quite the same. Here's what the garden and the growers are likely to be offering:</p>
+          <ul class="chips" id="seasonList"></ul>
+          <p class="season-note">Favourite stem not listed? Ask anyway — if it's in season somewhere, we'll try to find it.</p>
+          <div class="svc-cta">
+            <a class="btn" href="#leadForm">Ask for flowers</a>
+          </div>
+        </div>
+        <div class="season-sketch" aria-hidden="true">
+          <div class="frame">
+            <svg viewBox="0 0 200 230">
+              <circle class="disc" cx="102" cy="128" r="82"/>
+              <path d="M100 216 C 96 172, 84 132, 70 98"/>
+              <path d="M100 216 C 100 162, 100 112, 102 72"/>
+              <path d="M100 216 C 106 170, 118 130, 136 102"/>
+              <path d="M100 216 C 108 182, 126 152, 148 134"/>
+              <path d="M100 216 C 92 178, 76 150, 56 130"/>
+              <path d="M82 150 C 74 146, 68 146, 62 150 M118 160 C 126 156, 132 156, 138 160"/>
+              <circle class="bloom" cx="70" cy="84" r="6"/>
+              <circle class="bloom" cx="58" cy="90" r="6"/>
+              <circle class="bloom" cx="62" cy="102" r="6"/>
+              <circle class="bloom" cx="78" cy="102" r="6"/>
+              <circle class="bloom" cx="82" cy="90" r="6"/>
+              <circle cx="70" cy="93" r="3.4"/>
+              <circle class="wheat" cx="102" cy="58" r="10"/>
+              <path class="wheat" d="M94 58 h16 M102 50 v16"/>
+              <circle class="clay" cx="138" cy="92" r="7"/>
+              <circle class="clay" cx="150" cy="124" r="5.5"/>
+              <path d="M148 128 C 152 116, 150 106, 144 98"/>
+              <circle class="wheat" cx="145" cy="108" r="2.2"/>
+              <circle class="wheat" cx="149" cy="114" r="2.2"/>
+              <circle class="wheat" cx="146" cy="120" r="2.2"/>
+              <circle class="bloom" cx="54" cy="122" r="5"/>
+              <path class="wheat" d="M100 196 C 90 186, 80 190, 85 198 C 89 204, 97 201, 100 196 C 103 201, 111 204, 115 198 C 120 190, 110 186, 100 196"/>
+              <path class="wheat" d="M97 199 C 94 206, 91 211, 88 216 M103 199 C 106 206, 109 211, 112 216"/>
+            </svg>
+          </div>
+          <p class="sketch-cap">This month's picking</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE STRIP (the shop's own words) -->
+  <section class="quote-strip" aria-label="A word from the shop">
+    <div class="wrap quote-wrap">
+      <svg class="qmark" viewBox="0 0 46 46" aria-hidden="true">
+        <path d="M23 42 C 22 32, 18 26, 12 22 M23 42 C 24 32, 28 26, 34 22 M23 42 C 23 30, 23 20, 23 12"/>
+        <circle class="bloom" cx="12" cy="19" r="4"/>
+        <circle class="bloom" cx="34" cy="19" r="4"/>
+        <circle class="bloom" cx="23" cy="9" r="4.6"/>
+        <path d="M23 30 C 18 26, 14 28, 16 32 C 18 35, 22 33, 23 30 C 24 33, 28 35, 30 32 C 32 28, 28 26, 23 30"/>
+      </svg>
+      <p class="big-quote" id="shopQuote">"We like flowers that look as though they've just come in from the garden — loose, seasonal and <em>a little bit wild</em>."</p>
+      <p class="quote-attr">The Thistle &amp; Twine workbench · Ashby-de-la-Zouch</p>
+      <a class="btn" href="#leadForm">Ask for flowers</a>
+    </div>
+  </section>
+
+  <!-- FORM -->
+  <section class="ask" id="ask">
+    <div class="wrap">
+      <div>
+        <p class="kicker">The order book</p>
+        <h2>Ask for <em>flowers</em></h2>
+        <p class="lede">Occasions, wild ideas, colour grudges — tell us everything. The more you give us, the better the bunch. This form is the quickest way to reach us, whether it's one bouquet or a whole wedding.</p>
+        <ul class="ask-tips">
+          <li>The occasion, and the date you need them for</li>
+          <li>Colours they love — and any they can't stand</li>
+          <li>Wild and loose, or a little on the tidier side</li>
+        </ul>
+        <p class="ask-aside">One small shop, one workbench, one very busy pair of secateurs.</p>
+      </div>
+      <div class="tag-card">
+        <svg class="tag-string" viewBox="0 0 70 40" aria-hidden="true">
+          <path d="M35 40 C 20 34, 12 20, 20 8 M35 40 C 50 34, 58 20, 50 8" fill="none" stroke="#B08D57" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <form id="leadForm" novalidate>
+          <div class="form-body">
+            <h3>Tie on a note</h3>
+            <div class="field">
+              <label for="name">Your name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="email">Your email</label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="message">What are the flowers for?</label>
+              <textarea id="message" name="message" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="btn" id="leadSubmit">Send my ask</button>
+          </div>
+          <div id="leadSuccess" hidden tabindex="-1" role="status">
+            <p><strong>Thank you — consider it tucked into the order book.</strong></p>
+            <p class="small">This is a preview, so your message has not been sent.</p>
+            <p class="small">Do wander back through the meadow and gather a few more stems while you're here.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot">
+    <div class="foot-brand">
+      <a class="brand" href="#top">
+        <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+          <g stroke="#A98BCB" stroke-width="1.7" stroke-linecap="round">
+            <path d="M20 3v6M20 31v6M3 20h6M31 20h6M8 8l4.5 4.5M27.5 27.5L32 32M32 8l-4.5 4.5M12.5 27.5L8 32"/>
+          </g>
+          <circle cx="20" cy="20" r="6.4" fill="#8B68BC"/>
+          <path d="M15 24.5L20 31l5-6.5" fill="none" stroke="#9DB48D" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span>Thistle <span class="amp">&amp;</span> Twine</span>
+      </a>
+      <p class="foot-tag">Seasonal, garden-style flowers, tied with twine in Ashby-de-la-Zouch.</p>
+    </div>
+    <div class="foot-right">
+      <nav aria-label="Footer navigation">
+        <a href="#make">What we make</a>
+        <a href="#how">How it works</a>
+        <a href="#season">In season</a>
+      </nav>
+      <a class="btn btn-light btn-sm" href="#leadForm">Ask for flowers</a>
+    </div>
+  </div>
+  <div class="foot-base">
+    <span>Thistle &amp; Twine — an independent florist serving Ashby-de-la-Zouch, Leicestershire.</span>
+    <span>© 2026 Thistle &amp; Twine. Grown with the seasons.</span>
+  </div>
+</footer>
+
+<div id="bunchBadge" aria-live="polite">
+  <svg class="pm" viewBox="0 0 40 40" aria-hidden="true">
+    <g stroke="#A98BCB" stroke-width="2" stroke-linecap="round">
+      <path d="M20 5v5M20 30v5M5 20h5M30 20h5M9.5 9.5l3.5 3.5M27 27l3.5 3.5M30.5 9.5L27 13M13 27l-3.5 3.5"/>
+    </g>
+    <circle cx="20" cy="20" r="5.6" fill="#8B68BC"/>
+  </svg>
+  <span>Your bunch · <strong id="bunchCount">0 stems</strong></span>
+  <a href="#leadForm" id="bunchCTA">Ask for these</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Seasonal list ---------- */
+  var SEASON = [
+    ["Snowdrops","Paperwhite narcissi","Contorted hazel","Winter aconites","Eucalyptus","Hyacinths"],
+    ["Hellebores","Iris","Catkins","Blossom branches","Anemones","Early narcissi"],
+    ["Narcissi","Ranunculus","Tulips","Pussy willow","Anemones","Blackthorn"],
+    ["Tulips","Narcissi","Muscari","Ranunculus","Viburnum","Wallflowers"],
+    ["Cow parsley","Peonies","Alliums","Sweet peas","Lilac","Solomon's seal"],
+    ["Roses","Sweet peas","Foxgloves","Cornflowers","Ammi","Lady's mantle"],
+    ["Delphiniums","Scabious","Cornflowers","Cosmos","Lavender","Sweet peas"],
+    ["Dahlias","Cosmos","Sunflowers","Zinnias","Grasses","Hydrangeas"],
+    ["Dahlias","Rudbeckia","Japanese anemones","Seedheads","Asters","Grasses"],
+    ["Chrysanthemums","Dahlias","Hips & berries","Grasses","Asters","Honesty"],
+    ["Chrysanthemums","Nerines","Seedheads","Hips & haws","Eucalyptus","Honesty"],
+    ["Hellebores","Paperwhite narcissi","Winter jasmine","Catkins","Honesty seedheads","Rosemary"]
+  ];
+  try{
+    var now = new Date();
+    var monthEl = document.getElementById("seasonMonth");
+    if(monthEl) monthEl.textContent = now.toLocaleString("en-GB",{month:"long"});
+    var ul = document.getElementById("seasonList");
+    if(ul){
+      SEASON[now.getMonth()].forEach(function(s){
+        var li = document.createElement("li");
+        li.textContent = s;
+        ul.appendChild(li);
+      });
+    }
+  }catch(e){}
+
+  /* ---------- Gathered bunch ---------- */
+  var NAMES = {
+    thistle:["a thistle","thistles"],
+    daisy:["a daisy","daisies"],
+    cornflower:["a cornflower","cornflowers"],
+    wild:["a wild bloom","wild blooms"],
+    poppy:["a poppy","poppies"],
+    grass:["a stem of grass","stems of grass"]
+  };
+  var bunch = {}, total = 0, hintDone = false;
+  function updateBadge(){
+    var b = document.getElementById("bunchBadge");
+    if(!b) return;
+    if(total <= 0){ b.classList.remove("on"); return; }
+    var bc = document.getElementById("bunchCount");
+    if(bc) bc.textContent = total + (total===1 ? " stem" : " stems");
+    var wasOn = b.classList.contains("on");
+    b.classList.add("on");
+    if(wasOn && !reduced){
+      b.classList.remove("pop");
+      void b.offsetWidth;
+      b.classList.add("pop");
+    }
+    var ht = document.getElementById("hintText");
+    if(ht){
+      if(total >= 3){
+        ht.textContent = "That's a proper bunch — ask for it with the form below";
+        hintDone = true;
+      } else if(!hintDone){
+        ht.textContent = "Lovely — keep picking, or ask for this bunch below";
+        hintDone = true;
+      }
+    }
+  }
+  window.__gather = function(ty){ bunch[ty]=(bunch[ty]||0)+1; total++; updateBadge(); };
+  function bunchLine(){
+    var order=["thistle","daisy","cornflower","wild","poppy","grass"], parts=[];
+    order.forEach(function(ty){
+      var c=bunch[ty]||0;
+      if(c) parts.push(c===1 ? NAMES[ty][0] : c+" "+NAMES[ty][1]);
+    });
+    if(parts.length<=1) return parts.join("");
+    return parts.slice(0,-1).join(", ") + " and " + parts[parts.length-1];
+  }
+  var cta = document.getElementById("bunchCTA");
+  if(cta){
+    cta.addEventListener("click", function(){
+      var m = document.getElementById("message");
+      if(total && m && !m.dataset.prefilled){
+        m.value = "I gathered a few stems in your online meadow \u2014 " + bunchLine() +
+          ". I'd love something along those lines.\n\nThe flowers are for: ";
+        m.dataset.prefilled = "1";
+      }
+    });
+  }
+  try{
+    var askSection = document.getElementById("ask");
+    var badgeEl = document.getElementById("bunchBadge");
+    if(askSection && badgeEl && "IntersectionObserver" in window){
+      new IntersectionObserver(function(entries){
+        entries.forEach(function(en){ badgeEl.classList.toggle("away", en.isIntersecting); });
+      },{threshold:0.12}).observe(askSection);
+    }
+  }catch(e){}
+
+  /* ---------- The pickable meadow ---------- */
+  (function(){
+    var cv = document.getElementById("meadow");
+    if(!cv || !cv.getContext) return;
+    var ctx = cv.getContext("2d");
+    var W=0, H=0, stems=[], tufts=[], floaters=[], petals=[], t=0, gust=0, lastX=null;
+    var bee={on:false,p:0,t:0,next:5,y:0,dir:1};
+    var WEIGHTS=[["thistle",20],["daisy",22],["cornflower",18],["wild",14],["poppy",14],["grass",12]];
+    var COLS={thistle:"#8B68BC",daisy:"#F3E9CE",cornflower:"#5F72B8",wild:"#EFD9A7",poppy:"#C96A3B",grass:"#B79F68"};
+
+    function pickType(){
+      var r=Math.random()*100;
+      for(var i=0;i<WEIGHTS.length;i++){ r-=WEIGHTS[i][1]; if(r<0) return WEIGHTS[i][0]; }
+      return "grass";
+    }
+    function newStem(){
+      return {
+        u:Math.random(), hf:0.45+Math.random()*0.55,
+        lean:(Math.random()-0.5)*0.4, ph:Math.random()*6.283,
+        ty:pickType(), s:0.78+Math.random()*0.68,
+        gv:Math.random()*22,
+        mode:0, pt:0, grow:1, reAt:0, _x:0, _y:0
+      };
+    }
+    function build(){
+      var n=Math.max(26,Math.min(84,Math.round(W/15)));
+      stems=[];
+      for(var i=0;i<n;i++) stems.push(newStem());
+      stems.sort(function(a,b){return a.hf-b.hf;});
+      tufts=[];
+      var nt=Math.max(5,Math.round(W/180));
+      for(var j=0;j<nt;j++) tufts.push({u:Math.random(), ph:Math.random()*6.283});
+    }
+    function resize(){
+      var dpr=Math.min(window.devicePixelRatio||1,2);
+      W=cv.clientWidth; H=cv.clientHeight;
+      if(!W||!H) return;
+      cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      build();
+      if(reduced) draw();
+    }
+    function geom(s){
+      var h=H*0.86*s.hf, bx=s.u*W;
+      var sw = reduced ? 0 : Math.sin(t*1.25 + s.ph + s.u*4.5)*(4 + h*0.05) + gust*(0.25 + s.u*0.75);
+      return {bx:bx, h:h, x:bx + s.lean*h + sw, y:H-h, sw:sw};
+    }
+    function leafAt(x,y,ang,len,col){
+      ctx.save(); ctx.translate(x,y); ctx.rotate(ang);
+      ctx.beginPath(); ctx.moveTo(0,0);
+      ctx.quadraticCurveTo(len*0.55,-len*0.4,len,0);
+      ctx.quadraticCurveTo(len*0.55,len*0.16,0,0);
+      ctx.closePath(); ctx.fillStyle=col; ctx.fill(); ctx.restore();
+    }
+    function drawHead(s,x,y,alpha,sc){
+      var k=s.s*sc, i, a, c, sn;
+      ctx.save(); ctx.globalAlpha=alpha;
+      if(s.ty==="thistle"){
+        ctx.strokeStyle="#7B5AA6"; ctx.lineWidth=1.2;
+        for(i=0;i<12;i++){
+          a=i/12*6.283+s.ph;
+          ctx.beginPath();
+          ctx.moveTo(x+Math.cos(a)*3.2*k, y+Math.sin(a)*3.2*k);
+          ctx.lineTo(x+Math.cos(a)*9.2*k, y+Math.sin(a)*9.2*k);
+          ctx.stroke();
+        }
+        ctx.fillStyle="#8B68BC";
+        ctx.beginPath(); ctx.arc(x,y,5.2*k,0,6.283); ctx.fill();
+        ctx.fillStyle="#6A4A93";
+        ctx.beginPath(); ctx.arc(x-1.2*k,y-1.4*k,1.6*k,0,6.283); ctx.arc(x+1.8*k,y+0.6*k,1.2*k,0,6.283); ctx.fill();
+        ctx.strokeStyle="#4E6642"; ctx.lineWidth=1.6;
+        ctx.beginPath(); ctx.moveTo(x-4.4*k,y+3.6*k); ctx.lineTo(x,y+10.5*k); ctx.lineTo(x+4.4*k,y+3.6*k); ctx.stroke();
+      } else if(s.ty==="daisy"){
+        ctx.fillStyle="#FBF6EC";
+        for(i=0;i<9;i++){
+          ctx.save(); ctx.translate(x,y); ctx.rotate(i/9*6.283 + s.ph*0.1);
+          ctx.beginPath(); ctx.ellipse(0,-6.4*k,2.3*k,5.2*k,0,0,6.283); ctx.fill(); ctx.restore();
+        }
+        ctx.fillStyle="#DFAF4C";
+        ctx.beginPath(); ctx.arc(x,y,3.2*k,0,6.283); ctx.fill();
+      } else if(s.ty==="cornflower"){
+        ctx.strokeStyle="#5F72B8"; ctx.lineWidth=1.8;
+        for(i=0;i<8;i++){
+          a=i/8*6.283+s.ph; c=Math.cos(a); sn=Math.sin(a);
+          ctx.beginPath();
+          ctx.moveTo(x+c*2.6*k,y+sn*2.6*k); ctx.lineTo(x+c*9*k,y+sn*9*k);
+          ctx.moveTo(x+c*9*k,y+sn*9*k); ctx.lineTo(x+c*11*k - sn*2.4*k, y+sn*11*k + c*2.4*k);
+          ctx.moveTo(x+c*9*k,y+sn*9*k); ctx.lineTo(x+c*11*k + sn*2.4*k, y+sn*11*k - c*2.4*k);
+          ctx.stroke();
+        }
+        ctx.fillStyle="#3D4986";
+        ctx.beginPath(); ctx.arc(x,y,2.4*k,0,6.283); ctx.fill();
+      } else if(s.ty==="wild"){
+        ctx.fillStyle="#F2E2BC";
+        for(i=0;i<5;i++){
+          a=i/5*6.283 - 1.5708 + s.ph*0.1;
+          ctx.beginPath(); ctx.arc(x+Math.cos(a)*4.4*k, y+Math.sin(a)*4.4*k, 3*k, 0, 6.283); ctx.fill();
+        }
+        ctx.fillStyle="#C7893B";
+        ctx.beginPath(); ctx.arc(x,y,2.4*k,0,6.283); ctx.fill();
+      } else if(s.ty==="poppy"){
+        ctx.fillStyle="#C96A3B";
+        for(i=0;i<5;i++){
+          a=i/5*6.283 - 1.5708 + s.ph*0.15;
+          ctx.beginPath(); ctx.arc(x+Math.cos(a)*4.2*k, y+Math.sin(a)*4.2*k, 3.6*k, 0, 6.283); ctx.fill();
+        }
+        ctx.fillStyle="#4A2E1B";
+        ctx.beginPath(); ctx.arc(x,y,2.6*k,0,6.283); ctx.fill();
+        ctx.fillStyle="#E4C463";
+        for(i=0;i<6;i++){
+          a=i/6*6.283;
+          ctx.beginPath(); ctx.arc(x+Math.cos(a)*2.6*k, y+Math.sin(a)*2.6*k, 0.7*k, 0, 6.283); ctx.fill();
+        }
+      } else {
+        ctx.strokeStyle="#A98F5C"; ctx.lineWidth=1.4;
+        ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+1.5*k, y-13*k); ctx.stroke();
+        ctx.fillStyle="#B79F68";
+        for(i=2;i<7;i++){
+          var yy=y-i*2*k;
+          ctx.beginPath();
+          ctx.arc(x+1.5*k*(i/7)+2.2*k, yy, 1.3*k, 0, 6.283);
+          ctx.arc(x+1.5*k*(i/7)-2.2*k, yy+1*k, 1.3*k, 0, 6.283);
+          ctx.fill();
+        }
+      }
+      ctx.restore();
+    }
+    function spawnPetals(x,y,col){
+      if(reduced) return;
+      for(var i=0;i<6;i++){
+        petals.push({x:x,y:y,vx:(Math.random()-0.5)*2.4,vy:-0.8-Math.random()*1.6,
+          r:Math.random()*6.283,vr:(Math.random()-0.5)*0.25,life:1,col:col,s:1.6+Math.random()*1.6});
+      }
+    }
+    function drawPetals(){
+      for(var i=petals.length-1;i>=0;i--){
+        var p=petals[i];
+        p.x+=p.vx; p.y+=p.vy; p.vy+=0.06; p.r+=p.vr; p.life-=0.012;
+        if(p.life<=0 || p.y>H){ petals.splice(i,1); continue; }
+        ctx.save(); ctx.globalAlpha=Math.max(0,p.life);
+        ctx.translate(p.x,p.y); ctx.rotate(p.r);
+        ctx.fillStyle=p.col;
+        ctx.beginPath(); ctx.ellipse(0,0,p.s,p.s*0.55,0,0,6.283); ctx.fill();
+        ctx.restore();
+      }
+    }
+    function drawBee(){
+      bee.t+=0.016;
+      if(!bee.on){
+        if(bee.t>bee.next){ bee.on=true; bee.p=0; bee.dir=Math.random()<0.5?1:-1; bee.y=H*0.2+Math.random()*H*0.3; }
+        return;
+      }
+      bee.p+=0.0042;
+      if(bee.p>=1){ bee.on=false; bee.t=0; bee.next=9+Math.random()*9; return; }
+      var x = bee.dir>0 ? -30+(W+60)*bee.p : W+30-(W+60)*bee.p;
+      var y = bee.y + Math.sin(bee.p*15)*14;
+      var flap = Math.sin(t*38)>0 ? 1 : 0;
+      ctx.save(); ctx.translate(x,y); ctx.scale(bee.dir,1);
+      ctx.fillStyle="rgba(255,255,255,0.8)";
+      ctx.beginPath(); ctx.ellipse(-1,-4.5-flap*2.2,3.6,1.9,-0.5,0,6.283); ctx.fill();
+      ctx.fillStyle="#3E3A2E";
+      ctx.beginPath(); ctx.ellipse(0,0,5,3.3,0,0,6.283); ctx.fill();
+      ctx.fillStyle="#E4C463";
+      ctx.beginPath(); ctx.ellipse(-1.4,0,1.1,3,0,0,6.283); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(1.6,0,1,2.6,0,0,6.283); ctx.fill();
+      ctx.restore();
+    }
+    function draw(){
+      var i, s, g;
+      ctx.clearRect(0,0,W,H);
+      ctx.fillStyle="rgba(91,114,80,0.13)";
+      ctx.beginPath();
+      ctx.moveTo(0,H);
+      ctx.quadraticCurveTo(W*0.28,H-30,W*0.58,H-15);
+      ctx.quadraticCurveTo(W*0.82,H-3,W,H-20);
+      ctx.lineTo(W,H); ctx.closePath(); ctx.fill();
+      var gr=ctx.createLinearGradient(0,H-70,0,H);
+      gr.addColorStop(0,"rgba(91,114,80,0)");
+      gr.addColorStop(1,"rgba(91,114,80,0.18)");
+      ctx.fillStyle=gr; ctx.fillRect(0,H-70,W,70);
+
+      for(i=0;i<stems.length;i++){
+        s=stems[i];
+        if(s.mode===2){
+          if(!reduced && t>s.reAt){ s.mode=0; s.grow=0; }
+          else continue;
+        }
+        if(s.mode===1){
+          s.pt+=0.025;
+          if(s.pt>=1){ s.mode=2; s.reAt=t+5+Math.random()*6; }
+        }
+        g=geom(s); s._x=g.x; s._y=g.y;
+        if(s.ty==="grass"){
+          ctx.strokeStyle="rgba(150,132,90,0.9)"; ctx.lineWidth=1.4;
+        } else {
+          ctx.strokeStyle="rgba("+(78+s.gv)+","+(102+s.gv*0.5)+",66,0.9)"; ctx.lineWidth=2;
+        }
+        ctx.beginPath();
+        ctx.moveTo(g.bx, H+6);
+        ctx.quadraticCurveTo(g.bx + s.lean*g.h*0.35 + g.sw*0.35, H - g.h*0.55, g.x, g.y);
+        ctx.stroke();
+        if(s.ty!=="grass"){
+          var f1=0.45, f2=0.7;
+          leafAt(g.bx+(g.x-g.bx)*f1, H-g.h*f1, -0.8, 9*s.s, "rgba(96,122,80,0.9)");
+          leafAt(g.bx+(g.x-g.bx)*f2, H-g.h*f2, Math.PI+0.8, 8*s.s, "rgba(96,122,80,0.9)");
+        }
+        if(s.mode===0){
+          if(s.grow<1) s.grow=Math.min(1, s.grow+0.03);
+          drawHead(s, g.x, g.y, 1, Math.max(0.001, s.grow));
+        } else if(s.mode===1){
+          var e=Math.min(1, s.pt);
+          drawHead(s, g.x, g.y-70*e, 1-e, 1+e*0.25);
+        }
+      }
+      ctx.strokeStyle="rgba(72,96,60,0.5)"; ctx.lineWidth=1.7; ctx.lineCap="round";
+      for(i=0;i<tufts.length;i++){
+        var tf=tufts[i], bx=tf.u*W;
+        for(var k=0;k<3;k++){
+          var bend=Math.sin(tf.ph+k*1.3);
+          ctx.beginPath();
+          ctx.moveTo(bx-5+k*5, H+4);
+          ctx.quadraticCurveTo(bx-12+k*12+bend*4, H-16, bx-16+k*16+bend*9, H-26-Math.abs(bend)*8);
+          ctx.stroke();
+        }
+      }
+      drawPetals();
+      if(!reduced) drawBee();
+      for(i=floaters.length-1;i>=0;i--){
+        var f=floaters[i]; f.t+=0.02;
+        if(f.t>=1){ floaters.splice(i,1); continue; }
+        ctx.save(); ctx.globalAlpha=1-f.t;
+        ctx.fillStyle="#6E4E92";
+        ctx.font="700 13px Karla, sans-serif";
+        ctx.fillText("+1", f.x, f.y-30*f.t);
+        ctx.restore();
+      }
+    }
+    function loop(){ t+=0.016; gust*=0.94; draw(); requestAnimationFrame(loop); }
+
+    cv.addEventListener("pointermove", function(e){
+      if(lastX!==null){
+        gust += (e.clientX-lastX)*0.22;
+        gust = Math.max(-16, Math.min(16, gust));
+      }
+      lastX = e.clientX;
+    });
+    cv.addEventListener("pointerdown", function(e){
+      var r=cv.getBoundingClientRect();
+      var px=e.clientX-r.left, py=e.clientY-r.top;
+      var best=null, bd=1e9, i, s, rr, d;
+      for(i=0;i<stems.length;i++){
+        s=stems[i];
+        if(s.mode!==0) continue;
+        rr=17*s.s+12;
+        d=Math.hypot(s._x-px, s._y-py);
+        if(d<rr && d<bd){ bd=d; best=s; }
+      }
+      if(best){
+        if(window.__gather) window.__gather(best.ty);
+        if(reduced){
+          best.mode=2;
+          setTimeout(function(){ best.mode=0; best.grow=1; draw(); }, 5000);
+          draw();
+        } else {
+          best.mode=1; best.pt=0;
+          floaters.push({x:best._x, y:best._y-14, t:0});
+          spawnPetals(best._x, best._y, COLS[best.ty]||"#8B68BC");
+        }
+      }
+    });
+
+    var rt;
+    window.addEventListener("resize", function(){ clearTimeout(rt); rt=setTimeout(resize,150); });
+    resize();
+    if(reduced){ draw(); } else { loop(); }
+  })();
+
+  /* ---------- GSAP moments ---------- */
+  if(window.gsap && !reduced){
+    try{
+      if(window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+      if(window.DrawSVGPlugin) gsap.registerPlugin(DrawSVGPlugin);
+
+      if(window.SplitText){
+        var split = new SplitText(".hero h1", {type:"words"});
+        gsap.from(split.words, {y:"0.7em", opacity:0, rotate:1.5, stagger:0.06, duration:0.85, ease:"power3.out", delay:0.15});
+        var q = document.getElementById("shopQuote");
+        if(q && window.ScrollTrigger){
+          var qsplit = new SplitText(q, {type:"words"});
+          gsap.from(qsplit.words, {y:"0.5em", opacity:0, stagger:0.025, duration:0.6, ease:"power2.out",
+            scrollTrigger:{trigger:q, start:"top 85%"}});
+        }
+      }
+      gsap.from(".hero-sub, .hero-cta, .eyebrow", {opacity:0, y:16, duration:0.8, stagger:0.12, ease:"power2.out", delay:0.4});
+
+      if(window.DrawSVGPlugin && window.ScrollTrigger){
+        document.querySelectorAll(".twine-div").forEach(function(div){
+          gsap.fromTo(div.querySelectorAll("path"), {drawSVG:"0%"}, {
+            drawSVG:"100%", ease:"none",
+            scrollTrigger:{trigger:div, start:"top 92%", end:"top 55%", scrub:1}
+          });
+        });
+        document.querySelectorAll(".svc-art svg, .step-art svg, .season-sketch svg, .qmark").forEach(function(svg){
+          gsap.fromTo(svg.querySelectorAll("path,circle"), {drawSVG:"0%"}, {
+            drawSVG:"100%", duration:1.7, stagger:0.06, ease:"power1.inOut",
+            scrollTrigger:{trigger:svg, start:"top 86%"}
+          });
+        });
+        gsap.utils.toArray(".svc, .step, .chips li, .ask-tips li").forEach(function(el){
+          gsap.from(el, {opacity:0, y:24, duration:0.7, ease:"power2.out",
+            scrollTrigger:{trigger:el, start:"top 90%"}});
+        });
+      }
+    }catch(err){}
+  }
+
+  /* ---------- Form ---------- */
+  var form = document.getElementById("leadForm");
+  if(form){
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      var body = form.querySelector(".form-body");
+      var success = document.getElementById("leadSuccess");
+      if(body) body.hidden = true;
+      if(success){
+        success.hidden = false;
+        success.focus();
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -125,7 +125,7 @@ async function look(html, dir, opt = {}) {
       if (m.wide) found.push(`the page is ${m.wide}px too wide, so it slides sideways` + on);
       add(m.over, 'text sits on top of other text'); add(m.cut, 'text is cut off at the edge'); add(m.never, 'text never becomes visible'); add(m.dead, 'links that go nowhere');
       for (const b of m.broken) found.push(`picture did not load: ${b.alt || b.src}` + on);
-      for (const [type, u] of lost) { const h = (() => { try { return new URL(u).hostname; } catch { return u; } })(); if (h === 'draft.test' && type !== 'Image') continue; notes.push(`${type} did not load from ${h}` + on); }
+      for (const [type, u] of lost) { const h = (() => { try { return new URL(u).hostname; } catch { return u; } })(); if (h === 'draft.test' && type !== 'Image') continue; (type === 'Stylesheet' && /fonts\.googleapis/.test(h) ? found : notes).push(type === 'Stylesheet' && /fonts\.googleapis/.test(h) ? `the Google Fonts link does not work, so the page shows a plain font. Correct its address: ${u.slice(0, 200)}` : `${type} did not load from ${h}` + on); }
       add([...new Set(errors)], 'an error in the page script');
       const file = path.join(dir, size.name + '.jpg'), h = Math.min(m.height, 8000); heights[size.name] = m.height; if (size.name === 'phone') phoneFrom = pieces.length;
       await s('Emulation.setDeviceMetricsOverride', { width: size.w, height: size.h, deviceScaleFactor: 1, mobile: size.name === 'phone' });

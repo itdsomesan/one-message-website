@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>One message website: how my website factory is built</title>
-<meta name="description" content="Watch one short request become a live website in about nine minutes, then see how the factory behind it is built, step by step.">
+<meta name="description" content="See one short request become a finished website, designed and improved by an AI that looks at its own page. Then see how the factory is built, step by step.">
 <style>
 :root{--bg:#f4f5f1;--card:#fff;--line:#cfd3c8;--text:#1c211b;--soft:#535b50;--accent:#1f5f43;--good:#1f6b45;--bad:#a3311f;--warn:#7a5200;--warnbg:#fff3d6}
 @media(prefers-color-scheme:dark){:root{--bg:#151815;--card:#1e231e;--line:#3a4239;--text:#eef1ea;--soft:#b3bbae;--accent:#8fd3ae;--good:#8fd3ae;--bad:#ff9d8c;--warn:#ffd27d;--warnbg:#33290f}}
@@ -18,46 +18,49 @@ video{width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;background:#00
 pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace}ul{padding-left:22px}li{margin-bottom:5px}
 .warn{background:var(--warnbg);border-radius:10px;padding:16px 20px}.warn>:last-child{margin-bottom:0}
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:18px}.gallery figure{margin:0}.gallery img{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--line)}figcaption{color:var(--soft);margin-top:5px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.two .real{margin:0}.btn{display:inline-block;background:var(--accent);color:var(--bg);font-weight:700;text-decoration:none;border-radius:8px;padding:12px 20px}@media(max-width:640px){.two{grid-template-columns:1fr}.real tr:first-child:has(th+th+th){display:none}.real:has(th+th+th) td{display:block;border:0;padding:4px 0}.when tr,.when th,.when td{display:block;padding:0;border:0}.when tr{border-bottom:1px solid var(--line);padding:12px 0}.gallery{grid-template-columns:1fr}.steps>li{padding-left:50px}.steps>li:before{width:34px;height:34px}.steps>li:not(:last-child):after{left:16px}}
+.shot{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}.two figure{margin:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.two .real{margin:0}.btn{display:inline-block;background:var(--accent);color:var(--bg);font-weight:700;text-decoration:none;border-radius:8px;padding:12px 20px}@media(max-width:640px){.two{grid-template-columns:1fr}.real tr:first-child:has(th+th+th){display:none}.real:has(th+th+th) td{display:block;border:0;padding:4px 0}.when tr,.when th,.when td{display:block;padding:0;border:0}.when tr{border-bottom:1px solid var(--line);padding:12px 0}.gallery{grid-template-columns:1fr}.steps>li{padding-left:50px}.steps>li:before{width:34px;height:34px}.steps>li:not(:last-child):after{left:16px}}
 </style></head><body><main>
 <h1>One message in. A finished website out.</h1>
-<p class="lead">I type one short request. About nine minutes later there's a new website online. Watch it happen, then see how the factory behind it is built.</p>
+<p class="lead">I type one short request. An AI designs the page, looks at pictures of its own work, and improves it. Then there's a new website at a test address.</p>
+<p><a href="florist/"><img class="shot" src="florist/top.jpg" width="1280" height="960" alt="The florist website: a big heading, and under it a drawn meadow you can pick flowers from"></a></p>
+<p><a class="btn" href="florist/">Open the florist website</a></p>
+<p class="soft">Thistle &amp; Twine is a made-up florist. The page took 20 minutes. Click the flowers to pick a bunch. The AI mistyped the link to its own font and I corrected that by hand. The rest is as it came out.</p>
+
+<h2>Watch one being made</h2>
 <video controls preload="metadata" poster="poster.jpg"><source src="demo.mp4" type="video/mp4">Your browser can't play the video. <a href="demo.mp4">Download it</a>.</video>
 <p class="soft">2 minutes 24 seconds, with music and words on screen, no speech. The waiting is sped up and the clock shows the real time. The garage is made up. I blurred private details. The music is mine, made with Suno.</p>
-<p><a href="example/">Open the garage website from the video</a></p>
+<p>The video is from 16 December and shows the version before this one. It took about nine minutes, and the AI never saw its own page. <a href="example/">Open the garage website from the video</a>.</p>
 
 <h2>How the factory works</h2>
-<p>It's a small program on my server at home that takes requests from a table and turns each one into a website. I built it. The AI only does steps 4 and 5. The boxes show what really came out for the garage.</p>
+<p>It's a small program that takes requests from a table and turns each one into a website. I built it. The AI only does steps 3 and 6. The boxes show what really came out for the florist.</p>
+<p>This newest way runs in my test copy at home. The factory I use every day still works like the one in the video, until I've tested this one more.</p>
 <ol class="steps">
 <li><h3>A request goes in a table</h3>
-<p>Every website starts as one row in Baserow, an online table a bit like a spreadsheet. The row says what to build, and its status is Pending. I can type it in myself. In the video my assistant on Telegram adds it for me, but the factory works the same without it.</p>
-<div class="real scroll"><b>The garage's row</b><table><tr><th>Name</th><th>Request</th><th>Status</th></tr><tr><td>Hillside Motors</td><td>Build a one-page website for a local garage in Markfield called Hillside Motors. Show their services (MOT, servicing, tyres, brakes), opening hours and a "Book your MOT" button.</td><td><span class="tag">Pending</span></td></tr></table></div></li>
-<li><h3>My server picks it up</h3>
-<p>The program looks at the table every 5 seconds. When it finds a Pending row, it changes it to Processing and starts. It builds one website at a time. If the request has a link to an old website, it reads that page first.</p></li>
-<li><h3>It chooses a style</h3>
-<p>Ask an AI for "a nice design" and every page looks the same. So I wrote 11 clear styles, and the program picks one and skips the last four it used.</p>
-<div class="real"><b>The garage got: Colour-block</b><p>Big blocks of colour from edge to edge, very large letters, bold flat shapes and hardly any pictures.</p></div></li>
-<li><h3>The AI plans the page</h3>
-<p>The request and the style go to an AI model called Kimi K3. It doesn't write the page yet. It sends back a plan: who the page is for, the colours, the letters, and every section with its heading and words.</p>
-<div class="real"><b>The garage's plan</b><div class="sw"><span><i style="background:#0F1214"></i>Ink black</span><span><i style="background:#F2EEE4"></i>Off-white</span><span><i style="background:#FFC400"></i>Hazard yellow</span></div><p>Nine sections, in this order:</p><ol><li>Markfield&#x27;s independent garage &amp; MOT centre</li><li>Class 4 MOTs, six days a week</li><li>Proper servicing without the main-dealer bill</li><li>Tyres, brakes and the parts that keep you safe</li><li>No work without your say-so. Ever.</li><li>Open six days a week</li><li>Find us in the middle of Markfield</li><li>The garage the village recommends</li><li>Book your MOT</li></ol></div></li>
-<li><h3>The AI writes the page</h3>
-<p>The plan goes back to the same AI with my writing rules, and it writes the whole website as one file. Another free tool, Pollinations, makes the background picture at the top. Where the owner's own photos should go, there's a plain box.</p>
-<div class="real"><b>The garage's page</b><p>One file with 48,460 characters. This step takes most of the nine minutes.</p></div></li>
+<p>Every website starts as one row in Baserow, an online table a bit like a spreadsheet. The row says what to build, and its status is Pending. I can type it in myself, or my assistant on Telegram adds it for me. The factory works the same without the assistant.</p>
+<div class="real"><b>The florist's request</b><p>Thistle &amp; Twine. A small independent florist in Ashby-de-la-Zouch, Leicestershire. Hand-tied bouquets, wedding flowers, funeral flowers and weekly flowers for shops and offices. Warm, a bit wild, never fussy. The main thing visitors should do is ask for flowers using the form. No phone number, prices, reviews, delivery details or opening hours have been given.</p></div></li>
+<li><h3>The program picks it up</h3>
+<p>It looks at the table every 5 seconds. When it finds a Pending row, it changes it to Processing and starts. It builds one website at a time.</p></li>
+<li><h3>The AI designs and writes the page</h3>
+<p>The request goes to an AI model called Kimi K3. It's free to choose the whole look: the idea, colours, letters, drawings and movement. It isn't free with the facts. It may only use what the request says, and it gets my rules for search engines and visitors.</p>
+<div class="real"><b>What it chose for the florist</b><p>A meadow you can pick flowers from. Your bunch is counted in the corner, with a button to ask for those flowers.</p></div></li>
 <li><h3>The program checks it</h3>
-<p>An AI can stop halfway or skip things, so nothing goes online unchecked. The program looks for a complete page, a contact form and no pop-ups. Then it goes through 14 rules, such as a good title for Google, one main heading and a button to call.</p>
-<ul><li><b>Something important is wrong:</b> the page goes back to the AI once, with a list of what to fix.</li><li><b>It's still broken:</b> nothing goes online. The row says Failed, and why.</li></ul></li>
+<p>An AI can stop halfway, skip things or make them up. So the program looks for a complete page, a contact form and no pop-ups. It goes through 14 rules, such as a good title for Google. And it looks for prices, phone numbers, reviews and other details that weren't in the request.</p>
+<div class="real"><b>What it found in the first version</b><p>A quote nobody had said. It went back to the AI, and the next version didn't have it.</p></div></li>
+<li><h3>It takes pictures of the page</h3>
+<p>The program opens the page in a real browser, at computer and phone size, and takes pictures from top to bottom. If the page moves, it takes some on the way down too. It also measures what it can: text on top of text, a page that slides sideways, a broken font.</p></li>
+<li><h3>The AI looks at them and improves the page</h3>
+<p>The AI gets the pictures and the list of faults, and sends back a better page. The florist had three of these rounds.</p>
+<div class="two"><figure><img class="shot" src="florist/first.jpg" width="720" height="760" loading="lazy" alt="First version: small thin drawings on a plain background"><figcaption>First version</figcaption></figure><figure><img class="shot" src="florist/last.jpg" width="720" height="760" loading="lazy" alt="Last version: the drawings are bigger and sit on stitched cards"><figcaption>After three rounds</figcaption></figure></div>
+<p>To be fair, the first version was already good. The rounds made the drawings bigger, filled the meadow and took out the quote.</p></li>
 <li><h3>It's saved as one simple file</h3>
-<p>The finished website is one HTML file, a normal web page. Double-click it and it opens in your browser, without anything being online. That's a working draft: open the same file in a text editor, change a word, save, and look again.</p>
-<div class="real"><b>Your draft, if you build your own</b><pre>sites/1/public/index.html</pre><p style="margin-top:12px"><a href="example/index.html" download="garage-draft.html">Download the garage's file</a> and try it yourself.</p></div></li>
+<p>The finished website is one HTML file, a normal web page. Double-click it and it opens in your browser, without anything of yours being online. That's a working draft: open the same file in a text editor, change a word, save, and look again.</p>
+<div class="real"><b>Your draft, if you build your own</b><pre>sites/1/public/index.html</pre><p style="margin-top:12px"><a href="florist/index.html" download="florist-draft.html">Download the florist's file</a> and try it yourself.</p></div></li>
 <li><h3>It goes online</h3>
-<p>The program sends the page to Cloudflare and gets a web address back. It's a test address, hidden from search engines. The row changes to Done, with the link in it.</p>
-<div class="real"><b>The last lines from the garage's run</b><pre>Free-form page passed validation (48460 chars)
-Deploying Cloudflare Worker [app-row-133]...
-Live Worker deployed</pre></div></li>
+<p>The program sends the page to Cloudflare and gets a web address back. It's a test address, hidden from search engines. The row changes to Done, with the link in it. If the AI never gave a complete page, nothing goes online and the row says Failed, and why.</p></li>
 </ol>
 
 <h2>Then a person looks at it</h2>
-<div class="warn"><p><b>The garage page passed the checks, and still wasn't true.</b> The AI made up three happy customers, three prices, a phone number and "fifteen years". The checks can see if a page is finished. They can't know if it's honest.</p><p>So a page only goes on a customer's own address after I've read it and said yes. The contact form isn't connected until then either.</p></div>
+<div class="warn"><p><b>The garage page in the video passed the checks, and still wasn't true.</b> The AI made up three happy customers, three prices, a phone number and "fifteen years".</p><p><b>The florist is better, but not perfect.</b> It has no made-up prices, reviews or phone number. It still says the flowers are wrapped in brown paper, and nobody told it that. The checks can see if a page is finished. They can't know if it's honest.</p><p>So a page only goes on a customer's own address after I've read it and said yes. The contact form isn't connected until then either.</p></div>
 
 <h2>How I built it</h2>
 <p>It didn't start like this. The first version worked on day one, and every website it made looked the same.</p>
@@ -68,24 +71,24 @@ Live Worker deployed</pre></div></li>
 <tr><th>29 November</th><td><b>Styles and rules.</b> The pages still leaned towards the same look, so I wrote the 11 styles. I also added the 14 rules for search engines and visitors.</td></tr>
 <tr><th>16 December</th><td><b>The run in the video.</b> One message on Telegram, live in about nine minutes.</td></tr>
 <tr><th>22 December</th><td><b>Hidden from search.</b> Test addresses now tell search engines to stay away.</td></tr>
-<tr><th>29 December</th><td><b>A separate test copy.</b> There the AI looks at pictures of its own page and improves it, and it's told to use only facts from the request. I can try ideas without touching the one I use.</td></tr>
-<tr><th>Next</th><td><b>Move what works into the real one.</b> The AI still makes things up, so that part matters most.</td></tr>
+<tr><th>29 December</th><td><b>A separate test copy.</b> There the AI chooses the whole look, sees pictures of its own page and improves it. It's told to use only facts from the request. The florist came out of this one.</td></tr>
+<tr><th>Next</th><td><b>More pages, and real photos.</b> A friend pointed out that most AI websites are one long page with a menu that only scrolls. I'm testing websites with separate pages. After more tests, the new way moves into the factory I use.</td></tr>
 </table></div>
 
 <h2>What it's built with</h2>
 <div class="scroll"><table><tr><th>Part</th><th>What I use</th></tr>
-<tr><td>The table of requests</td><td>Baserow</td></tr><tr><td>The program that runs it all</td><td>Node.js, about 700 lines, on my Unraid server at home</td></tr><tr><td>The AI that plans and writes</td><td>Kimi K3, through OpenRouter</td></tr><tr><td>The picture at the top</td><td>Pollinations</td></tr><tr><td>Putting it online</td><td>Cloudflare Workers</td></tr><tr><td>Sending a request from my phone (optional)</td><td>Hermes, an open-source assistant, on Telegram</td></tr></table></div>
+<tr><td>The table of requests</td><td>Baserow</td></tr><tr><td>The program that runs it all</td><td>Node.js, on my Unraid server at home</td></tr><tr><td>The AI that designs, writes and looks</td><td>Kimi K3, through OpenRouter</td></tr><tr><td>The browser that takes the pictures</td><td>Headless Chrome</td></tr><tr><td>Movement on the pages</td><td>GSAP, and three.js for 3D</td></tr><tr><td>The picture at the top (the video version)</td><td>Pollinations</td></tr><tr><td>Putting it online</td><td>Cloudflare Workers</td></tr><tr><td>Sending a request from my phone (optional)</td><td>Hermes, an open-source assistant, on Telegram</td></tr></table></div>
 
 <h2>Build your own</h2>
 <p>My own factory is tied to my accounts, so I wrote a small clean version anyone can use. There are two ways. Start with the first one: the second only adds to it.</p>
-<div class="two"><div class="real"><b>1. The simple way: a table and a script</b><p>You type the request in Baserow. The script on your computer builds the website and saves the draft.</p><p><b>You need:</b> a Baserow account, an OpenRouter key with a little credit, and Node.js.</p></div>
+<div class="two"><div class="real"><b>1. The simple way: a table and a script</b><p>You type the request in Baserow. The script on your computer builds the website, shows the AI pictures of it, and saves the draft.</p><p><b>You need:</b> a Baserow account, an OpenRouter key with a little credit, Node.js, and Chrome or Edge.</p></div>
 <div class="real"><b>2. Add an assistant on Telegram</b><p>You send a rough message from your phone. The assistant asks for what's missing, writes a better request, and sends it when you say yes.</p><p><b>You need:</b> the simple way working, and an assistant that can run a command. I use Hermes, which is open source.</p></div></div>
 <p style="margin-top:18px"><a class="btn" href="https://github.com/itdsomesan/one-message-website#build-your-own">Open the steps</a></p>
 
 <h2>Thank you, Nick Saraev</h2>
-<p>The idea came from Nick. In <a href="https://www.youtube.com/watch?v=h6G9R4UxR6g">his video</a> he gives Claude one prompt and it designs 25 websites on its own. He reads out the exact prompt and explains how it ran and which tools he gave it. I went a different way, with Baserow, my own server and Kimi K3, because that's what I already use. If you use Claude, his way might be easier for you.</p>
+<p>The idea came from Nick. In <a href="https://www.youtube.com/watch?v=h6G9R4UxR6g">his video</a> he gives Claude one prompt and it designs 25 websites on its own. He gives it full freedom over the design and has it look at pictures of its own pages. I tried that in my factory and the pages got much better, so steps 3, 5 and 6 are his approach, in my own words and with my facts rules added. I use Baserow, my own server and Kimi K3, because that's what I already have. If you use Claude, his way might be easier for you.</p>
 
-<h2>More from the same factory</h2>
-<p>Six more test websites it made, each with its own look. The businesses are made up, and so are their ratings, years and badges.</p>
+<h2>From the version in the video</h2>
+<p>Six test websites the earlier factory made, each with its own look. The businesses are made up, and so are their ratings, years and badges.</p>
 <div class="gallery"><figure><img src="gallery/travel-guide.jpg" width="960" height="600" loading="lazy" alt="A travel guide for Asia, white with big red numbers"><figcaption>Travel guide</figcaption></figure><figure><img src="gallery/roofer.jpg" width="960" height="600" loading="lazy" alt="A roofer, cream with clay red and rounded letters"><figcaption>Roofer</figcaption></figure><figure><img src="gallery/day-spa.jpg" width="960" height="600" loading="lazy" alt="A day spa, misty green hills and thin letters"><figcaption>Day spa</figcaption></figure><figure><img src="gallery/garage.jpg" width="960" height="600" loading="lazy" alt="A second garage page, cream and green with a stamp"><figcaption>The same garage, another try</figcaption></figure><figure><img src="gallery/web-studio.jpg" width="960" height="600" loading="lazy" alt="A web studio, cream with very large serif letters"><figcaption>Web studio</figcaption></figure><figure><img src="gallery/spa-retreat.jpg" width="960" height="600" loading="lazy" alt="A spa retreat, a foggy lake and small thin letters"><figcaption>Spa retreat</figcaption></figure></div>
 </main></body></html>

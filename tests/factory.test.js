@@ -41,7 +41,7 @@ test('a car being 3 years old is not a made-up fact, a business of 15 years is',
   assert.equal(F.findClaims('<p>15 years in Markfield. Our garage is 20 years old.</p>', facts).length, 2);
 });
 test('no private details in the public files', () => {
-  const all = ['README.md', 'docs/index.html', 'rules.js', 'factory.js', 'look.js', 'settings.example.txt', 'agent/SKILL.md', 'docs/example/index.html'].map(read).join('\n');
+  const all = ['README.md', 'docs/index.html', 'rules.js', 'factory.js', 'look.js', 'settings.example.txt', 'agent/SKILL.md', 'docs/example/index.html', 'docs/florist/index.html'].map(read).join('\n');
   assert.doesNotMatch(all, /01530|1530 ?249|192\.168|\/mnt\/|baserow\.\w+\.uk|sk-or-/i);
 });
 test('every link and picture on the pages exists', () => {
@@ -58,4 +58,9 @@ test('the page says the same numbers as the rules', () => {
 test('the same button three times is enough, whatever it says', () => {
   const page = n => '<a href="#f">Ask for flowers</a>'.repeat(n), name = 'At least 3 buttons or links to act on';
   assert.ok(ok(page(3), name)); assert.ok(!ok(page(2), name));
+});
+test('the florist page is finished, follows the rules and has nothing made up that the finder knows', () => {
+  const florist = read('docs/florist/index.html'), request = 'Thistle & Twine, a small independent florist in Ashby-de-la-Zouch. Bouquets, weddings, funerals and weekly flowers.';
+  assert.deepEqual(F.checkPage(florist).filter(c => !c.ok).map(c => c.name), ['One tap to call or email']);      // the request gives no phone or email
+  assert.deepEqual(F.findClaims(florist, { request }), []);
 });
