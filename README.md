@@ -181,7 +181,7 @@ Six more test websites it made, each with its own look. The businesses are made 
 
 ## Thank you
 
-The idea came from **Nick Saraev**. In [his video](https://www.youtube.com/watch?v=h6G9R4UxR6g) he gives Claude one prompt and it designs 25 websites on its own. I went a different way, with Baserow, my own server and Kimi K3, because that's what I already use. If you use Claude, his way might be easier for you.
+The idea came from **Nick Saraev**. In [his video](https://www.youtube.com/watch?v=h6G9R4UxR6g) he gives Claude one prompt and it designs 25 websites on its own. He reads out the exact prompt and explains how it ran and which tools he gave it. I went a different way, with Baserow, my own server and Kimi K3, because that's what I already use. If you use Claude, his way might be easier for you.
 
 ## What I learned
 
