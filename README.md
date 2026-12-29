@@ -64,7 +64,8 @@ flowchart TD
 | 29 November | 11 styles and 14 rules | The pages still leaned towards the same look |
 | 16 December | The run in the video | |
 | 22 December | Test addresses hidden from search engines | So nobody finds a made-up business by accident |
-| Next | Only facts from the request, and a warning when there's more | The AI makes things up. I'm testing this now |
+| 29 December | A separate test copy at home. There the AI looks at pictures of its own page and improves it, and it's told to use only facts from the request | So I can try ideas without touching the one I use |
+| Next | Move what works from the test copy into the real one | The AI still makes things up, so this matters most |
 
 ## Build your own
 
