@@ -2,20 +2,9 @@ const test = require('node:test'), assert = require('node:assert'), fs = require
 const F = require('../rules.js');
 const read = p => fs.readFileSync(path.join(__dirname, '..', p), 'utf8');
 const garage = read('docs/example/index.html');
-const facts = { name: 'Fern & Thistle', what: 'Flower shop', town: 'Oakham', services: 'Bouquets from £25', hours: '', contact: '01632 960 142', action: 'Order by phone', proof: 'Gas Safe', style: 'Dark luxe' };
+const facts = { name: 'Fern & Thistle', what: 'Flower shop', town: 'Oakham', services: 'Bouquets from £25', hours: '', contact: '01632 960 142', action: 'Order by phone', proof: 'Gas Safe' };
 const ok = (html, name) => F.checkPage(html).find(c => c.name === name).ok;
 
-test('there are 11 styles, each with a name and a description', () => {
-  assert.equal(F.STYLES.length, 11);
-  assert.equal(new Set(F.STYLES.map(s => s.name)).size, 11);
-  assert.ok(F.STYLES.every(s => s.brief.length > 40));
-});
-test('the message has the facts, the chosen style and every rule', () => {
-  const p = F.buildPrompt(facts, '1 January 2027');
-  for (const v of ['Fern & Thistle', 'Oakham', '£25', '01632 960 142', 'Dark luxe', '1 January 2027', 'DO NOT INVENT']) assert.ok(p.includes(v), v);
-  assert.ok(F.RULES.every(r => p.includes(r)));
-});
-test('a missing fact is marked as not given', () => assert.match(F.buildPrompt(facts, 'x'), /Opening hours: NOT GIVEN/));
 test('it finds the page inside an AI answer', () => {
   assert.equal(F.takeHtml('Here you go:\n```html\n<!DOCTYPE html><html><p>Hi</p></html>\n```\nEnjoy!'), '<!DOCTYPE html><html><p>Hi</p></html>');
   assert.equal(F.takeHtml('Sorry, I cannot do that.'), '');
@@ -52,7 +41,7 @@ test('a car being 3 years old is not a made-up fact, a business of 15 years is',
   assert.equal(F.findClaims('<p>15 years in Markfield. Our garage is 20 years old.</p>', facts).length, 2);
 });
 test('no private details in the public files', () => {
-  const all = ['README.md', 'docs/index.html', 'rules.js', 'factory.js', 'settings.example.txt', 'agent/SKILL.md', 'docs/example/index.html'].map(read).join('\n');
+  const all = ['README.md', 'docs/index.html', 'rules.js', 'factory.js', 'look.js', 'settings.example.txt', 'agent/SKILL.md', 'docs/example/index.html'].map(read).join('\n');
   assert.doesNotMatch(all, /01530|1530 ?249|192\.168|\/mnt\/|baserow\.\w+\.uk|sk-or-/i);
 });
 test('every link and picture on the pages exists', () => {
@@ -63,7 +52,10 @@ test('every link and picture on the pages exists', () => {
 });
 test('the page says the same numbers as the rules', () => {
   const page = read('docs/index.html');
-  assert.ok(page.includes(`${F.STYLES.length} clear styles`));
   assert.equal(F.checkPage(garage).filter(c => c.group === 'rules').length, 14);
   assert.ok(page.includes('14 rules'));
+});
+test('the same button three times is enough, whatever it says', () => {
+  const page = n => '<a href="#f">Ask for flowers</a>'.repeat(n), name = 'At least 3 buttons or links to act on';
+  assert.ok(ok(page(3), name)); assert.ok(!ok(page(2), name));
 });

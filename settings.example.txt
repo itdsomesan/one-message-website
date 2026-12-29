@@ -10,6 +10,11 @@ OPENROUTER_KEY=
 MODEL=moonshotai/kimi-k3
 BUILDS_A_DAY=5
 
+# How many times the AI looks at pictures of its page and improves it, 0 to 3. Each one costs about as much as the first version.
+ROUNDS=2
+# Leave empty: it finds Chrome, Edge or Chromium by itself. Or put the full path of one, or "none".
+BROWSER=
+
 # "no" keeps the pages on this computer. "cloudflare" puts each one online at a test address.
 PUBLISH=no
 CLOUDFLARE_TOKEN=

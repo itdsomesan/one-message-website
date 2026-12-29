@@ -10,7 +10,7 @@
 //
 // Needs Node 22 or newer. Nothing to install.
 const fs = require('node:fs'), path = require('node:path'), { spawnSync } = require('node:child_process');
-const { STYLES, RULES, takeHtml, checkPage, findClaims } = require('./rules.js');
+const { RULES, takeHtml, checkPage, findClaims } = require('./rules.js'), { look, findBrowser } = require('./look.js');
 
 const HOME = process.env.FACTORY_HOME || __dirname, SITES = path.join(HOME, 'sites'), STATE = path.join(SITES, 'state.json');
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -26,6 +26,8 @@ function settings() {
   s.AI_URL = (s.AI_URL || 'https://openrouter.ai/api/v1').replace(/\/+$/, '');
   s.MODEL ||= 'moonshotai/kimi-k3';
   s.BUILDS_A_DAY = Number(s.BUILDS_A_DAY || 5);
+  s.ROUNDS = Math.min(3, Math.max(0, Number(s.ROUNDS || 2) || 0));
+  s.BROWSER = /^no(ne)?$/i.test(s.BROWSER || '') ? '' : s.BROWSER || findBrowser() || '';
   return s;
 }
 
@@ -50,10 +52,10 @@ async function rows(s) {
 const update = (s, id, fields) => table(s, `${id}/`, 'PATCH', fields);
 
 // ---- The AI ----
-async function ask(s, messages, json) {
+async function ask(s, messages) {
   const r = await fetch(`${s.AI_URL}/chat/completions`, {
     method: 'POST', headers: { Authorization: `Bearer ${s.OPENROUTER_KEY}`, 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(20 * 60000),
-    body: JSON.stringify({ model: s.MODEL, messages, stream: true, max_tokens: 64000, ...(json ? { response_format: { type: 'json_object' } } : {}) }) });
+    body: JSON.stringify({ model: s.MODEL, messages, stream: true, max_tokens: 64000 }) });
   if (r.status === 401) throw new Stop('OpenRouter refused the key. Check OPENROUTER_KEY.');
   if (r.status === 402) throw new Stop('OpenRouter says there is no credit left.');
   if (!r.ok) throw new Error(`The AI answered ${r.status}: ${(await r.text()).slice(0, 300)}`);
@@ -79,50 +81,48 @@ const FACTS = `FACTS (this beats every other rule and style):
 - If a fact is not given, leave it out. Do not leave a gap, a sample or a note about it.
 - No phone or email given: buttons go to the form on the page. No tel: or mailto: link.`;
 
-function planPrompt(style) {
-  return `You are a brand and web strategist. Plan a one-page website for the small business in the request. Return ONLY a JSON object.
+// Full freedom for the look, strict rules for the facts. The approach is Nick Saraev's, the words are mine:
+// https://www.youtube.com/watch?v=h6G9R4UxR6g
+function pagePrompt(today) {
+  return `You are one of the best web designers and creative developers alive. Build one complete website, in a single HTML file, that people will want to show to their friends.
+
+YOU HAVE COMPLETE CREATIVE FREEDOM. Nobody has chosen a layout, colours, fonts or sections for you. Decide on one strong idea that could only belong to this business, then commit to it everywhere. A page that looks like a template has failed. Three equal cards in a row, numbered services and a plain list of questions are template habits: find a better way.
+
+Work with whatever serves the idea, for example:
+- real 3D with three.js, or canvas drawing
+- movement tied to scrolling or the pointer. GSAP is there for this, with ScrollTrigger and SplitText: https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js and, in the same folder, ScrollTrigger.min.js and SplitText.min.js. Use it for one or two memorable moments, not for fading in every block
+- characterful type and an exceptional colour palette
+- small playful things to touch
+- things you draw yourself in SVG, CSS, canvas or 3D. This is your main source of pictures.
+You can load libraries from https://cdn.jsdelivr.net (pinned to a version you are sure of) and fonts from Google Fonts. Never link to a photo or a file you are not sure exists. Never show an invented photo as if it were the business.
 
 ${FACTS}
 
-STYLE (follow it): ${style.name}: ${style.brief}.
-Write like someone in this trade talks, in plain British English. No marketing filler.
-
-The JSON has exactly these keys:
-{"brandName": "", "audience": "who buys this", "action": "the one thing the visitor should do", "look": "15 or more words about the look, from the style above",
- "colours": {"background": "hex", "surface": "hex", "text": "hex", "accent": "hex"}, "fonts": {"heading": "a Google Font", "body": "a Google Font"},
- "sections": [{"name": "", "headline": "the real heading", "text": "the real words, 30 or more", "layout": "how it is laid out, and how it differs from the section above"}]}
-Give 6 to 9 sections that suit THIS business, not the usual software-company page.`;
-}
-function pagePrompt(style, today) {
-  return `You are a front-end engineer and art director. Build the complete website from the plan.
-
-${FACTS}
-
-STYLE (follow it closely): ${style.name}: ${style.brief}.
-Build exactly the sections in the plan, in that order, with their words. Sections must look different from each other.
-
-THE FILE:
-- Return ONLY the HTML, from <!DOCTYPE html> to </html>. One file, CSS and JavaScript inside it. Google Fonts are allowed. No other libraries.
-- No photos and no links to image files. Use colour, type, shapes and simple inline SVG.
-- It must work well on a phone and have a working mobile menu.
-- A contact form with id and name "name", "email" and "message". When it is sent, show on the page: "This is a preview, so your message has not been sent." NEVER say it was sent or received. NEVER use alert().
-- Finish every section. No comments such as "rest of the code here".
+IT IS STILL A REAL BUSINESS'S WEBSITE:
+- Say within seconds what the business does and where, and make the main action obvious.
+- It must be easy to read, work on a phone at 390px wide with no sideways sliding, reach both edges of a wide screen, and never put text on top of text.
+- Keep all words as real HTML text, still readable if a script or the 3D fails, and calm down for prefers-reduced-motion.
+- One contact form with id and name "name", "email" and "message". When it is sent, show on the page: "This is a preview, so your message has not been sent." NEVER say it was sent or received. NEVER use alert().
+- Plain British English, the way someone in this trade talks. No marketing filler.
 
 RULES FOR SEARCH ENGINES AND VISITORS (the FACTS come first):
 ${RULES.map(r => '- ' + r).join('\n')}
 
-Today is ${today}.`;
+Today is ${today}.
+Return ONLY the HTML, from <!DOCTYPE html> to </html>. Nothing cut short.`;
 }
+const reviewPrompt = (n, of, faults, pictures, moving) => `This is improvement round ${n} of ${of}. ${pictures ? `The pictures show your page as it really looks in a browser: first the computer, top to bottom, then the phone.${moving ? ` The last ${moving} show the screen while somebody scrolls from top to bottom, first on the computer, then on the phone. Judge the movement there.` : ''}` : 'There are no pictures this time, so read your code with care.'}
+
+Go over it like a demanding art director:
+1. Fix every design problem you can see: spacing, alignment, contrast, awkward line breaks, empty areas, anything unfinished or broken.
+2. Find the weakest part of the page and make it as good as the best part.
+3. Keep what already works, and keep to the FACTS.
+${faults.length ? `\nThe automatic check found these, and they must be gone:\n- ${faults.join('\n- ')}\n` : ''}
+Return the COMPLETE improved HTML file and nothing else.`;
 
 // ---- Building one page ----
 function readState() { try { return JSON.parse(fs.readFileSync(STATE, 'utf8')); } catch { return {}; } }
 function saveState(x) { fs.mkdirSync(SITES, { recursive: true }); fs.writeFileSync(STATE, JSON.stringify(x)); }
-function pickStyle() {
-  const st = readState(), recent = st.recent || [], choices = STYLES.filter(x => !recent.includes(x.name));
-  const style = choices[Math.floor(Math.random() * choices.length)];
-  saveState({ ...st, recent: [...recent, style.name].slice(-4) });
-  return style;
-}
 const listClaims = c => c.map(x => `${x.kind}: ${x.value}`).join('; ');
 // "problems" stop a page. "claims" are details the request never gave.
 function judge(html, request) {
@@ -133,34 +133,36 @@ function judge(html, request) {
   return { html, problems: bad('finished'), failed: bad('rules').filter(n => contact || n !== 'One tap to call or email'), claims: findClaims(html, { request }) };
 }
 
-async function makePage(s, request, say) {
-  const style = pickStyle();
-  say(`Style: ${style.name}`);
-  const ground = [{ role: 'system', content: planPrompt(style) }, { role: 'user', content: `REQUEST:\n${request}` }];
-  let plan;
-  for (let go = 1; !plan; go++) {
-    say(go === 1 ? 'The AI is planning the page' : 'The plan was not complete, trying once more');
-    const answer = await ask(s, ground, true);
-    try { const p = JSON.parse(answer.slice(answer.indexOf('{'), answer.lastIndexOf('}') + 1)); if (p.sections?.length >= 4) plan = p; } catch { /* not JSON */ }
-    if (!plan && go === 2) throw new Error('The AI did not give a usable plan, twice.');
-  }
+async function makePage(s, request, folder, say) {
   const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-  const messages = [{ role: 'system', content: pagePrompt(style, today) }, { role: 'user', content: `REQUEST:\n${request}\n\nPLAN:\n${JSON.stringify(plan, null, 1)}` }];
-  let best, last;
-  for (let go = 1; go <= 2; go++) {
-    say(go === 1 ? `The AI is writing the page, ${plan.sections.length} sections` : 'Sending it back once, with what to fix');
-    try { last = judge(takeHtml(await ask(s, messages)), request); }
-    catch (e) { if (best && !(e instanceof Stop)) { say(`The second try failed: ${e.message}`); break; } throw e; }
-    say(`Checked: ${last.problems.length} serious problems, ${last.failed.length} rules missed, ${last.claims.length} details not in the request`);
-    const score = x => x.claims.length * 10 + x.failed.length;
-    if (!last.problems.length && (!best || score(last) < score(best))) best = last;
-    if (!last.problems.length && !last.claims.length && last.failed.length <= 4) break;
-    if (last.html) messages.push({ role: 'assistant', content: last.html });
-    const fix = [...last.problems, ...last.failed];
-    messages.push({ role: 'user', content: [fix.length && `Fix these: ${fix.join('; ')}.`, last.claims.length && `These details are NOT in the request. Remove them and do not replace them with others: ${listClaims(last.claims).slice(0, 1500)}.`, 'Return the COMPLETE HTML file again.'].filter(Boolean).join('\n') });
+  const start = [{ role: 'system', content: pagePrompt(today) }, { role: 'user', content: `REQUEST:\n${request}` }];
+  let best, last, trouble = '';
+  for (let go = 0; go <= s.ROUNDS; go++) {
+    say(!go ? 'The AI is designing and writing the page' : last ? `Improvement round ${go} of ${s.ROUNDS}` : 'Trying once more');
+    let page;
+    try {
+      const question = pictures => !last ? start : [...start, { role: 'assistant', content: last.html }, { role: 'user', content: [{ type: 'text', text: reviewPrompt(go, s.ROUNDS, last.faults, pictures.length, pictures.length && last.moving) }, ...pictures.map(p => ({ type: 'image_url', image_url: { url: `data:image/jpeg;base64,${p}` } }))] }];
+      let answer;
+      try { answer = await ask(s, question(last ? last.pictures : [])); }
+      catch (e) { if (!last?.pictures.length || !/image|vision|multimodal/i.test(e.message)) throw e; say('This AI model can\'t look at pictures, so it gets the list of faults only'); answer = await ask(s, question([])); }
+      page = judge(takeHtml(answer), request);
+    } catch (e) { if (!best) throw e; say(`This round failed, so I keep the page I have: ${e.message}`); break; }
+    if (page.problems.length) { trouble = page.problems.join('; '); say(`Not used: ${trouble}`); continue; }
+    let seen = { found: [], pieces: [], moments: [] };
+    page.looked = false;
+    if (s.BROWSER) {
+      try { seen = await look(page.html, path.join(folder, 'pictures', `version-${go + 1}`), { pieces: true, browser: s.BROWSER }); page.looked = true; }
+      catch (e) { say(`I couldn't take pictures of it: ${e.message}`); }
+    }
+    Object.assign(page, { version: go + 1, wrong: seen.found, pictures: [...seen.pieces, ...seen.moments], moving: seen.moments.length });
+    page.faults = [...page.wrong, ...page.failed.map(x => `this rule is not met: ${x}`), ...(page.claims.length ? [`these details are NOT in the request, so remove them and don't replace them with others: ${listClaims(page.claims).slice(0, 1500)}`] : [])];
+    say(`Checked: ${page.wrong.length} things look wrong, ${page.failed.length} rules missed, ${page.claims.length} details not in the request`);
+    last = page;
+    const score = x => x.claims.length * 10 + x.wrong.length * 3 + x.failed.length;
+    if (!best || score(page) <= score(best)) best = page;      // a later version wins when it's at least as clean
   }
-  if (!best) throw new Error(`The page wasn't good enough after two tries: ${last.problems.join('; ')}`);
-  return { ...best, plan, style: style.name };
+  if (!best) throw new Error(`The AI gave no usable page: ${trouble}`);
+  return best;
 }
 
 const online = s => (s.PUBLISH || 'no').toLowerCase() === 'cloudflare';
@@ -179,14 +181,12 @@ async function build(s, row, log) {
   if (request.length < 20) return update(s, row.id, { Status: 'Failed', Notes: 'The request is too short. Say what the business is, where it is and what it does.' });
   await update(s, row.id, { Status: 'Processing', Notes: '' });
   try {
-    const started = Date.now(), full = `${name}. ${request}`, page = await makePage(s, full, say);
-    const folder = path.join(SITES, `${row.id}`);
+    const started = Date.now(), folder = path.join(SITES, `${row.id}`), page = await makePage(s, `${name}. ${request}`, folder, say);
     fs.mkdirSync(path.join(folder, 'public'), { recursive: true });
     fs.writeFileSync(path.join(folder, 'public', 'index.html'), page.html);
-    fs.writeFileSync(path.join(folder, 'plan.json'), JSON.stringify(page.plan, null, 2));
     const link = online(s) ? publish(s, row.id, folder) : '';
     const notes = [page.claims.length ? `CHECK BEFORE USE, not in your request: ${listClaims(page.claims)}.` : 'Nothing stood out as made up. Read every word anyway.',
-      page.failed.length ? `Rules it missed: ${page.failed.join('; ')}.` : 'It passed every rule.', `Style: ${page.style}. ${Math.max(1, Math.round((Date.now() - started) / 60000))} min.`, `Your draft: sites/${row.id}/public/index.html`].join('\n');
+      page.failed.length ? `Rules it missed: ${page.failed.join('; ')}.` : 'It passed every rule.', !page.looked ? 'It was not looked at in a browser. Check it on a computer and a phone.' : page.wrong.length ? `LOOKS WRONG: ${page.wrong.join('; ')}.` : 'It looks right on a computer and a phone.', `Version ${page.version} of ${s.ROUNDS + 1}. ${Math.max(1, Math.round((Date.now() - started) / 60000))} min.`, `Your draft: sites/${row.id}/public/index.html`].join('\n');
     await update(s, row.id, { Status: 'Done', Link: link, Notes: notes });
     say(`Done. ${link || path.join(folder, 'public', 'index.html')}`);
   } catch (e) {
@@ -214,6 +214,7 @@ async function check(s) {
   const k = (await r.json()).data || {};
   console.log(`Ready. Baserow and OpenRouter both answer. ${k.limit == null ? 'Your OpenRouter key has NO spending limit. Set one first.' : `Your key can spend ${k.limit_remaining} more dollars.`}`);
   console.log(`Model: ${s.MODEL}. Up to ${s.BUILDS_A_DAY} websites a day. ${online(s) ? 'Pages go to a Cloudflare test address.' : 'Pages stay on this computer, in the sites folder.'}`);
+  console.log(s.BROWSER ? `The AI will see pictures of its page and improve it ${s.ROUNDS} times, using ${path.basename(s.BROWSER)}.` : 'I found no Chrome, Edge or Chromium, so the AI will not see its page. Install one for better pages.');
 }
 
 async function main([command = 'run', ...rest], log = t => console.log(`${new Date().toLocaleTimeString('en-GB')} ${t}`)) {
@@ -246,5 +247,5 @@ async function main([command = 'run', ...rest], log = t => console.log(`${new Da
   log('Looking for requests every 5 seconds. Stop with Ctrl+C.');
   for (;;) { try { await round(s, log); } catch (e) { if (e instanceof Stop) throw e; log(e.message); await wait(55000); } await wait(5000); }
 }
-module.exports = { main, settings, judge, STYLES };
+module.exports = { main, settings, judge };
 if (require.main === module) main(process.argv.slice(2)).catch(e => { console.error(e.message); process.exitCode = 1; });
